@@ -9,6 +9,7 @@ An answer system can use a model alone or combine it with search, supplied docum
 
 - The dated [provider access comparison](/en/03-notes/ai-search-provider-access/) records official statements by product and purpose, alongside what those sources do not establish. Search crawlers, training collection and user-triggered fetches must not be treated as interchangeable.
 - The [acquisition and system architecture note](/en/03-notes/crawlers-content-acquisition/) describes possible information routes and retrieval approaches. Its models do not expose proprietary internal pipelines.
+- The [multi-representation provider analysis](/en/03-notes/research-projects/multi-representation/ai-provider-content-access/) examines documented format access and the distinction between discovery and consumption.
 - [RAG & retrieval literature](/en/02-literature/rag-retrieval/) identifies questions for further review; [HTML vs. plain text](/en/02-literature/html-vs-plain-text/) appraises representation trade-offs in a scoped setting.
 - The [glossary](/en/13-reference/glossary/) defines related concepts. A provider's documentation is a provider statement, not an independently measured frontend effect.
 

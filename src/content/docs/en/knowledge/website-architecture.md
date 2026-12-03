@@ -11,6 +11,8 @@ Website architecture encompasses editorial information, content models, document
 
 [Structured data literature](/en/02-literature/structured-data/) and [entity architecture](/en/07-guidelines/entities/) address metadata and entity relationships. Structured data, visible content and extra facts are distinct variables; a consumer's use must be established for that consumer.
 
+The exploratory [multi-representation project](/en/03-notes/research-projects/multi-representation/) connects semantic HTML, content modeling, Markdown, headless CMS and structured data, including an AEM case study; its candidates are not approved guidelines.
+
 ## Implementation and delivery
 
 The [rendering and crawling literature area](/en/02-literature/rendering-crawling/) and [EXP-002](/en/05-experiments/exp-002/) examine availability across rendering strategies. SSR, SSG, CSR and hybrid labels alone do not describe the exact initial response, rendered DOM or crawler behavior. Routing, caching, hydration and failure handling also shape what a client can access.

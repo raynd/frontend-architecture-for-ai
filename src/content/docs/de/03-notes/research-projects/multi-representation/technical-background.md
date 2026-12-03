@@ -1,0 +1,37 @@
+---
+title: Technischer Hintergrund der Mehrfachrepräsentation
+description: Formate, Informationsverluste, Entdeckung und die Rolle von HTML und DOM.
+---
+
+**Umfang:** konzeptionelle Analyse anhand der [kommentierten Quellen](/de/03-notes/research-projects/multi-representation/sources/), keine beobachteten Anbieterabläufe. Die bestehende [Literatur zur Inhaltsverarbeitung](/de/02-literature/html-content-processing/) und der [HTML-Text-Vergleich](/de/02-literature/html-vs-plain-text/) bleiben kanonischer Hintergrund.
+
+## Formate, Entdeckung und Verbraucher
+
+| Repräsentation          | Inhalt und Erzeugung                                                                     | Entdeckung und mögliche Verbraucher                                                    | Verluste und Grenzen                                                                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HTML / DOM              | Elemente, Links, Metadaten und Interaktionen; Serverausgabe und/oder skripterzeugter DOM | Links, Sitemaps, Suche, direkte URL; Browser, Crawler, Parser und Agenten              | Roh-HTML kann clientseitig erzeugten Inhalt auslassen; DOM-Snapshots hängen von Ausführung, Zustand und Zeitpunkt ab.                                                  |
+| Markdown                | Text, Überschriften, Listen, Links und Bilder; aus Modell oder HTML-Konvertierung        | Verlinkte URL, explizite API oder ausgehandelte Antwort; kompatible Agenten und Parser | Dialekte unterscheiden sich: CommonMark hat keine native Tabellensyntax, GFM ergänzt sie. Konvertierung kann komplexe Tabellen, Metadaten und Interaktionen verlieren. |
+| `llms.txt`              | Vorgeschlagene kuratierte Markdown-Übersicht mit Links                                   | Konventioneller Pfad oder beworbener Link; Client muss sie auswählen                   | Kein Standard, keine Crawler-Berechtigung, kein Ersatz für Sitemap; keine nachgewiesene allgemeine Anbieternutzung.                                                    |
+| `llms-full.txt`         | Manche Publisher stellen größere Aggregate bereit                                        | Explizite URL oder Link; freiwilliger Abruf                                            | Kein einheitlich spezifiziertes Gegenstück; Größe, Aktualität und Umfang variieren.                                                                                    |
+| JSON-LD / Schema.org    | Typisierte Entitäten und Beziehungen als JSON-LD, etwa in HTML oder APIs                 | Seitenparser oder explizit konfigurierter Verbraucher                                  | Vokabular-Unterstützung variiert; ersetzt weder sichtbaren Inhalt noch belegt es Nutzung.                                                                              |
+| XML-Sitemap             | URL-Liste mit optionalen Metadaten aus publizierbaren URLs                               | Einreichung oder Entdeckung durch Crawler                                              | Entdeckungshinweis, keine Garantie für Indexierung oder Ranking.                                                                                                       |
+| Strukturierte / CMS-API | Typisiertes JSON, GraphQL oder anderer Vertrag publizierter Modelle                      | Explizite Client-Integration, Dokumentation und Autorisierung                          | Seitenkomposition, Kontext, Zugriffsbeschränkungen und Darstellung können fehlen.                                                                                      |
+| Feeds, PDF, MCP         | RSS/Atom, Dokumente oder toolbereitgestellte Ressourcen                                  | Feed-Links, URLs oder konfigurierte Konnektoren                                        | Unterschiedlicher Umfang und Zugriff; kein Nachweis für öffentliche KI-Suche.                                                                                          |
+
+Tatsächliche Nutzung benötigt Dokumentation oder kontrollierte Beobachtung des konkreten Verbrauchers. [Cloudflares optionale Edge-Konvertierung](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) unterstützt `Accept: text/markdown`: Das belegt eine Dienstfähigkeit, keine Anbieteradoption. Dokumentiert sind `Vary: Accept` und ein Standard-Inhaltsnutzungssignal, falls der Ursprung keines liefert; Richtlinien und Cache-Verhalten prüfen.
+
+## Phasengrenzen
+
+Entdeckung identifiziert Kandidaten; Akquise ruft Antworten oder APIs ab. Parsing/Rendering und Extraktion gewinnen Inhalte; Normalisierung verändert ihre Form; Repräsentation hält Erhaltenes fest. Indexierung organisiert Einheiten, Retrieval/Ranking wählt sie aus, Generierung und Zitation können sie verwenden. Phasen können fehlen oder undurchsichtig sein. Eine `.md`-URL oder `llms.txt` kann zusätzlicher Entdeckungspfad, tatsächlich gewählter Input oder ignoriert sein.
+
+## Warum HTML und DOM wichtig bleiben
+
+Google dokumentiert HTML-Abruf und eine verzögerte Chromium-Rendering-Warteschlange für geeignete Search-Seiten; das belegt keine JavaScript-Ausführung anderer Crawler. Semantische Elemente, Überschriften, Landmarks, Listen, Tabellenköpfe, Links, Sprache, zugängliche Namen, Beschreibungen und Bildalternativen vermitteln Beziehungen oder unterstützen Navigation. ARIA ergänzt Semantik, ersetzt aber keine native Interaktion. SSR/SSG kann Inhalte in der ersten Antwort liefern; bei CSR/Hydration sind Ausführung und Zeitpunkt des Ziel-Clients zu prüfen.
+
+CommonMark erhält textuelle Überschriften, Links und Bildbeschreibungen und erlaubt rohes HTML; GFM ergänzt einfache Tabellen. Eine Konvertierung kann dennoch Tabellenzuordnungen, DOM-Verschachtelung, Rollen/Zustände, Beziehungen zugänglicher Namen, Sprachwechsel, Metadaten und Interaktionen verlieren. Weder Markdown noch dessen Fehlen entscheidet allein über „KI-Bereitschaft“: Verbraucher, Aufgaben, Zugang, Sicherheit und Messgrößen definieren. Gutes HTML garantiert kein KI-Retrieval; Markdown entschuldigt kein unzugängliches HTML.
+
+**Technische Hypothese, kein Befund:** korrekt strukturiertes HTML kann einen bestimmten Extraktor robuster machen, auch bei HTML-zu-Markdown-Konvertierung; er kann Semantik aber ebenso ignorieren. HTML und Markdown können unabhängige Projektionen eines versionierten Modells sein; Templates, berechnete Werte und externe Daten können eine Kompositionsschicht oder HTML-Prüfung erfordern.
+
+## Beispielhafte Projektionen
+
+Für ein publiziertes Modell mit `title: "Support"`, `body: "Kontaktieren Sie unser Team."` und `contactUrl: "/kontakt/"` könnte ein Serializer `<h1>Support</h1><p>Kontaktieren Sie unser Team. <a href="/kontakt/">Kontakt</a></p>` erzeugen, ein anderer `# Support` gefolgt von `Kontaktieren Sie unser Team. [Kontakt](/kontakt/)`. Das Beispiel zeigt ein mögliches Mapping, keine Gleichwertigkeit aller Semantiken: Sprache, kanonische URL, Publikationsstatus, barrierefreie Bedienelemente und Seitenkomposition müssen gesondert verwaltet werden. Es enthält kein Messergebnis.

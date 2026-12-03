@@ -16,6 +16,7 @@ Die [Themenübersicht](/de/knowledge/) bietet einen fachlichen Einstieg zu diese
 - [Technische Notizen](/de/03-notes/technical-notes/)
 - [Architekturbeobachtungen](/de/03-notes/architecture-observations/)
 - KI-Inhaltserschließung: [Systemarchitektur, Retrieval-Wege und Inhaltsbeschaffung](/de/03-notes/crawlers-content-acquisition/), [Anbietervergleich](/de/03-notes/ai-search-provider-access/)
+- Forschungsprojekt: [Inhaltsarchitektur mit mehreren Repräsentationen](/de/03-notes/research-projects/multi-representation/) (explorativ; kein Experiment durchgeführt)
 - [Forschungstagebuch](/de/03-notes/research-journal/)
 - [Ideen und Fragen](/de/03-notes/ideas-questions/)
 - [Besprechungsnotizen](/de/03-notes/meeting-notes/)

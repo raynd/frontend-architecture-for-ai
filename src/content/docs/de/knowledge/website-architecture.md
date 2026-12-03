@@ -11,6 +11,8 @@ Die [Literatur zu semantischem HTML und DOM](/de/02-literature/semantics-dom/) u
 
 [Literatur zu strukturierten Daten](/de/02-literature/structured-data/) und [Entitätenarchitektur](/de/07-guidelines/entities/) behandeln Metadaten und Entitätsbeziehungen. Strukturierte Daten, sichtbare Inhalte und zusätzliche Fakten sind unterschiedliche Variablen; ihre Nutzung muss für den jeweiligen Konsumenten belegt werden.
 
+Das explorative [Projekt zur Mehrfachrepräsentation](/de/03-notes/research-projects/multi-representation/) verbindet semantisches HTML, Content-Modellierung, Markdown, Headless CMS und strukturierte Daten mit einer AEM-Fallstudie; seine Kandidaten sind keine freigegebenen Leitlinien.
+
 ## Implementierung und Auslieferung
 
 Der [Literaturbereich zu Rendering und Crawling](/de/02-literature/rendering-crawling/) und [EXP-002](/de/05-experiments/exp-002/) untersuchen die Verfügbarkeit bei unterschiedlichen Rendering-Strategien. Bezeichnungen wie SSR, SSG, CSR und Hybrid beschreiben für sich genommen weder die genaue initiale Antwort noch das gerenderte DOM oder das Crawler-Verhalten. Auch Routing, Caching, Hydration und Fehlerbehandlung prägen den Zugriff.

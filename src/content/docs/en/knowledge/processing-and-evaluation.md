@@ -11,6 +11,8 @@ For a web response, distinguish source HTML from a browser-rendered DOM, a parse
 
 This is a conceptual map, not a claim that a particular provider uses the same parser, chunker, index or retrieved page snapshot. A website controls some inputs and delivery decisions, not the external representation.
 
+The [multi-representation experiment draft](/en/03-notes/research-projects/multi-representation/experiment-design/) proposes separate tests for generation source and format availability; it has not been run.
+
 ## Measure outcomes at their own stage
 
 | Stage                  | Example question                                              | Boundary                                                        |

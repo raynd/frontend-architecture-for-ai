@@ -11,6 +11,8 @@ Bei einer Webantwort sind Quell-HTML, browsergerendertes DOM, Parser-Ausgabe, ex
 
 Dies ist eine konzeptionelle Übersicht, keine Aussage, dass ein bestimmter Anbieter denselben Parser, Chunker, Index oder Seitensnapshot verwendet. Eine Website kontrolliert einige Eingaben und Auslieferungsentscheidungen, nicht die externe Repräsentation.
 
+Der [Experimententwurf zur Mehrfachrepräsentation](/de/03-notes/research-projects/multi-representation/experiment-design/) schlägt getrennte Tests für Erzeugungsquelle und Formatverfügbarkeit vor; er wurde nicht durchgeführt.
+
 ## Ergebnisse auf ihrer jeweiligen Stufe messen
 
 | Stufe                        | Beispielfrage                                                                    | Grenze                                                            |

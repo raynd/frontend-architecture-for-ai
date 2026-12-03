@@ -6,6 +6,13 @@ Summary of changes since project initialization.
 
 ---
 
+## Multi-representation research project — 2026-12-03
+
+- Added eight paired EN/DE research notes under `03-notes/research-projects/multi-representation/`: overview, technical background, provider access, AEM Cloud case study, experiment design, hypotheses, provisional recommendations and annotated sources.
+- Connected the project to Research Notes, its localized sidebar and all three Knowledge maps; updated the project map. Existing research IDs, routes and statuses remain unchanged. `MR-H1`–`MR-H7` are local exploratory labels, not canonical hypotheses.
+- The source review is targeted, not systematic; provider-specific documentation does not disclose all acquisition or retrieval behavior. The protocol is a draft: no dataset, experiment, findings or guideline approval was created. AEM generation and release workflows are proposed custom implementations, not verified native functionality.
+- Validation: `pnpm run validate` passed (171 built pages; sitemap skipped without `SITE_URL`); 19,400 rendered internal links/fragments resolved, all 85 EN/DE paths matched, and the 16 project pages had the expected active sidebar links. This is not a browser, accessibility or provider benchmark; the existing 404 publication-metadata issue remains.
+
 ## Repository cleanup — 2026-12-03
 
 - Standardized new hypothesis IDs on `H-###`, retaining all existing IDs, research links and routes. Updated the README, project map and both research approach pages.

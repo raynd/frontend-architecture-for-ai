@@ -97,11 +97,10 @@ export default defineConfig({
     markdoc(),
     starlight({
       title: {
-        en: 'Frontend Architecture for GEO & AEO',
-        de: 'Frontend-Architektur für GEO & AEO',
+        en: 'Frontend Architecture for AI',
+        de: 'Frontend-Architektur für KI',
       },
-      description:
-        'An evidence-led research workspace on frontend architecture and generative search.',
+      description: 'Evidence-based web and content architecture for the AI era.',
       defaultLocale: 'en',
       disable404Route: true,
       locales: {

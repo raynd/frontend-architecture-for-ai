@@ -1,4 +1,8 @@
-# Frontend Architecture for GEO & AEO
+# Frontend Architecture for AI
+
+**Research & Knowledge Framework**
+
+Evidence-based web and content architecture for the AI era.
 
 ![Project started: 2026-11-04](https://img.shields.io/badge/started-2026--11--04-blue)
 ![Research phase: planning](https://img.shields.io/badge/research-planning-yellow)
@@ -7,6 +11,12 @@
 A local-first, bilingual (English/German) research workspace for investigating how frontend architecture relates to machine readability, content extraction, retrieval, answer quality, and citation behavior in generative search systems.
 
 **Project status:** Started on November 4, 2026. Research is currently in planning, and the workspace is under active development. Experiments have not been executed; hypotheses and architecture guidelines remain provisional, not validated findings. The documentation site remains available in English and German; this repository uses one English README.
+
+## Motivation and scope
+
+Websites serve people and browsers, but their information can also be encountered by search crawlers, browser agents, parsers, extractors, indexes, retrieval and RAG systems, and AI-powered answer or discovery products. The central question is how website and content architecture decisions influence external systems' ability to discover, access, extract, interpret, structure, retrieve and represent information. The website controls only part of that chain; provider behavior and downstream effects require separate investigation.
+
+GEO, AEO, SEO, zero-click search and AI visibility are application domains or possible outcomes, not the entire technical scope. This workspace is intended for frontend and content architects, developers, information architects and researchers evaluating those relationships.
 
 ## Run locally
 
@@ -79,6 +89,8 @@ Use standard Conventional Commit types, such as `docs`, `feat`, `fix`, `refactor
 Content in `src/content/docs/` is the source of truth. Use Markdown (`.md`) for free-form notes and Markdoc (`.mdoc`) for structured hypotheses, experiments, and research objects. No database or external CMS is required.
 
 The [Knowledge map](src/content/docs/en/knowledge/index.md) connects subject-oriented explanations; the research workspace organizes foundation, literature, notes, hypotheses, experiments, and evidence. Architecture guidelines remain a separate practical entry point. English is the default locale at `/en/`; German is at `/de/`. Starlight supplies the language selector and links equivalent pages when a translation exists.
+
+Knowledge has three domains: AI search and information systems; website and content architecture; and acquisition, processing and evaluation. **Knowledge → Research → Guidelines** connects technical context to sources and testable claims, then to practical guidance only where its scope and support justify it. The [guideline policy](src/content/docs/en/07-guidelines/index.md) distinguishes standards-based requirements, evidence-supported recommendations and experimental candidates; none of those labels substitutes for claim-specific evidence or establishes an AI-search effect.
 
 Pages share the same filenames under `src/content/docs/en/` and `src/content/docs/de/`. This gives Starlight page-level translation pairing and English fallback with a visible untranslated notice if a translation is not yet available. Keep research IDs, statuses, and evidence classifications identical across locales; translate only their displayed labels. The literature register contains three targeted source appraisals, and the evidence matrix contains two claim-specific C assessments of indirect evidence. No project findings or experiment results have been recorded; initial hypotheses and experiment briefs remain proposals.
 

@@ -17,3 +17,9 @@ Ein Antwortsystem kann ein Modell allein verwenden oder mit Suche, bereitgestell
 Ein Crawler-Besuch belegt keine Indexierung; ein indexierter Treffer belegt keine Verwendung in einer Antwort. Ein Zitat kann auf eine Quelle verweisen, ohne jede Aussage zu stützen oder die gespeicherte Repräsentation beziehungsweise den Retrieval-Weg offenzulegen. Produkte, Funktionen und Dokumentation ändern sich; bei Vergleichen Produkt, Funktion, Quelle und Datum festhalten.
 
 Zur getrennten Untersuchung von Transformationen und Ergebnissen weiter zu [Beschaffung, Verarbeitung und Evaluation](/de/knowledge/processing-and-evaluation/). Vorgeschlagene Forschungsdesigns und ihre Grenzen stehen unter [Experimente](/de/05-experiments/) und [Evidenz](/de/06-evidence/).
+
+## Forschungsbezüge und nächste Themen
+
+[PAPER-001: HtmlRAG](/de/03-notes/paper-notes/htmlrag/) bewertet einen Ansatz zur HTML-Repräsentation, keine Anbieter-Pipeline. [H-005](/de/04-hypotheses/h-005/) und [H-006](/de/04-hypotheses/h-006/) begründen das vorgeschlagene [EXP-004](/de/05-experiments/exp-004/); die [Evidenzmatrix](/de/06-evidence/matrix/) dokumentiert bewertete Aussagen, die [Forschungslücken](/de/06-evidence/gaps/) offene Fragen. Aus diesen Verbindungen folgt nicht automatisch eine Leitlinie; siehe die [Evidenzrichtlinie](/de/07-guidelines/).
+
+Mögliche spätere Themen sind Architekturen von Such- und Antwortsystemen, Query-Verständnis, Inferenz, Retrieval und RAG, Grounding und Quellenangaben sowie produktspezifische Vergleiche. Eigene Seiten erst entwickeln, wenn Quellenmaterial eine sinnvolle Synthese trägt.

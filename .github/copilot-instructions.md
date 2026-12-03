@@ -2,7 +2,7 @@
 
 ## Project context
 
-This repository is a local-first Astro Starlight and Markdoc research workspace on how frontend architecture relates to machine readability, content extraction, retrieval, answerability, and citation behavior in generative search systems. Research pages are the source of truth; do not introduce a database or external CMS.
+Frontend Architecture for AI is a local-first Astro Starlight and Markdoc research workspace. Its current research investigates how frontend architecture relates to machine readability, content extraction, retrieval, answerability, and citation behavior in generative search systems. Research pages are the source of truth; do not introduce a database or external CMS.
 
 The documentation is bilingual: English is under `src/content/docs/en/` and German under `src/content/docs/de/`. Keep corresponding page paths, information architecture, scientific meaning, and research object IDs aligned. Preserve canonical IDs, statuses, and evidence levels across locales; localize only their displayed labels and prose.
 

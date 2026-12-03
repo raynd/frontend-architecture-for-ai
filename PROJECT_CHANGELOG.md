@@ -6,6 +6,19 @@ Summary of changes since project initialization.
 
 ---
 
+## Architecture refinement and validation — 2026-12-03
+
+- Reviewed the Knowledge/refactoring commit `d5e25ab`: it added four subject-map pages per locale, grouped Knowledge and Research workspace in `astro.config.mjs`, exposed paper appraisals, and updated the README, project map, changelog, research summaries and historical architecture records. No existing research route or ID was moved.
+- Refined the README and project map; added [the review report](REVIEW_AND_REFINEMENT_REPORT.md) and [repository name proposal](REPOSITORY_RENAME_PROPOSAL.md). Extended the three bilingual domain maps with traceable research/guideline links and future-topic candidates; no subject page was added.
+- Updated both guideline indexes and Markdoc templates to distinguish standards, evidence-supported recommendations and experimental candidates while retaining the existing evidence policy. No research result, approved guideline or status was introduced.
+- Validation: `pnpm run validate` passed; the build produced 155 pages and Pagefind indexed 156 HTML files, with the expected missing-`SITE_URL` sitemap warning. An ad hoc rendered check found zero issues in 16,465 internal links/fragments and matching 77 EN/77 DE paths. Headless Chrome checked desktop/mobile navigation, keyboard/focus, locale switching, metadata on the AI systems page and search for the eight localized Knowledge pages; see the report for scope.
+- Remaining: research and experiment approval/execution, broader accessibility and browser coverage, a real deployment origin and the documented 404 metadata issue. The GitHub rename had already occurred before this review; no new rename was performed.
+
+## Repository and project name — 2026-12-03
+
+- Renamed the GitHub repository to `raynd/frontend-architecture-for-ai` and updated its description and local `origin` remote. GitHub Pages was not enabled, and no deployment URL was set.
+- Updated the project title, bilingual dashboard branding and package name while retaining the existing generative-search research scope, research IDs, statuses and historical changelog entries.
+
 ## Root documentation cleanup — 2026-12-03
 
 - Consolidated the refactoring's research agenda into the bilingual research-gaps pages and added durable architecture and evidence-handling conventions to the Copilot instructions and research agent.

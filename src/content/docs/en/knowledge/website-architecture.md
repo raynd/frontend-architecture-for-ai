@@ -20,3 +20,11 @@ The [rendering and crawling literature area](/en/02-literature/rendering-crawlin
 [Accessibility](/en/07-guidelines/accessibility/) and [performance](/en/07-guidelines/performance/) have independent human-centered and technical rationales. Conformance or faster delivery does not by itself establish retrieval or citation gains. Content quality, provenance, security, multilingual consistency and maintainability also require context-specific assessment.
 
 For the research boundary, see [scope](/en/01-foundation/scope/) and [research questions](/en/01-foundation/questions/); for stage-level measurement, see [acquisition, processing & evaluation](/en/knowledge/processing-and-evaluation/).
+
+## Research connections and next topics
+
+- **Document structure:** [PAPER-002](/en/03-notes/paper-notes/simpdom/) and [PAPER-003](/en/03-notes/paper-notes/dom-lm/) provide indirect context for proposed [H-001](/en/04-hypotheses/h-001/), [H-002](/en/04-hypotheses/h-002/) and [EXP-001](/en/05-experiments/exp-001/). The [evidence matrix](/en/06-evidence/matrix/) records the limits; the [semantic guideline area](/en/07-guidelines/semantics-dom/) contains an unapproved candidate.
+- **Delivery and metadata:** proposed [H-003](/en/04-hypotheses/h-003/) / [EXP-002](/en/05-experiments/exp-002/) concern rendering; [H-004](/en/04-hypotheses/h-004/) / [EXP-003](/en/05-experiments/exp-003/) concern structured data. See the [rendering](/en/07-guidelines/rendering/) and [structured data](/en/07-guidelines/structured-data/) guideline areas, not approved recommendations.
+- **Content organization:** proposed [H-005](/en/04-hypotheses/h-005/) and [H-006](/en/04-hypotheses/h-006/) connect to [EXP-004](/en/05-experiments/exp-004/) and the [content architecture guideline area](/en/07-guidelines/content-architecture/). The [architecture observations](/en/03-notes/architecture-observations/) are notes, not findings.
+
+Future subject pages could cover information architecture, content modeling, DOM architecture, metadata and provenance, and quality attributes; add them only when supported by substantive material.

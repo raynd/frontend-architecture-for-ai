@@ -1,13 +1,17 @@
-# Project Map — Frontend Architecture for GEO & AEO
+# Project Map — Frontend Architecture for AI
 
 Technical overview of the current implementation, for architecture review and knowledge sharing.
 
-- **Inspected:** 2026-11-20; content and navigation updated 2026-12-03.
+- **Inspected:** 2026-11-20; architecture and documentation reviewed 2026-12-03.
 - **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005, targeted paper appraisals and the knowledge-navigation refactoring. Changes are recorded in `PROJECT_CHANGELOG.md`; historical test results below retain their original scope.
 - **Toolchain:** Node.js 24.21.0; pnpm 11.25.0 is the selected package manager.
 - **Historical architecture records:** the [repository audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) capture the pre-refactoring baseline; current research gaps are maintained in the bilingual documentation.
 
 > **Summary.** This is a **static documentation site**. All content lives as Markdown/Markdoc files in the repository, Astro + Starlight compile it to plain HTML/CSS/JS at build time, and any static file host can serve the `dist/` folder. There is **no backend server, no database, no API and no CMS**.
+
+The current navigation separates **Knowledge** (AI systems, website architecture, acquisition/processing/evaluation), **Research workspace** (foundation through evidence), **Architecture Guidelines**, and **Reference**. Knowledge maps link to canonical records; guidelines are a separate provisional synthesis, not a second research register. See [the refinement report](REVIEW_AND_REFINEMENT_REPORT.md) for current validation and limitations; earlier checks below are historical.
+
+**Current validation (2026-12-03):** `pnpm run validate` passed with a missing-`SITE_URL` sitemap warning; 16,465 rendered internal links/fragments resolved and 77 locale paths matched in each language. Targeted headless Chrome checks covered navigation, keyboard/focus, language switching, Knowledge search and selected metadata. The 404 publication metadata issue and broader accessibility/device testing remain open.
 
 ---
 
@@ -46,8 +50,8 @@ Technical overview of the current implementation, for architecture review and kn
 
 | Setting         | Value                                                                                                                                                                                                                                                                                      |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`         | Localized: EN “Frontend Architecture for GEO & AEO”, DE “Frontend-Architektur für GEO & AEO”                                                                                                                                                                                               |
-| `description`   | One English site description, used as the fallback meta description                                                                                                                                                                                                                        |
+| `title`         | Localized: EN “Frontend Architecture for AI”, DE “Frontend-Architektur für KI”                                                                                                                                                                                                             |
+| `description`   | “Evidence-based web and content architecture for the AI era.”; one English fallback meta description                                                                                                                                                                                       |
 | `defaultLocale` | `en`                                                                                                                                                                                                                                                                                       |
 | `locales`       | `en` (English), `de` (Deutsch). Both are prefixed, so URLs are `/en/…` and `/de/…`.                                                                                                                                                                                                        |
 | `customCss`     | `layers.css`, `custom.css`, `components/{badge,dashboard,data-table,research-card,toggletip}.css`, in that order                                                                                                                                                                           |
@@ -527,7 +531,7 @@ flowchart TB
 | `/en/knowledge/ai-systems/`                  | en       | AI search & information systems                         | `src/content/docs/en/knowledge/ai-systems.md`                  | Markdown page               |
 | `/en/knowledge/website-architecture/`        | en       | Website & content architecture                          | `src/content/docs/en/knowledge/website-architecture.md`        | Markdown page               |
 | `/en/knowledge/processing-and-evaluation/`   | en       | Acquisition, processing & evaluation                    | `src/content/docs/en/knowledge/processing-and-evaluation.md`   | Markdown page               |
-| `/en/`                                       | en       | Frontend Architecture for GEO & AEO                     | `src/content/docs/en/index.mdoc`                               | Dashboard (Markdoc)         |
+| `/en/`                                       | en       | Frontend Architecture for AI                            | `src/content/docs/en/index.mdoc`                               | Dashboard (Markdoc)         |
 | `/de/01-foundation/approach/`                | de       | Forschungsansatz                                        | `src/content/docs/de/01-foundation/approach.md`                | Markdown page               |
 | `/de/01-foundation/`                         | de       | Forschungsüberblick                                     | `src/content/docs/de/01-foundation/index.md`                   | Section overview (Markdown) |
 | `/de/01-foundation/literature-search/`       | de       | Suchprotokoll für die Literaturrecherche                | `src/content/docs/de/01-foundation/literature-search.md`       | Markdown page               |
@@ -604,13 +608,13 @@ flowchart TB
 | `/de/knowledge/ai-systems/`                  | de       | KI-Suche und Informationssysteme                        | `src/content/docs/de/knowledge/ai-systems.md`                  | Markdown page               |
 | `/de/knowledge/website-architecture/`        | de       | Website- und Inhaltsarchitektur                         | `src/content/docs/de/knowledge/website-architecture.md`        | Markdown page               |
 | `/de/knowledge/processing-and-evaluation/`   | de       | Beschaffung, Verarbeitung und Evaluation                | `src/content/docs/de/knowledge/processing-and-evaluation.md`   | Markdown page               |
-| `/de/`                                       | de       | Frontend-Architektur für GEO & AEO                      | `src/content/docs/de/index.mdoc`                               | Dashboard (Markdoc)         |
+| `/de/`                                       | de       | Frontend-Architektur für KI                             | `src/content/docs/de/index.mdoc`                               | Dashboard (Markdoc)         |
 
 ---
 
 ## 4. Project changes
 
-The initial commit is **`899d7c9` — `Initial commit: bilingual research workspace`**, on branch `main`. It was pushed to the now-public repository [raynd/research-fe-arch-guide](https://github.com/raynd/research-fe-arch-guide).
+The initial commit is **`899d7c9` — `Initial commit: bilingual research workspace`**, on branch `main`. The public repository is now [raynd/frontend-architecture-for-ai](https://github.com/raynd/frontend-architecture-for-ai), renamed from `raynd/research-fe-arch-guide`.
 
 The pnpm consolidation was committed as **`ca53748`**, technical stabilization as **`39d3071`**, sidebar/README updates as **`ae16982`**, quality tooling/dependency updates as **`c2e8bbe`**, and trunk-based workflow documentation as **`27bfa28`**. The initial glossary and subsequent HtmlRAG/content-discovery additions were committed as **`afbdea2`**. Later research and navigation changes are recorded in [`PROJECT_CHANGELOG.md`](PROJECT_CHANGELOG.md). The tracked lockfile remains `pnpm-lock.yaml`. The earlier implementation phases in the changelog were reconstructed from work history because all of them preceded the first commit.
 

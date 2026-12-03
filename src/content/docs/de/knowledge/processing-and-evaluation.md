@@ -21,3 +21,9 @@ Dies ist eine konzeptionelle Übersicht, keine Aussage, dass ein bestimmter Anbi
 | Antwort und Quellenzuordnung | Sind Antwortaussagen korrekt und durch zitierte Quellen gestützt?                | Zitierhäufigkeit allein misst weder Belegbarkeit noch Kausalität. |
 
 Die gemeinsamen [Metriken](/de/05-experiments/metrics/) und den [Analyseplan](/de/05-experiments/analysis-plan/) verwenden, um Artefakte, Nenner, Vergleiche und Unsicherheit vor einem Lauf festzulegen. [EXP-004](/de/05-experiments/exp-004/) schlägt einen kontrollierten lokalen Verarbeitungs-/Retrieval-Vergleich vor; [EXP-005](/de/05-experiments/exp-005/) eine gebündelte Fallstudie, die einzelne Architekturfaktoren nicht isolieren kann. Keines der Experimente wurde durchgeführt.
+
+## Forschungsbezüge und nächste Themen
+
+[PAPER-001](/de/03-notes/paper-notes/htmlrag/), [PAPER-002](/de/03-notes/paper-notes/simpdom/) und [PAPER-003](/de/03-notes/paper-notes/dom-lm/) bewerten unterschiedliche Repräsentationen und Aufgaben. Die vorgeschlagenen [H-005](/de/04-hypotheses/h-005/) und [H-006](/de/04-hypotheses/h-006/) beziehen sich auf EXP-004; [Evidenzmatrix](/de/06-evidence/matrix/) und [Erkenntnisse](/de/06-evidence/key-findings/) unterscheiden indirekte Evidenz von Projektergebnissen. Die Bereiche [Extrahierbarkeit](/de/07-guidelines/extractability/) und [Validierung](/de/07-guidelines/validation/) sind Ansatzpunkte für spätere Leitlinien, kein Wirkungsnachweis.
+
+Mögliche spätere Seiten behandeln Beschaffung und Parsing, Extraktion und Normalisierung, Repräsentation und Chunking sowie Retrieval- und Antwortevaluation. Erst erstellen, wenn vorhandene Literatur und Beobachtungen eine eigenständige Synthese tragen.

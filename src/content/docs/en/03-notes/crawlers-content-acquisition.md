@@ -7,6 +7,74 @@ description: Research note separating discovery, search indexing, model training
 
 **2026-11-04 — documentation-based conceptual note.** This is not a crawler experiment or a verified account of private provider implementations. See the [provider comparison](/en/03-notes/ai-search-provider-access/) for dated, product-specific sources.
 
+## 2026-12-03 — System architecture and routes into AI answers
+
+**Provenance:** This extension appraises an AI-generated architecture proposal pasted by the researcher on 2026-12-03. No share URL was supplied for this transcript. It is an idea source, not evidence about provider internals. Official sources linked below and in the provider comparison were consulted separately; conceptual diagrams remain project models, not verified vendor implementations.
+
+### Three lifecycles, not one universal pipeline
+
+Separate acquisition and preparation, request-time retrieval, and answer generation. Training is a separate route: information learned in model parameters is not a searchable copy of a website, and a new website update does not automatically update those parameters.
+
+```text
+Acquisition / preparation (conceptual alternatives):
+Links or sitemaps -> discovery -> permitted HTTP fetch -> response HTML
+  -> parsing [and optional browser rendering] -> content representation
+  -> optional cleaning / deduplication / segmentation -> searchable store
+
+Request / response (conceptual alternatives):
+Prompt -> model without external tools -> answer
+Prompt -> optional search / query reformulation -> candidate sources
+  -> optional fresh fetch / filtering / reranking -> selected context
+  -> generation -> answer with possible source links
+Prompt -> authorized connector / API / user-supplied document -> context
+  -> generation -> answer with possible source links
+
+Training (separate lifecycle):
+Permitted collection -> dataset selection / training -> model parameters
+```
+
+Stages may be skipped, repeated, combined, or ordered differently. Retrieval can use an existing index or cache without fetching the current page; a direct URL fetch need not involve search. Citations may be produced during generation or by surrounding software; their presence does not establish an independent validation step. No diagram implies that every prompt searches the web.
+
+### Retrieval is not synonymous with a vector database
+
+| Mechanism                      | Conceptual role                                                     | What must not be inferred                                                 |
+| ------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Lexical retrieval              | Match terms, often using an inverted index and ranking such as BM25 | Not necessarily a vector search                                           |
+| Dense retrieval                | Compare learned representations, often embeddings                   | Does not require a separate commercial vector database                    |
+| Hybrid retrieval               | Combine lexical and representation-based signals                    | No universal fusion or ranking formula                                    |
+| Entity / graph retrieval       | Resolve entities or traverse explicit relationships                 | Schema.org on a page does not prove a provider builds a graph from it     |
+| Retrieval-augmented generation | Supply retrieved external information to generation                 | Does not prescribe a storage engine, web crawler, or universal chunk size |
+
+As foundational reading, [Lewis et al., _Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks_ (NeurIPS 2020)](https://arxiv.org/abs/2005.11401v4) combines a pretrained generator with a dense Wikipedia index. Only the abstract and bibliographic record were checked for this note; this is not a full paper appraisal or evidence for frontend effects or the internals of current assistants.
+
+### Other ways to make content available
+
+“Available to an application” and “visible in public AI search answers” are different outcomes.
+
+| Route or technology                                         | Function and boundary                                                                                                                                                                                                                                                              |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public pages, crawlable links, XML sitemaps                 | Discovery and access inputs; not promises of indexing or citation                                                                                                                                                                                                                  |
+| Search APIs                                                 | Can return ranked sources, snippets, or text to an application; not proof of a consumer assistant's suppliers                                                                                                                                                                      |
+| Direct URL tools                                            | Can retrieve a specified resource when enabled; access restrictions and supported formats still apply                                                                                                                                                                              |
+| Uploads and permissioned connectors                         | Supply documents under application/account permissions; do not make those documents public search results                                                                                                                                                                          |
+| APIs exposed through tools, including MCP                   | The [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) standardizes connecting applications to data and tools. A client must support and configure the integration; publishing an MCP server does not automatically list a website in AI answers |
+| Structured data and alternate text/Markdown representations | Can expose explicit fields or another document representation; support and actual consumption must be verified per consumer. They do not replace accessible page content                                                                                                           |
+| llms.txt                                                    | A proposal for an overview and links, discussed below; not a crawler-permission standard or demonstrated visibility intervention                                                                                                                                                   |
+
+Do not treat robots.txt, canonical URLs, sitemaps, and structured data as interchangeable controls: they address crawling preferences, canonicalization, discovery, and representation respectively. None substitutes for authorization.
+
+### Consequences for this research
+
+The transcript's proposed framework is useful as a question map, not a new project name, approved standard, or replacement for the existing research lifecycle.
+
+- **Availability:** [EXP-002](/en/05-experiments/exp-002/) can compare initial and rendered content under declared clients. [Google documents JavaScript rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics); this does not establish rendering support for other providers. Initial HTML availability is a candidate resilience measure, not a guaranteed citation benefit.
+- **Extraction and relationships:** [EXP-001](/en/05-experiments/exp-001/) addresses matched markup; [EXP-005](/en/05-experiments/exp-005/) addresses a bundled reconstruction. DOM structure, accessibility, and measured extraction are distinct outcomes. “More semantic elements” is not a correctness score.
+- **Structured facts and segmentation:** Use [EXP-003](/en/05-experiments/exp-003/) for structured data and [EXP-004](/en/05-experiments/exp-004/) for source structure and downstream retrieval. DOM sections need not become a provider's chunks; embeddings do not imply that wording has a single optimal form.
+- **Content/noise:** The transcript's relevant-content/total-extracted-content ratio coincides with EXP-005's primary content density when units, matching, and relevance definitions agree. It is not independent evidence or a provider ranking metric. Supporting, hidden, legal, or interface content is not automatically noise.
+- **Public visibility:** A future provider comparison needs explicit product, enabled tools, query set, observation window, indexing conditions, permissions, and source-support annotation. A citation alone does not reveal the acquisition path, and absence of a citation does not prove a failed crawl.
+
+No experiment is added, executed, or expanded by this note. The proposed three-arm comparison confounds semantics, depth, and rendering unless split into matched contrasts already contemplated by EXP-001/EXP-002. The transcript's content-rewriting examples also change wording and facts, so they are not content-equivalent experimental fixtures. No GEO/AEO guideline is approved.
+
 ## Discovery, crawling, indexing, and ranking
 
 Discovery identifies candidate resources, for example through links or XML sitemaps. Crawling fetches resources. Rendering processes a page, potentially executing JavaScript. Indexing analyzes and organizes content for later retrieval. Ranking orders candidates for a query. None of these stages guarantees completion of the next.

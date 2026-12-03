@@ -39,6 +39,8 @@ Das Entfernen von Skripten, CSS, Kommentaren, leeren Knoten oder redundanten Wra
 
 HtmlRAG §3.2 schlägt anfrageunabhängige Bereinigung und strukturelle Kompression vor; §3.3 erzeugt einen gröberen Block Tree aus dem DOM; §3.4 beschneidet Blöcke nach Anfragerelevanz. Die Autorenschaft bezeichnet ihre Bereinigung als nahezu verlustfrei; dies ist keine allgemeine Garantie für beliebige Websites. Anfrageabhängiges Pruning verwirft bewusst Material.
 
+Andere Studien untersuchen einen davon verschiedenen Vorgang: [SimpDOM (PAPER-002)](/de/03-notes/paper-notes/simpdom/) und [DOM-LM (PAPER-003)](/de/03-notes/paper-notes/dom-lm/) trainieren Modelle, DOM-Kontext oder Baumstruktur für bestimmte Extraktions- und QA-Aufgaben zu verwenden. Ihre Ergebnisse beziehen sich auf gelernte Modellrepräsentationen mit vorbereiteten Datensätzen, nicht auf Änderungen der Frontend-Implementierung oder auf sofort einsetzbare Extraktionstools.
+
 Erhalt kann Wörter, Abschnittszugehörigkeit, Listenmitgliedschaft, Tabellenzuordnungen, Linkziele oder Provenienz betreffen. Ein Verfahren kann Text bewahren und Beziehungen verlieren. Vor der Erfolgsbewertung festlegen, welche Eigenschaften relevant sind.
 
 ## Repräsentationen und Forschungsbezug

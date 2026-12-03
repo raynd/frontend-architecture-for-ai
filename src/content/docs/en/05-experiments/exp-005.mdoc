@@ -29,6 +29,8 @@ This case study evaluates the path from frontend implementation through delivere
 - [H-001 — Semantic HTML vs. Generic DOM](/en/04-hypotheses/h-001/) and [H-002 — DOM Hierarchy and Content Extraction](/en/04-hypotheses/h-002/) are related, but this experiment does **not** isolate either hypothesis: Variant B changes several architectural characteristics at once.
 - [EXP-001 — HTML Structure](/en/05-experiments/exp-001/) is the controlled semantic-markup comparison. EXP-005 must not be used to attribute a composite architecture difference specifically to semantic HTML.
 - [EXP-004 — Content Architecture](/en/05-experiments/exp-004/) addresses source structure and downstream chunking/retrieval, which this case study does not measure.
+- [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) show task-specific learned models using DOM context or tree signals; neither tests a frontend intervention or general-purpose extraction. They motivate measuring structure, not a presumed benefit.
+- The [benchmark proposal appraisal](/en/03-notes/technical-notes/#2026-12-03--appraisal-of-a-proposed-html-extraction-benchmark) discusses optional measures and follow-up ideas without changing this protocol.
 - No hypothesis status, evidence level, or finding is changed by this proposal.
 
 ## Background and prior observation

@@ -39,6 +39,8 @@ Removing scripts, CSS, comments, empty nodes, or redundant wrappers can reduce t
 
 HtmlRAG §3.2 proposes query-independent cleaning and structural compression; §3.3 constructs a coarser block tree from the DOM; §3.4 prunes blocks using query relevance. The authors describe their cleaning as almost lossless, but this is not a general guarantee for arbitrary websites. Query-based pruning deliberately discards material.
 
+Separate studies illustrate a different operation: [SimpDOM (PAPER-002)](/en/03-notes/paper-notes/simpdom/) and [DOM-LM (PAPER-003)](/en/03-notes/paper-notes/dom-lm/) train models to use DOM context or tree structure for specific extraction and QA tasks. Their results concern learned model representations on prepared datasets, not frontend implementation changes or off-the-shelf extraction tools.
+
 Preservation can mean retaining words, section ancestry, list membership, table associations, link destinations, or provenance. A process can preserve text while losing relationships. Record which properties matter before judging it successful.
 
 ## Representations and research implications

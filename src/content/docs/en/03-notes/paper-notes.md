@@ -6,6 +6,8 @@ description: Guide and template for source-by-source literature appraisal.
 ## Paper register
 
 - [PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) — HTML representation, cleaning, and block-tree pruning in RAG; includes mixed results and limits on frontend/GEO transfer.
+- [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) — learned DOM-context and markup features for task-specific attribute extraction; no frontend intervention.
+- [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) — structure-aware HTML representations for benchmark webpage-understanding tasks; no frontend intervention.
 
 ## Paper note template
 

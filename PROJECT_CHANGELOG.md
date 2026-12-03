@@ -6,6 +6,30 @@ Summary of changes since project initialization.
 
 ---
 
+## AI acquisition and request architecture — 2026-12-03
+
+- Extended the existing bilingual acquisition notes with conceptual lifecycle diagrams, retrieval approaches, APIs/connectors/MCP and llms.txt boundaries, and a critical appraisal of a researcher-supplied AI conversation.
+- Added a dated, focused official-source recheck for OpenAI, Gemini API, Perplexity, Anthropic, and Google Search; preserved product boundaries and unknown internal implementations. Updated Research Notes links without adding pages or changing navigation.
+- Mapped research questions to existing experiments; no project rename, new experiment, approved guideline, provider benchmark, or infrastructure was introduced.
+
+## Extraction benchmark proposal appraisal — 2026-12-03
+
+- Appraised the user-provided ChatGPT transcript in bilingual Technical Notes and linked it from EXP-005, separating useful metric and tool candidates from unverified assumptions and downstream follow-up ideas.
+- Kept EXP-005's scope, approval gates, status, and measurements unchanged; no tools, captures, benchmark, or experimental results were added.
+
+## Semantic structure as a candidate guideline — 2026-12-02
+
+- Added a bilingual, explicitly unapproved candidate principle to the semantic HTML/DOM research area: evaluate document hierarchy and local relationships between related content while using semantic HTML only where it accurately fits.
+- Added bilingual illustrative markup comparisons for heading hierarchy and label-value pairs; explicitly framed them as patterns to test, not demonstrated GEO/AEO optimizations.
+- Linked PAPER-002 (SimpDOM) and PAPER-003 (DOM-LM), stated their evidence boundary, and clarified that EXP-005 cannot isolate the effect of an individual structural choice. No guideline was approved and no evidence or hypothesis status changed.
+
+## DOM-aware extraction literature — 2026-12-02
+
+- Added bilingual appraisals PAPER-002 (SimpDOM) and PAPER-003 (DOM-LM), registered both in the literature and Paper Notes indexes, and added a narrow synthesis and claim-level evidence rows.
+- Recorded that both papers study learned models using DOM context or tree signals on benchmark extraction/QA tasks; neither tests a frontend architecture intervention or semantic HTML against generic markup. Evidence level C applies only to the indirect frontend claim; no findings, guidelines, or hypothesis statuses were changed.
+- Linked the sources from the semantic HTML/DOM themes, processing notes, H-001/H-002, and proposed EXP-005. Updated the project map to 73 pages per locale (146 total; 120 Markdown and 26 Markdoc).
+- The shared ChatGPT link returned only a generic landing page; its recommendations were not available to appraise. No source-site HTML was captured and no experiment was run.
+
 ## EXP-005 protocol refinement — 2026-11-20
 
 - Clarified that the six questions are local to EXP-005 and corrected the framing of HtmlRAG as indirect downstream context, not a source for frontend implementation stages.

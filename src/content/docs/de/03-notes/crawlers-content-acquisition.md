@@ -7,6 +7,74 @@ description: Forschungsnotiz zur Trennung von Discovery, Suchindexierung, Modell
 
 **2026-11-04 — dokumentationsbasierte konzeptionelle Notiz.** Kein Crawlerexperiment und keine verifizierte Beschreibung privater Anbieterimplementierungen. Der [Anbietervergleich](/de/03-notes/ai-search-provider-access/) enthält datierte, produktspezifische Quellen.
 
+## 2026-12-03 — Systemarchitektur und Wege in KI-Antworten
+
+**Herkunft:** Diese Erweiterung bewertet einen KI-generierten Architekturvorschlag, den die forschende Person am 2026-12-03 eingefügt hat. Für dieses Transkript wurde keine Freigabe-URL angegeben. Es ist eine Ideenquelle, kein Beleg für interne Anbieterarchitekturen. Die unten und im Anbietervergleich verlinkten offiziellen Quellen wurden separat geprüft; konzeptionelle Diagramme bleiben Projektmodelle, keine verifizierten Anbieterimplementierungen.
+
+### Drei Lebenszyklen statt einer universellen Pipeline
+
+Beschaffung und Aufbereitung, anfragebezogenes Retrieval sowie Antwortgenerierung trennen. Training ist ein eigener Weg: In Modellparametern gelernte Informationen sind keine durchsuchbare Kopie einer Website; eine Website-Aktualisierung ändert diese Parameter nicht automatisch.
+
+```text
+Beschaffung / Aufbereitung (konzeptionelle Alternativen):
+Links oder Sitemaps -> Discovery -> erlaubter HTTP-Abruf -> Antwort-HTML
+  -> Parsing [und optionales Browser-Rendering] -> Inhaltsrepräsentation
+  -> optionale Bereinigung / Deduplizierung / Segmentierung -> Suchspeicher
+
+Anfrage / Antwort (konzeptionelle Alternativen):
+Prompt -> Modell ohne externe Tools -> Antwort
+Prompt -> optionale Suche / Anfrageumformulierung -> mögliche Quellen
+  -> optionaler Neuabruf / Filterung / Reranking -> ausgewählter Kontext
+  -> Generierung -> Antwort mit möglichen Quellenlinks
+Prompt -> autorisierter Connector / API / bereitgestelltes Dokument -> Kontext
+  -> Generierung -> Antwort mit möglichen Quellenlinks
+
+Training (eigener Lebenszyklus):
+Erlaubte Sammlung -> Datenauswahl / Training -> Modellparameter
+```
+
+Stufen können entfallen, wiederholt, kombiniert oder anders angeordnet werden. Retrieval kann einen vorhandenen Index oder Cache ohne Abruf der aktuellen Seite nutzen; ein direkter URL-Abruf erfordert keine Suche. Zitierungen können während der Generierung oder durch umgebende Software entstehen und belegen keine unabhängige Validierung. Kein Diagramm bedeutet, dass jeder Prompt eine Websuche auslöst.
+
+### Retrieval ist nicht gleich Vektordatenbank
+
+| Verfahren                          | Konzeptionelle Aufgabe                                               | Unzulässige Schlussfolgerung                                                       |
+| ---------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Lexikalisches Retrieval            | Begriffe abgleichen, oft mit invertiertem Index und Ranking wie BM25 | Nicht zwingend Vektorsuche                                                         |
+| Dichtes Retrieval                  | Gelernte Repräsentationen, häufig Embeddings, vergleichen            | Keine separate kommerzielle Vektordatenbank erforderlich                           |
+| Hybrides Retrieval                 | Lexikalische und repräsentationsbasierte Signale kombinieren         | Keine universelle Fusions- oder Rankingformel                                      |
+| Entitäts-/Graph-Retrieval          | Entitäten auflösen oder explizite Beziehungen durchlaufen            | Schema.org auf einer Seite belegt keinen daraus aufgebauten Anbietergraphen        |
+| Retrieval-augmentierte Generierung | Abgerufene externe Informationen für die Generierung bereitstellen   | Schreibt weder Speichertechnologie noch Webcrawler oder universelle Chunkgröße vor |
+
+Als Grundlagenlektüre kombinieren [Lewis et al., _Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks_ (NeurIPS 2020)](https://arxiv.org/abs/2005.11401v4) einen vortrainierten Generator mit einem dichten Wikipedia-Index. Für diese Notiz wurden nur Abstract und bibliografischer Datensatz geprüft; dies ist keine vollständige Paper-Bewertung und kein Beleg für Frontend-Effekte oder interne Abläufe heutiger Assistenten.
+
+### Weitere Wege zur Bereitstellung von Inhalten
+
+„Für eine Anwendung verfügbar“ und „in öffentlichen KI-Suchantworten sichtbar“ sind unterschiedliche Ergebnisse.
+
+| Weg oder Technologie                                                | Funktion und Grenze                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Öffentliche Seiten, crawlbare Links, XML-Sitemaps                   | Eingaben für Discovery und Zugriff; keine Zusage für Indexierung oder Zitierung                                                                                                                                                                                                                                   |
+| Such-APIs                                                           | Können einer Anwendung gerankte Quellen, Snippets oder Text liefern; kein Beleg für Zulieferer eines Consumer-Assistenten                                                                                                                                                                                         |
+| Direkte URL-Tools                                                   | Können aktivierte Anwendungen mit einer bestimmten Ressource versorgen; Zugriffsbeschränkungen und unterstützte Formate gelten weiter                                                                                                                                                                             |
+| Uploads und berechtigungsgebundene Connectoren                      | Liefern Dokumente gemäß Anwendungs-/Kontoberechtigungen; machen diese nicht zu öffentlichen Suchtreffern                                                                                                                                                                                                          |
+| Über Tools angebotene APIs, einschließlich MCP                      | Das [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) standardisiert die Verbindung von Anwendungen mit Daten und Tools. Der Client muss die Integration unterstützen und konfigurieren; ein veröffentlichter MCP-Server listet eine Website nicht automatisch in KI-Antworten |
+| Strukturierte Daten und alternative Text-/Markdown-Repräsentationen | Können explizite Felder oder eine andere Dokumentdarstellung anbieten; Unterstützung und tatsächliche Nutzung sind pro Verbraucher zu prüfen. Sie ersetzen keine zugänglichen Seiteninhalte                                                                                                                       |
+| llms.txt                                                            | Unten erläuterter Vorschlag für Übersicht und Links; weder Standard für Crawlerberechtigungen noch belegte Sichtbarkeitsintervention                                                                                                                                                                              |
+
+robots.txt, Canonical-URLs, Sitemaps und strukturierte Daten nicht als austauschbare Steuerungen behandeln: Sie betreffen Crawling-Präferenzen, Kanonisierung, Discovery beziehungsweise Repräsentation. Nichts davon ersetzt Autorisierung.
+
+### Konsequenzen für diese Forschung
+
+Das vorgeschlagene Framework eignet sich als Fragenkarte, nicht als neuer Projektname, freigegebener Standard oder Ersatz des bestehenden Forschungslebenszyklus.
+
+- **Verfügbarkeit:** [EXP-002](/de/05-experiments/exp-002/) kann initiale und gerenderte Inhalte unter definierten Clients vergleichen. [Google dokumentiert JavaScript-Rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics); dies belegt keine Rendering-Unterstützung anderer Anbieter. Initiale HTML-Verfügbarkeit ist ein Kandidat für Robustheit, kein garantierter Zitationsvorteil.
+- **Extraktion und Beziehungen:** [EXP-001](/de/05-experiments/exp-001/) untersucht abgeglichenes Markup, [EXP-005](/de/05-experiments/exp-005/) eine gebündelte Rekonstruktion. DOM-Struktur, Barrierefreiheit und gemessene Extraktion sind unterschiedliche Ergebnisse. „Mehr semantische Elemente“ ist kein Korrektheitsscore.
+- **Strukturierte Fakten und Segmentierung:** [EXP-003](/de/05-experiments/exp-003/) für strukturierte Daten und [EXP-004](/de/05-experiments/exp-004/) für Quellstruktur und nachgelagertes Retrieval nutzen. DOM-Abschnitte müssen nicht zu Anbieter-Chunks werden; Embeddings implizieren keine einzig optimale Formulierung.
+- **Content/Noise:** Der vorgeschlagene Anteil relevanter Inhalte an allen extrahierten Inhalten entspricht bei gleichen Einheiten, Zuordnungen und Relevanzdefinitionen der primären Content Density von EXP-005. Er ist weder unabhängige Evidenz noch Anbieterranking-Metrik. Ergänzende, versteckte, rechtliche oder Oberflächeninhalte sind nicht automatisch Noise.
+- **Öffentliche Sichtbarkeit:** Ein späterer Anbietervergleich benötigt explizite Produkte, aktivierte Tools, Abfragesätze, Beobachtungszeitraum, Indexierungsbedingungen, Berechtigungen und Annotation der Quellenstützung. Eine Zitierung allein verrät keinen Beschaffungsweg; ihr Fehlen belegt keinen fehlgeschlagenen Crawl.
+
+Diese Notiz ergänzt, startet oder erweitert kein Experiment. Der vorgeschlagene Drei-Varianten-Vergleich vermischt Semantik, Tiefe und Rendering, sofern er nicht in abgeglichene Vergleiche gemäß EXP-001/EXP-002 aufgeteilt wird. Auch die Beispiele mit umgeschriebenen Inhalten verändern Wortlaut und Fakten und sind somit keine inhaltsgleichen experimentellen Fixtures. Keine GEO-/AEO-Guideline wird freigegeben.
+
 ## Discovery, Crawling, Indexierung und Ranking
 
 Discovery identifiziert mögliche Ressourcen, etwa über Links oder XML-Sitemaps. Crawling ruft Ressourcen ab. Rendering verarbeitet eine Seite und führt gegebenenfalls JavaScript aus. Indexierung analysiert und organisiert Inhalte für späteres Retrieval. Ranking ordnet Kandidaten für eine Anfrage. Keine dieser Stufen garantiert den Abschluss der nächsten.

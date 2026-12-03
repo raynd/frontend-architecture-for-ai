@@ -4,3 +4,6 @@ dist/
 .astro/
 *.log
 .DS_Store
+
+# Local EXP-005 source captures; do not commit website content.
+/subject-of-research-exp-005/

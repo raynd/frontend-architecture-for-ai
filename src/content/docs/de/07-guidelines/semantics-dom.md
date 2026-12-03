@@ -10,7 +10,74 @@ Semantische Elemente, Überschriftenhierarchie, Dokumentgliederung, Landmark-Reg
 ## Mögliche Forschungsfragen
 
 - Welche strukturellen Signale bleiben erhalten und werden von getesteten Extractors verwendet?
+- Beeinflussen dokumentweite Hierarchie und lokale Bezeichnung-Wert-Beziehungen die Extraktion, wenn der Inhalt konstant bleibt?
 - Lassen sich Extraktionseffekte von Textreihenfolge, Styling, Verschachtelung und Barrierefreiheit isolieren?
 - Stimmen gemessene maschinelle Ergebnisse mit Barrierefreiheit und HTML-Qualität überein?
+
+## Zu prüfendes Prinzip
+
+Die dokumentweite Hierarchie und lokale Beziehungen zwischen zusammengehörigen Inhalten (zum Beispiel Bezeichnung und Wert) im DOM explizit abbilden. Semantisches HTML verwenden, wenn es den Inhalt korrekt beschreibt; semantische Elemente nicht allein für einen Extractor ergänzen und Verschachtelungen nicht ohne Beleg reduzieren.
+
+DOM-LM und SimpDOM zeigen, dass gelernte Modelle DOM-Baum- oder Kontextinformationen benachbarter Knoten in bestimmten Extraktions- und Fragebeantwortungs-Benchmarks nutzen können ([PAPER-003: DOM-LM](/de/03-notes/paper-notes/dom-lm/), [PAPER-002: SimpDOM](/de/03-notes/paper-notes/simpdom/)). Keine der Studien vergleicht Frontend-Implementierungen oder semantisches mit generischem Markup; GEO-/AEO-Ergebnisse wurden ebenfalls nicht untersucht. Dies ist ein forschungsbasierter Kandidat, keine freigegebene Guideline. EXP-005 kann eine Gesamttransformation der Architektur untersuchen, aber allein keinen beobachteten Effekt einer einzelnen Strukturentscheidung zuordnen.
+
+### Veranschaulichende Markup-Vergleiche
+
+Diese Beispiele zeigen zu untersuchende Muster, keine experimentell belegten GEO-/AEO-Optimierungen. „Weniger explizit“ bedeutet, dass die Beziehung hauptsächlich von visueller Gestaltung oder Ausrichtung abhängt; generische Elemente sind nicht grundsätzlich falsch, wenn sie passend eingesetzt werden.
+
+**Weniger explizite Hierarchie**
+
+```html
+<div class="article">
+  <div class="page-title">DOM-Struktur</div>
+  <div class="section-title">Definition</div>
+  <div class="body">Das DOM bildet ein Dokument als verbundene Knoten ab.</div>
+</div>
+```
+
+**Klarere Hierarchie für einen eigenständigen Artikel**
+
+```html
+<main>
+  <article>
+    <h1>DOM-Struktur</h1>
+    <section>
+      <h2>Definition</h2>
+      <p>Das DOM bildet ein Dokument als verbundene Knoten ab.</p>
+    </section>
+  </article>
+</main>
+```
+
+**Weniger explizite Bezeichnung-Wert-Beziehung**
+
+```html
+<div class="specifications">
+  <div class="labels">
+    <span>Prozessor</span>
+    <span>Arbeitsspeicher</span>
+  </div>
+  <div class="values">
+    <span>Apple M4 Pro</span>
+    <span>24 GB</span>
+  </div>
+</div>
+```
+
+**Explizite Bezeichnung-Wert-Paare für Begriff-Beschreibung-Daten**
+
+```html
+<dl>
+  <div>
+    <dt>Prozessor</dt>
+    <dd>Apple M4 Pro</dd>
+  </div>
+  <div>
+    <dt>Arbeitsspeicher</dt>
+    <dd>24 GB</dd>
+  </div>
+</dl>
+```
+
+Die jeweils zweite Variante macht die beabsichtigte Beziehung im Markup klarer. Ob eine Änderung die Extraktion messbar verbessert, muss bei konstantem Inhalt getestet werden; diese Beispiele belegen keine Wirkung auf Sichtbarkeit, Rankings oder Zitationen in KI-Suchen.
 
 Es ist keine GEO-/AEO-Empfehlung freigegeben. [EXP-001](/de/05-experiments/exp-001/) und relevante Literatur berücksichtigen.

@@ -3,7 +3,7 @@
 Technical overview of the current implementation, for architecture review and knowledge sharing.
 
 - **Inspected:** 2026-11-20
-- **Scope:** initial architecture inspection, updated after the technical stabilization review, proposed EXP-005 registration, and protocol refinement. Changes are recorded in `PROJECT_CHANGELOG.md`.
+- **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005 registration and protocol refinement, and the targeted SimpDOM/DOM-LM appraisal. Changes are recorded in `PROJECT_CHANGELOG.md`.
 - **Toolchain:** Node.js 24.21.0; pnpm 11.25.0 is the selected package manager.
 
 > **Summary.** This is a **static documentation site**. All content lives as Markdown/Markdoc files in the repository, Astro + Starlight compile it to plain HTML/CSS/JS at build time, and any static file host can serve the `dist/` folder. There is **no backend server, no database, no API and no CMS**.
@@ -16,8 +16,8 @@ Technical overview of the current implementation, for architecture review and kn
 
 | Path                    | Purpose                                                                                              | Versioned         |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
-| `src/content/docs/en/`  | English documentation pages (71 files), the default locale                                           | yes               |
-| `src/content/docs/de/`  | German documentation pages (71 files), mirroring `en/` path by path                                  | yes               |
+| `src/content/docs/en/`  | English documentation pages (73 files), the default locale                                           | yes               |
+| `src/content/docs/de/`  | German documentation pages (73 files), mirroring `en/` path by path                                  | yes               |
 | `src/pages/404.astro`   | Custom static 404 page using Starlight's shared page layout                                          | yes               |
 | `src/content/i18n/`     | Project-specific UI strings (`en.json`, `de.json`)                                                   | yes               |
 | `src/content.config.ts` | Content collection definitions (`docs`, `i18n`)                                                      | yes               |

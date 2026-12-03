@@ -9,9 +9,9 @@ Technical overview of the current implementation, for architecture review and kn
 
 > **Summary.** This is a **static documentation site**. All content lives as Markdown/Markdoc files in the repository, Astro + Starlight compile it to plain HTML/CSS/JS at build time, and any static file host can serve the `dist/` folder. There is **no backend server, no database, no API and no CMS**.
 
-The current navigation separates **Knowledge** (AI systems, website architecture, acquisition/processing/evaluation), **Research workspace** (foundation through evidence), **Architecture Guidelines**, and **Reference**. Knowledge maps link to canonical records; guidelines are a separate provisional synthesis, not a second research register. See [the refinement report](REVIEW_AND_REFINEMENT_REPORT.md) for current validation and limitations; earlier checks below are historical.
+The current navigation separates **Knowledge** (AI systems, website architecture, acquisition/processing/evaluation), **Research workspace** (foundation through evidence), **Architecture Guidelines**, and **Reference**. Knowledge maps link to canonical records; guidelines are a separate provisional synthesis, not a second research register. Current validation and limitations are summarized below; earlier checks retain their historical scope.
 
-**Current validation (2026-12-03):** `pnpm run validate` passed with a missing-`SITE_URL` sitemap warning; 16,465 rendered internal links/fragments resolved and 77 locale paths matched in each language. Targeted headless Chrome checks covered navigation, keyboard/focus, language switching, Knowledge search and selected metadata. The 404 publication metadata issue and broader accessibility/device testing remain open.
+**Validation (2026-12-03):** `pnpm run validate` passed with a missing-`SITE_URL` sitemap warning; 16,465 rendered internal links/fragments resolved and 77 locale paths matched in each language. Targeted headless Chrome checks covered desktop/mobile navigation, keyboard/focus, language switching, all eight localized Knowledge page searches and title/description presence on the bilingual AI systems page. These checks are not a full accessibility, visual or device audit. The 404 publication metadata issue and broader accessibility/device testing remain open.
 
 ---
 
@@ -188,7 +188,7 @@ These IDs are identical in both locales:
 - Existing records: `H-001`–`H-006` and `EXP-001`–`EXP-004`
 - Proposed record: `EXP-005` — one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results)
 - Registered literature sources: `PAPER-001` — HtmlRAG, `PAPER-002` — SimpDOM and `PAPER-003` — DOM-LM (same IDs in both locales)
-- Reserved formats for new records: `PAPER-###`, `HYP-###`, `EXP-###`, `FIND-###` and `FE-###`
+- Formats for new records: `PAPER-###`, `H-###`, `EXP-###`, `FIND-###` and `FE-###`
 
 ### 1.6 Components
 

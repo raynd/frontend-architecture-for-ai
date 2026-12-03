@@ -6,12 +6,17 @@ Summary of changes since project initialization.
 
 ---
 
+## Repository cleanup — 2026-12-03
+
+- Standardized new hypothesis IDs on `H-###`, retaining all existing IDs, research links and routes. Updated the README, project map and both research approach pages.
+- Removed the completed root review and rename reports; their validation scope, limitations and rename history remain summarized in this changelog and the project map. Historical audit and migration records remain under `docs/architecture/`.
+
 ## Architecture refinement and validation — 2026-12-03
 
 - Reviewed the Knowledge/refactoring commit `d5e25ab`: it added four subject-map pages per locale, grouped Knowledge and Research workspace in `astro.config.mjs`, exposed paper appraisals, and updated the README, project map, changelog, research summaries and historical architecture records. No existing research route or ID was moved.
-- Refined the README and project map; added [the review report](REVIEW_AND_REFINEMENT_REPORT.md) and [repository name proposal](REPOSITORY_RENAME_PROPOSAL.md). Extended the three bilingual domain maps with traceable research/guideline links and future-topic candidates; no subject page was added.
+- Refined the README and project map; added a review report and repository name proposal (subsequently removed in the cleanup above). Extended the three bilingual domain maps with traceable research/guideline links and future-topic candidates; no subject page was added.
 - Updated both guideline indexes and Markdoc templates to distinguish standards, evidence-supported recommendations and experimental candidates while retaining the existing evidence policy. No research result, approved guideline or status was introduced.
-- Validation: `pnpm run validate` passed; the build produced 155 pages and Pagefind indexed 156 HTML files, with the expected missing-`SITE_URL` sitemap warning. An ad hoc rendered check found zero issues in 16,465 internal links/fragments and matching 77 EN/77 DE paths. Headless Chrome checked desktop/mobile navigation, keyboard/focus, locale switching, metadata on the AI systems page and search for the eight localized Knowledge pages; see the report for scope.
+- Validation: `pnpm run validate` passed; the build produced 155 pages and Pagefind indexed 156 HTML files, with the expected missing-`SITE_URL` sitemap warning. An ad hoc rendered check found zero issues in 16,465 internal links/fragments and matching 77 EN/77 DE paths. Headless Chrome checked desktop/mobile navigation, keyboard/focus, locale switching, metadata on the AI systems page and search for the eight localized Knowledge pages. These targeted checks were not a full accessibility, visual or device audit.
 - Remaining: research and experiment approval/execution, broader accessibility and browser coverage, a real deployment origin and the documented 404 metadata issue. The GitHub rename had already occurred before this review; no new rename was performed.
 
 ## Repository and project name — 2026-12-03

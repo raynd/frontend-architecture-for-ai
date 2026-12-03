@@ -99,12 +99,12 @@ Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP
 | Prefix      | Meaning                              |
 | ----------- | ------------------------------------ |
 | `PAPER-###` | Literature source or paper appraisal |
-| `HYP-###`   | Hypothesis                           |
+| `H-###`     | Hypothesis                           |
 | `EXP-###`   | Experiment                           |
 | `FIND-###`  | Research finding                     |
 | `FE-###`    | Frontend architecture guideline      |
 
-`H-###` is the legacy hypothesis prefix; do not rename existing `H-` records. `###` represents a numeric identifier, not a status or evidence level.
+`###` represents a numeric identifier, not a status or evidence level.
 
 Markdoc has one shared configuration; its status and evidence schemas are language-independent, while localized labels are supplied by each content file.
 

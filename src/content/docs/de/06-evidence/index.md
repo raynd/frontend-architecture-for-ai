@@ -3,7 +3,7 @@ title: Erkenntnisse und Evidenz
 description: Evidenzklassifikation und nachvollziehbare Synthese der Forschung.
 ---
 
-Es wurden noch keine Erkenntnisse oder Schlussfolgerungen dokumentiert. Ein Evidenz-Level wird erst vergeben, wenn Quellen oder Versuchsergebnisse dokumentiert und bewertet wurden.
+Es wurden noch keine Projekterkenntnisse oder Schlussfolgerungen dokumentiert. Die [Evidenzmatrix](/de/06-evidence/matrix/) enthält zwei aussagenspezifische C-Bewertungen begutachteter veröffentlichter Studien; sie sind indirekte Frontend-Evidenz, keine Ergebnisse von Projektexperimenten. Ein Evidenz-Level wird erst vergeben, wenn Quellen oder Versuchsergebnisse dokumentiert und bewertet wurden.
 
 ## Evidenz-Level
 

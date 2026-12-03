@@ -3,7 +3,7 @@ title: Findings & Evidence
 description: Evidence classification and traceable research synthesis.
 ---
 
-No findings or conclusions have been recorded. Do not assign an evidence level until sources or experimental results have been documented and appraised.
+No project findings or conclusions have been recorded. The [evidence matrix](/en/06-evidence/matrix/) contains two claim-specific C assessments of appraised published studies; these are indirect frontend evidence, not project experiment results. Assign an evidence level only when sources or experimental results have been documented and appraised.
 
 ## Evidence levels
 

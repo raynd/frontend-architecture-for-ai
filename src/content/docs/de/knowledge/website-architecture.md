@@ -1,0 +1,22 @@
+---
+title: Website- und Inhaltsarchitektur
+description: Entscheidungen zu Inhalten, HTML, Auslieferung und Qualität mit Forschungsfragen und Leitlinienkandidaten verbinden.
+---
+
+Website-Architektur umfasst redaktionelle Informationen, Content-Modelle, Dokumentstruktur, Implementierung und Auslieferung – nicht nur semantisches HTML. Diese Entscheidungen beeinflussen, was eine Website einem Client anbietet; was ein externes System übernimmt oder nutzt, muss getrennt untersucht werden.
+
+## Inhalte und Dokumentstruktur
+
+Die [Literatur zu semantischem HTML und DOM](/de/02-literature/semantics-dom/) und der [Leitlinienbereich Content-Architektur](/de/07-guidelines/content-architecture/) formulieren Fragen zu Überschriften, Beziehungen, Abschnitten und Extraktion. Der [Leitlinienbereich zu semantischem HTML](/de/07-guidelines/semantics-dom/) enthält illustrative Musterkandidaten, keine validierten GEO-Empfehlungen. Das [Glossar](/de/13-reference/glossary/) enthält Terminologie und Elementdefinitionen.
+
+[Literatur zu strukturierten Daten](/de/02-literature/structured-data/) und [Entitätenarchitektur](/de/07-guidelines/entities/) behandeln Metadaten und Entitätsbeziehungen. Strukturierte Daten, sichtbare Inhalte und zusätzliche Fakten sind unterschiedliche Variablen; ihre Nutzung muss für den jeweiligen Konsumenten belegt werden.
+
+## Implementierung und Auslieferung
+
+Der [Literaturbereich zu Rendering und Crawling](/de/02-literature/rendering-crawling/) und [EXP-002](/de/05-experiments/exp-002/) untersuchen die Verfügbarkeit bei unterschiedlichen Rendering-Strategien. Bezeichnungen wie SSR, SSG, CSR und Hybrid beschreiben für sich genommen weder die genaue initiale Antwort noch das gerenderte DOM oder das Crawler-Verhalten. Auch Routing, Caching, Hydration und Fehlerbehandlung prägen den Zugriff.
+
+## Übergreifende Qualität und Evaluation
+
+[Barrierefreiheit](/de/07-guidelines/accessibility/) und [Performance](/de/07-guidelines/performance/) haben eigenständige menschzentrierte und technische Begründungen. Konformität oder schnellere Auslieferung belegt für sich genommen keine Vorteile bei Retrieval oder Zitierung. Auch Inhaltsqualität, Herkunft, Sicherheit, Mehrsprachigkeit und Wartbarkeit müssen im jeweiligen Kontext bewertet werden.
+
+Die Forschungsgrenzen stehen unter [Umfang](/de/01-foundation/scope/) und [Forschungsfragen](/de/01-foundation/questions/); zur stufenbezogenen Messung siehe [Beschaffung, Verarbeitung und Evaluation](/de/knowledge/processing-and-evaluation/).

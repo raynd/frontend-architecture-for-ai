@@ -3,7 +3,7 @@ title: Hypotheses
 description: Provisional hypotheses and their status.
 ---
 
-All initial hypotheses are **Proposed**. No supporting literature has been appraised and no experiment has been run. Hypotheses must not be changed to Supported or Rejected without linked evidence and a documented interpretation.
+All initial hypotheses are **Proposed**. The [paper appraisals](/en/03-notes/paper-notes/) provide indirect context for some hypotheses, not direct confirmation of the proposed frontend interventions. No experiment has been run. Hypotheses must not be changed to Supported or Rejected without linked evidence and a documented interpretation.
 
 | ID    | Hypothesis area                          | Status   | Proposed experiment                    |
 | ----- | ---------------------------------------- | -------- | -------------------------------------- |

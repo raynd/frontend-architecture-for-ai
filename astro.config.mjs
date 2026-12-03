@@ -2,13 +2,16 @@ import markdoc from '@astrojs/markdoc';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
-const sections = [
+const researchSections = [
   ['01-foundation', '01 — Research Foundation', '01 — Forschungsgrundlagen'],
   ['02-literature', '02 — Literature Review', '02 — Literaturrecherche'],
   ['03-notes', '03 — Research Notes', '03 — Forschungsnotizen'],
   ['04-hypotheses', '04 — Hypotheses', '04 — Hypothesen'],
   ['05-experiments', '05 — Experiments', '05 — Experimente'],
   ['06-evidence', '06 — Findings & Evidence', '06 — Erkenntnisse & Evidenz'],
+];
+
+const guidanceAndReferenceSections = [
   [
     '07-guidelines',
     '07 — Frontend Architecture Guidelines',
@@ -33,7 +36,12 @@ const sectionItems = {
     {
       label: 'Paper Notes',
       translations: { de: 'Paper-Notizen' },
-      items: ['03-notes/paper-notes', '03-notes/paper-notes/htmlrag'],
+      items: [
+        '03-notes/paper-notes',
+        '03-notes/paper-notes/htmlrag',
+        '03-notes/paper-notes/simpdom',
+        '03-notes/paper-notes/dom-lm',
+      ],
     },
     'ideas-questions',
     'meeting-notes',
@@ -60,6 +68,25 @@ const subgroups = {
   ],
   '07-guidelines': [['templates', 'Templates', 'Vorlagen']],
 };
+
+const sectionNavigation = ([directory, label, germanLabel]) => ({
+  label,
+  translations: { de: germanLabel },
+  items: sectionItems[directory]
+    ? [
+        ...sectionItems[directory].map((page) =>
+          typeof page === 'string'
+            ? { slug: page === 'index' ? directory : `${directory}/${page}` }
+            : page,
+        ),
+        ...subgroups[directory].map(([subdirectory, label, germanLabel]) => ({
+          label,
+          translations: { de: germanLabel },
+          items: [{ autogenerate: { directory: `${directory}/${subdirectory}` } }],
+        })),
+      ]
+    : [{ autogenerate: { directory } }],
+});
 
 export default defineConfig({
   site: process.env.SITE_URL,
@@ -96,24 +123,22 @@ export default defineConfig({
           label: '00 — Research Dashboard',
           translations: { de: '00 — Forschungs-Dashboard' },
         },
-        ...sections.map(([directory, label, germanLabel]) => ({
-          label,
-          translations: { de: germanLabel },
-          items: sectionItems[directory]
-            ? [
-                ...sectionItems[directory].map((page) =>
-                  typeof page === 'string'
-                    ? { slug: page === 'index' ? directory : `${directory}/${page}` }
-                    : page,
-                ),
-                ...subgroups[directory].map(([subdirectory, label, germanLabel]) => ({
-                  label,
-                  translations: { de: germanLabel },
-                  items: [{ autogenerate: { directory: `${directory}/${subdirectory}` } }],
-                })),
-              ]
-            : [{ autogenerate: { directory } }],
-        })),
+        {
+          label: 'Knowledge',
+          translations: { de: 'Wissensgebiete' },
+          items: [
+            'knowledge',
+            'knowledge/ai-systems',
+            'knowledge/website-architecture',
+            'knowledge/processing-and-evaluation',
+          ],
+        },
+        {
+          label: 'Research workspace',
+          translations: { de: 'Forschungsarbeitsbereich' },
+          items: researchSections.map(sectionNavigation),
+        },
+        ...guidanceAndReferenceSections.map(sectionNavigation),
       ],
     }),
   ],

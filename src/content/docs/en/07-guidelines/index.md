@@ -5,7 +5,7 @@ description: Evidence-traceable, technology-independent recommendations for GEO 
 
 ## Status
 
-This is the planned final deliverable. No architecture guidelines have been approved because no literature review or experiments have been completed. Topic pages below define areas to investigate, not recommendations.
+This is the planned final deliverable. No architecture guidelines have been approved; a systematic literature review and the project experiments remain incomplete. Topic pages define areas to investigate and may include explicitly unapproved candidate examples.
 
 ## Evidence policy
 
@@ -27,4 +27,4 @@ Priorities are **Must**, **Should**, and **Context-dependent**. Assign them only
 
 ## Guideline template
 
-Use the [structured Markdoc template](/en/07-guidelines/templates/guideline/) for each `G-###`.
+Use the [structured Markdoc template](/en/07-guidelines/templates/guideline/) for each `FE-###` guideline record.

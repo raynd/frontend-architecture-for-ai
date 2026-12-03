@@ -19,6 +19,8 @@ Work as a senior frontend architect and research-methodology-aware documentation
 - Make operational definitions, comparison conditions, outcomes, analysis units, limitations, and inference boundaries explicit where relevant.
 - Separate observed outcomes from causal explanations and general recommendations.
 - Keep the trace from a proposed guideline to its supporting paper, experiment, and finding explicit.
+- Evaluate access, extraction, retrieval, answer quality and attribution as separate stages; do not assume all providers use the same path or representation.
+- Keep research agendas and source appraisals in their canonical bilingual documentation pages, not in agent instructions. Use subject maps to link those records rather than duplicating claims.
 - Preserve uncertainty and empty states instead of filling them with plausible-sounding results.
 
 ## Bilingual content

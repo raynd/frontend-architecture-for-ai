@@ -12,6 +12,7 @@ The documentation is bilingual: English is under `src/content/docs/en/` and Germ
 - Distinguish published evidence, project observations, proposed hypotheses, and unverified assumptions.
 - Do not describe a proposed or unexecuted experiment as completed or present unsupported recommendations as established findings.
 - Preserve research claims and IDs when translating; use natural, technically accurate German.
+- Distinguish the website under study from external discovery, processing and answer systems. Scope provider statements to the documented product and date; do not infer undisclosed pipelines or causal effects from citations.
 
 ## Implementation conventions
 
@@ -20,6 +21,9 @@ The documentation is bilingual: English is under `src/content/docs/en/` and Germ
 - Extend the existing Astro, Starlight, and Markdoc architecture; avoid unnecessary dependencies and unrelated refactors.
 - Use Markdown for free-form notes and Markdoc for validated research objects. Keep shared Markdoc schemas language-independent.
 - Keep internal links locale-prefixed (`/en/...` or `/de/...`) and update both language versions for user-facing documentation changes.
+- Keep subject knowledge, research lifecycle records and practical guidelines distinct and linked to canonical sources; do not create empty pages or duplicate research claims merely to populate navigation.
+- Preserve existing routes and heading fragments. Before relocating existing documentation, obtain explicit approval and plan and validate bilingual redirects and fragment compatibility for the actual host.
+- Set `SITE_URL` only to an approved deployment URL; do not invent a canonical origin.
 - For frontend UI, HTML, CSS, accessibility, performance, or client-side JavaScript work, consult the project skill `.github/skills/modern-web-guidance/SKILL.md` before implementation.
 - Do not install or add the deferred Python research toolchain unless explicitly requested.
 

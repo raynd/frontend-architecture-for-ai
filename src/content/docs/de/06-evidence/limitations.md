@@ -5,7 +5,7 @@ description: Methodische und interpretative Einschränkungen des Gesamtprojekts.
 
 ## Aktuelle Einschränkungen
 
-- Primärliteratur wurde noch nicht ausgewertet; Experimente wurden nicht durchgeführt.
+- Drei Primärquellen wurden gezielt bewertet; eine systematische Literatursynthese und Projektexperimente stehen noch aus.
 - Ziel-Crawler, Retrieval-Systeme und Tools wurden noch nicht ausgewählt.
 - Vorgeschlagene Metriken und Kontrollen wurden noch nicht pilotiert.
 - Externe Antwortsysteme können undurchsichtig, dynamisch, personalisiert und nicht reproduzierbar sein.

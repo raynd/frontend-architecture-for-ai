@@ -10,6 +10,8 @@ description: Index of free-form Markdown notes and structured Markdoc research r
 
 ## Note areas
 
+For a subject-oriented entry point to these notes and related research, see the [Knowledge map](/en/knowledge/).
+
 - [Paper Notes](/en/03-notes/paper-notes/)
 - [Technical Notes](/en/03-notes/technical-notes/)
 - [Architecture Observations](/en/03-notes/architecture-observations/)

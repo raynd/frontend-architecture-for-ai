@@ -9,6 +9,8 @@ This project studies how frontend implementation choices may affect how web cont
 
 The intended deliverable is a set of technology-independent guidelines whose recommendations are traceable to sources, experiment results, and explicit evidence assessments.
 
+For a subject-oriented overview, start with the [Knowledge map](/en/knowledge/).
+
 ## Research lifecycle
 
 1. Establish the research problem, questions, scope, and method.

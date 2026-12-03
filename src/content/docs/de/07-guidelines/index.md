@@ -5,7 +5,7 @@ description: Evidenzbasierte, technologieunabhängige Empfehlungen für GEO und 
 
 ## Status
 
-Dies ist das geplante Endergebnis. Da Literaturrecherche und Experimente noch nicht abgeschlossen sind, wurde keine Architektur-Leitlinie freigegeben. Die folgenden Seiten sind zu untersuchende Themenbereiche, keine Empfehlungen.
+Dies ist das geplante Endergebnis. Es wurde keine Architektur-Leitlinie freigegeben; eine systematische Literaturrecherche und die Projektexperimente stehen noch aus. Die folgenden Seiten beschreiben zu untersuchende Themenbereiche und können ausdrücklich nicht freigegebene Beispiele enthalten.
 
 ## Evidenzrichtlinie
 
@@ -27,4 +27,4 @@ Prioritäten: **Muss**, **Sollte** und **Kontextabhängig**. Sie erst nach Bewer
 
 ## Vorlage
 
-Für jede `G-###`-Leitlinie die [Markdoc-Vorlage](/de/07-guidelines/templates/guideline/) verwenden.
+Für jede `FE-###`-Leitlinie die [Markdoc-Vorlage](/de/07-guidelines/templates/guideline/) verwenden.

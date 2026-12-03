@@ -3,7 +3,7 @@ title: Hypothesen
 description: Vorläufige Hypothesen und ihr Status.
 ---
 
-Alle sechs Ausgangshypothesen haben den Status **Vorgeschlagen**. Literatur wurde noch nicht bewertet und Experimente wurden nicht durchgeführt. Eine Hypothese darf erst nach dokumentierter Evidenz und begründeter Interpretation als bestätigt oder widerlegt eingestuft werden.
+Alle sechs Ausgangshypothesen haben den Status **Vorgeschlagen**. Die [Paper-Bewertungen](/de/03-notes/paper-notes/) liefern für einige Hypothesen indirekten Kontext, bestätigen aber die vorgeschlagenen Frontend-Eingriffe nicht direkt. Experimente wurden nicht durchgeführt. Eine Hypothese darf erst nach dokumentierter Evidenz und begründeter Interpretation als gestützt oder widerlegt eingestuft werden.
 
 | ID    | Hypothesenbereich                       | Status        | Vorgeschlagenes Experiment             |
 | ----- | --------------------------------------- | ------------- | -------------------------------------- |

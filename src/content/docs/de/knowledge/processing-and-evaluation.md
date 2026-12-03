@@ -1,0 +1,23 @@
+---
+title: Beschaffung, Verarbeitung und Evaluation
+description: Mögliche Transformationen von Informationen verfolgen und jede Stufe getrennt bewerten.
+---
+
+Inhalte können über Entdeckung und Crawling, nutzerinitiierte Abrufe, eine API oder eine autorisierte Quelle in ein Informationssystem gelangen. Diese Wege unterliegen unterschiedlichen Regeln; nicht jedes System crawlt, rendert JavaScript oder speichert dieselben Artefakte. Siehe [Crawler und Inhaltsbeschaffung](/de/03-notes/crawlers-content-acquisition/) und den datierten [Anbietervergleich](/de/03-notes/ai-search-provider-access/).
+
+## Mögliche Transformationen
+
+Bei einer Webantwort sind Quell-HTML, browsergerendertes DOM, Parser-Ausgabe, extrahierter oder normalisierter Text sowie mögliche Chunks oder Indexeinträge zu unterscheiden. Ein System kann wiederkehrende Seitenelemente entfernen, ausgewählte Struktur erhalten oder abflachen. [HTML-Inhaltsverarbeitung](/de/02-literature/html-content-processing/) erläutert diese Stufen; [HTML und Klartext](/de/02-literature/html-vs-plain-text/) behandelt Repräsentationen. Die [Paper-Bewertungen](/de/03-notes/paper-notes/) dokumentieren die jeweiligen Untersuchungsbedingungen und Grenzen.
+
+Dies ist eine konzeptionelle Übersicht, keine Aussage, dass ein bestimmter Anbieter denselben Parser, Chunker, Index oder Seitensnapshot verwendet. Eine Website kontrolliert einige Eingaben und Auslieferungsentscheidungen, nicht die externe Repräsentation.
+
+## Ergebnisse auf ihrer jeweiligen Stufe messen
+
+| Stufe                        | Beispielfrage                                                                    | Grenze                                                            |
+| ---------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Zugriff                      | War die beabsichtigte Antwort für den angegebenen Client verfügbar?              | Verfügbarkeit ist keine Indexierung.                              |
+| Extraktion                   | Hat eine benannte Pipeline Zielfakten und Kontext erhalten?                      | Extrahierter Text wird nicht zwingend abgerufen.                  |
+| Retrieval                    | Wurden als relevant bewertete Einheiten für ein festgelegtes Query-Set gefunden? | Ein lokaler Index repräsentiert nicht alle Anbieter.              |
+| Antwort und Quellenzuordnung | Sind Antwortaussagen korrekt und durch zitierte Quellen gestützt?                | Zitierhäufigkeit allein misst weder Belegbarkeit noch Kausalität. |
+
+Die gemeinsamen [Metriken](/de/05-experiments/metrics/) und den [Analyseplan](/de/05-experiments/analysis-plan/) verwenden, um Artefakte, Nenner, Vergleiche und Unsicherheit vor einem Lauf festzulegen. [EXP-004](/de/05-experiments/exp-004/) schlägt einen kontrollierten lokalen Verarbeitungs-/Retrieval-Vergleich vor; [EXP-005](/de/05-experiments/exp-005/) eine gebündelte Fallstudie, die einzelne Architekturfaktoren nicht isolieren kann. Keines der Experimente wurde durchgeführt.

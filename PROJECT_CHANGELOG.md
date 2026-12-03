@@ -6,6 +6,17 @@ Summary of changes since project initialization.
 
 ---
 
+## Root documentation cleanup — 2026-12-03
+
+- Consolidated the refactoring's research agenda into the bilingual research-gaps pages and added durable architecture and evidence-handling conventions to the Copilot instructions and research agent.
+- Kept the original repository audit and page-by-page migration map as historical records under `docs/architecture/`; removed the superseded root design, domain model, implementation plan and gap-analysis documents. Current project documentation remains in the README and project map.
+
+## Knowledge navigation and research workspace — 2026-12-03
+
+- Added four paired English/German Knowledge pages linking the external information ecosystem, website architecture, processing and evaluation to existing canonical research records. Grouped the lifecycle separately in the Starlight sidebar while keeping guidelines and reference distinct, and exposed all three paper appraisals in navigation.
+- Corrected stale dashboard, hypothesis and evidence summaries, linked indirect HtmlRAG context without upgrading evidence, and aligned the guideline index with the existing `FE-###` template convention. Updated the README and project map. No research page was moved, no experiment was run and no guideline was approved.
+- Preserved existing IDs, statuses and evidence classifications. The workspace remains local-first; production `SITE_URL` and EXP-005 permissions remain unresolved.
+
 ## AI acquisition and request architecture — 2026-12-03
 
 - Extended the existing bilingual acquisition notes with conceptual lifecycle diagrams, retrieval approaches, APIs/connectors/MCP and llms.txt boundaries, and a critical appraisal of a researcher-supplied AI conversation.

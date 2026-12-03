@@ -10,6 +10,8 @@ description: Übersicht freier Markdown-Notizen und strukturierter Markdoc-Forsc
 
 ## Bereiche
 
+Die [Themenübersicht](/de/knowledge/) bietet einen fachlichen Einstieg zu diesen Notizen und verwandter Forschung.
+
 - [Paper-Notizen](/de/03-notes/paper-notes/)
 - [Technische Notizen](/de/03-notes/technical-notes/)
 - [Architekturbeobachtungen](/de/03-notes/architecture-observations/)

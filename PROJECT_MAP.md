@@ -2,9 +2,10 @@
 
 Technical overview of the current implementation, for architecture review and knowledge sharing.
 
-- **Inspected:** 2026-11-20
-- **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005 registration and protocol refinement, and the targeted SimpDOM/DOM-LM appraisal. Changes are recorded in `PROJECT_CHANGELOG.md`.
+- **Inspected:** 2026-11-20; content and navigation updated 2026-12-03.
+- **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005, targeted paper appraisals and the knowledge-navigation refactoring. Changes are recorded in `PROJECT_CHANGELOG.md`; historical test results below retain their original scope.
 - **Toolchain:** Node.js 24.21.0; pnpm 11.25.0 is the selected package manager.
+- **Historical architecture records:** the [repository audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) capture the pre-refactoring baseline; current research gaps are maintained in the bilingual documentation.
 
 > **Summary.** This is a **static documentation site**. All content lives as Markdown/Markdoc files in the repository, Astro + Starlight compile it to plain HTML/CSS/JS at build time, and any static file host can serve the `dist/` folder. There is **no backend server, no database, no API and no CMS**.
 
@@ -16,8 +17,8 @@ Technical overview of the current implementation, for architecture review and kn
 
 | Path                    | Purpose                                                                                              | Versioned         |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
-| `src/content/docs/en/`  | English documentation pages (73 files), the default locale                                           | yes               |
-| `src/content/docs/de/`  | German documentation pages (73 files), mirroring `en/` path by path                                  | yes               |
+| `src/content/docs/en/`  | English documentation pages (77 files), the default locale                                           | yes               |
+| `src/content/docs/de/`  | German documentation pages (77 files), mirroring `en/` path by path                                  | yes               |
 | `src/pages/404.astro`   | Custom static 404 page using Starlight's shared page layout                                          | yes               |
 | `src/content/i18n/`     | Project-specific UI strings (`en.json`, `de.json`)                                                   | yes               |
 | `src/content.config.ts` | Content collection definitions (`docs`, `i18n`)                                                      | yes               |
@@ -43,14 +44,14 @@ Technical overview of the current implementation, for architecture review and kn
 
 ### 1.3 Starlight configuration
 
-| Setting         | Value                                                                                                                                                                                                                                                                                                                                    |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`         | Localized: EN “Frontend Architecture for GEO & AEO”, DE “Frontend-Architektur für GEO & AEO”                                                                                                                                                                                                                                             |
-| `description`   | One English site description, used as the fallback meta description                                                                                                                                                                                                                                                                      |
-| `defaultLocale` | `en`                                                                                                                                                                                                                                                                                                                                     |
-| `locales`       | `en` (English), `de` (Deutsch). Both are prefixed, so URLs are `/en/…` and `/de/…`.                                                                                                                                                                                                                                                      |
-| `customCss`     | `layers.css`, `custom.css`, `components/{badge,dashboard,data-table,research-card,toggletip}.css`, in that order                                                                                                                                                                                                                         |
-| `sidebar`       | Dashboard plus eight localized groups `01`–`07` and `13 — Reference`. Sections 03 and 07 explicitly list page slugs and localized subgroups. Research Notes groups Architecture, AI Content Discovery, and Paper Notes; Journal/Templates contents and other sections are autogenerated. Page titles remain localized through Starlight. |
+| Setting         | Value                                                                                                                                                                                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`         | Localized: EN “Frontend Architecture for GEO & AEO”, DE “Frontend-Architektur für GEO & AEO”                                                                                                                                                                                               |
+| `description`   | One English site description, used as the fallback meta description                                                                                                                                                                                                                        |
+| `defaultLocale` | `en`                                                                                                                                                                                                                                                                                       |
+| `locales`       | `en` (English), `de` (Deutsch). Both are prefixed, so URLs are `/en/…` and `/de/…`.                                                                                                                                                                                                        |
+| `customCss`     | `layers.css`, `custom.css`, `components/{badge,dashboard,data-table,research-card,toggletip}.css`, in that order                                                                                                                                                                           |
+| `sidebar`       | Dashboard, Knowledge, Research workspace (sections 01–06), Guidelines and Reference. Knowledge and sections 03 and 07 explicitly list page slugs and localized subgroups; Journal/Templates contents and other sections are autogenerated. Page titles remain localized through Starlight. |
 
 Starlight features in use without extra configuration:
 
@@ -61,24 +62,27 @@ Starlight features in use without extra configuration:
 - Custom `/404.html` route rendered with Starlight's shared page layout
 - `@astrojs/sitemap`, which Starlight enables automatically when `site` is set
 
-**Three-level sidebar navigation**
+**Nested sidebar navigation**
 
-Starlight's native recursive `items` configuration supports area → subsection → page. Journal and Templates use this structure; Research Notes also groups architecture, acquisition, and paper appraisals:
+Starlight's native recursive `items` configuration groups lifecycle areas within Research workspace. Journal and Templates are autogenerated; Research Notes also groups architecture, acquisition and paper appraisals:
 
 ```text
-03 — Research Notes / Forschungsnotizen                       (level 1)
-├── Architecture / Architektur                               (level 2)
-│   ├── Architecture Observations / Architekturbeobachtungen (level 3)
-│   └── Technical Notes / Technische Notizen                 (level 3)
-├── AI Content Discovery / KI-Inhaltserschließung             (level 2)
-│   ├── Crawlers & Content Acquisition                       (level 3)
-│   └── AI Search Provider Access                            (level 3)
-└── Paper Notes / Paper-Notizen                               (level 2)
-    ├── Paper Notes / Paper-Notizen (existing template/index) (level 3)
-    └── PAPER-001 — HtmlRAG                                   (level 3)
+Research workspace / Forschungsarbeitsbereich
+└── 03 — Research Notes / Forschungsnotizen
+    ├── Architecture / Architektur
+    │   ├── Architecture Observations / Architekturbeobachtungen
+    │   └── Technical Notes / Technische Notizen
+    ├── AI Content Discovery / KI-Inhaltserschließung
+    │   ├── Crawlers & Content Acquisition
+    │   └── AI Search Provider Access
+    └── Paper Notes / Paper-Notizen
+        ├── Paper Notes / Paper-Notizen (index)
+        ├── PAPER-001 — HtmlRAG
+        ├── PAPER-002 — SimpDOM
+        └── PAPER-003 — DOM-LM
 ```
 
-In `sectionItems['03-notes']` in `astro.config.mjs`, a group object has a `label`, `translations.de`, and `items` containing the two existing locale-independent slugs. String entries remain section-relative page names; group objects are passed directly to Starlight. For example:
+In `sectionItems['03-notes']` in `astro.config.mjs`, a group object has a `label`, `translations.de`, and locale-independent `items`. String entries remain section-relative page names; group objects are passed directly to Starlight. For example:
 
 ```js
 {
@@ -88,7 +92,7 @@ In `sectionItems['03-notes']` in `astro.config.mjs`, a group object has a `label
 }
 ```
 
-No existing source page was moved. Five research pages were added per locale, including `03-notes/paper-notes/htmlrag.md`; the existing `03-notes/paper-notes.md` remains the template/index at its unchanged URL. Paper Notes explicitly lists both slugs to avoid adding a fourth navigation level. Add new paper slugs to that group's `items`; Journal/Templates groups continue to discover nested pages automatically. Literature Review automatically includes the two new HTML processing/representation pages.
+No existing source page was moved. The existing `03-notes/paper-notes.md` remains the template/index at its unchanged URL. Paper Notes explicitly lists all three source appraisals; add new paper slugs to that group's `items`. Journal/Templates groups continue to discover nested pages automatically. The four Knowledge pages are explicitly listed in the sidebar and link to canonical records.
 
 Starlight renders nested `<ul>` lists and `<details>/<summary>` disclosures, indents descendants, marks the active link with `aria-current="page"` and opens its ancestor groups. Its existing mobile sidebar and keyboard behavior are preserved. No custom component, CSS, ARIA tree role, JavaScript or dependency was needed.
 
@@ -128,13 +132,14 @@ The content is organized into these sections:
 ```
 src/content/docs/{en,de}/
 ├── index.mdoc                  00 Research dashboard
+├── knowledge/                  domain map and three curated subject maps
 ├── 01-foundation/              overview, problem, motivation, objectives, questions, scope,
 │                               methodology, approach, literature search protocol, terminology
 ├── 02-literature/              GEO & AEO, semantics & DOM, rendering & crawling,
 │                               structured data, RAG & retrieval, evaluation, HTML processing,
 │                               HTML vs. plain text
 ├── 03-notes/                   paper/technical/architecture notes, ideas, meetings, journal
-│   ├── paper-notes/            htmlrag.md (PAPER-001); template/index stays paper-notes.md
+│   ├── paper-notes/            PAPER-001–003; template/index stays paper-notes.md
 │   ├── research-journal/       dated entries (YYYY-MM-DD.md)
 │   └── templates/              journal entry template
 ├── 04-hypotheses/              index + h-001 … h-006 (.mdoc)
@@ -151,9 +156,9 @@ src/content/docs/{en,de}/
 
 |                         | Count |
 | ----------------------- | ----- |
-| Pages per locale        | 71    |
-| Total source pages      | 142   |
-| Markdown (`.md`) files  | 116   |
+| Pages per locale        | 77    |
+| Total source pages      | 154   |
+| Markdown (`.md`) files  | 128   |
 | Markdoc (`.mdoc`) files | 26    |
 
 The Markdoc files are 2 dashboards, 12 hypotheses, 10 experiments and 2 templates.
@@ -178,7 +183,7 @@ These IDs are identical in both locales:
 
 - Existing records: `H-001`–`H-006` and `EXP-001`–`EXP-004`
 - Proposed record: `EXP-005` — one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results)
-- Registered literature source: `PAPER-001` — HtmlRAG (same ID in both locales)
+- Registered literature sources: `PAPER-001` — HtmlRAG, `PAPER-002` — SimpDOM and `PAPER-003` — DOM-LM (same IDs in both locales)
 - Reserved formats for new records: `PAPER-###`, `HYP-###`, `EXP-###`, `FIND-###` and `FE-###`
 
 ### 1.6 Components
@@ -254,9 +259,9 @@ Repository inspection on 2026-11-04 found only local/remote `main`, GitHub's def
 
 | Package                           | Version         | Kind          | Role                                        |
 | --------------------------------- | --------------- | ------------- | ------------------------------------------- |
-| `astro`                           | 7.4.5 (pinned)  | runtime/build | Framework and static build                  |
-| `@astrojs/starlight`              | 0.42.8 (pinned) | build         | Documentation framework                     |
-| `@astrojs/markdoc`                | 2.1.2 (pinned)  | build         | Markdoc content support                     |
+| `astro`                           | 7.4.14 (pinned) | runtime/build | Framework and static build                  |
+| `@astrojs/starlight`              | 0.43.2 (pinned) | build         | Documentation framework                     |
+| `@astrojs/markdoc`                | 2.1.6 (pinned)  | build         | Markdoc content support                     |
 | `@astrojs/starlight-markdoc`      | 0.7.0 (pinned)  | build         | Starlight Markdoc preset (`extends`)        |
 | `@astrojs/check`                  | 0.9.12          | dev           | `astro check`                               |
 | `typescript`                      | 6.0.3           | dev           | Type checking; newest supported major       |
@@ -410,11 +415,11 @@ flowchart TB
 
 ### 3.1 Special routes
 
-| Route         | Source                            | Notes                                                                                        |
-| ------------- | --------------------------------- | -------------------------------------------------------------------------------------------- |
-| `/`           | `redirects` in `astro.config.mjs` | Static meta-refresh page to `/en/` with `robots: noindex`                                    |
-| `/404.html`   | Starlight built-in                | The build warns `Entry docs → 404 was not found`; Starlight uses its default 404 (non-fatal) |
-| `/pagefind/*` | Pagefind                          | Search index and client                                                                      |
+| Route         | Source                            | Notes                                                     |
+| ------------- | --------------------------------- | --------------------------------------------------------- |
+| `/`           | `redirects` in `astro.config.mjs` | Static meta-refresh page to `/en/` with `robots: noindex` |
+| `/404.html`   | `src/pages/404.astro`             | Custom static 404 using Starlight's layout                |
+| `/pagefind/*` | Pagefind                          | Search index and client                                   |
 
 ### 3.2 Sitemap and localization metadata
 
@@ -429,14 +434,14 @@ flowchart TB
 
 ### 3.3 Route inventory
 
-142 documentation routes are listed below: 71 English and 71 German, with identical relative paths.
+154 documentation routes are listed below: 77 English and 77 German, with identical relative paths.
 
 **Content types**
 
 | Content type                | Count |
 | --------------------------- | ----- |
-| Markdown page               | 98    |
-| Section overview (Markdown) | 14    |
+| Markdown page               | 108   |
+| Section overview (Markdown) | 16    |
 | Hypothesis record (Markdoc) | 12    |
 | Experiment record (Markdoc) | 10    |
 | Dashboard (Markdoc)         | 2     |
@@ -473,6 +478,8 @@ flowchart TB
 | `/en/03-notes/meeting-notes/`                | en       | Meeting Notes                                           | `src/content/docs/en/03-notes/meeting-notes.md`                | Markdown page               |
 | `/en/03-notes/paper-notes/`                  | en       | Paper Notes                                             | `src/content/docs/en/03-notes/paper-notes.md`                  | Markdown page               |
 | `/en/03-notes/paper-notes/htmlrag/`          | en       | PAPER-001 — HtmlRAG                                     | `src/content/docs/en/03-notes/paper-notes/htmlrag.md`          | Markdown page               |
+| `/en/03-notes/paper-notes/simpdom/`          | en       | PAPER-002 — SimpDOM                                     | `src/content/docs/en/03-notes/paper-notes/simpdom.md`          | Markdown page               |
+| `/en/03-notes/paper-notes/dom-lm/`           | en       | PAPER-003 — DOM-LM                                      | `src/content/docs/en/03-notes/paper-notes/dom-lm.md`           | Markdown page               |
 | `/en/03-notes/research-journal/`             | en       | Research Journal                                        | `src/content/docs/en/03-notes/research-journal.md`             | Markdown page               |
 | `/en/03-notes/research-journal/2026-11-04/`  | en       | 2026-11-04 — Workspace setup and initial framing        | `src/content/docs/en/03-notes/research-journal/2026-11-04.md`  | Journal entry (Markdown)    |
 | `/en/03-notes/technical-notes/`              | en       | Technical Notes                                         | `src/content/docs/en/03-notes/technical-notes.md`              | Markdown page               |
@@ -516,6 +523,10 @@ flowchart TB
 | `/en/07-guidelines/templates/guideline/`     | en       | Guideline Record Template                               | `src/content/docs/en/07-guidelines/templates/guideline.mdoc`   | Template (Markdoc)          |
 | `/en/07-guidelines/validation/`              | en       | Validation & Testing                                    | `src/content/docs/en/07-guidelines/validation.md`              | Markdown page               |
 | `/en/13-reference/glossary/`                 | en       | Glossary / Quick Knowledge                              | `src/content/docs/en/13-reference/glossary.md`                 | Markdown page               |
+| `/en/knowledge/`                             | en       | Knowledge map                                           | `src/content/docs/en/knowledge/index.md`                       | Section overview (Markdown) |
+| `/en/knowledge/ai-systems/`                  | en       | AI search & information systems                         | `src/content/docs/en/knowledge/ai-systems.md`                  | Markdown page               |
+| `/en/knowledge/website-architecture/`        | en       | Website & content architecture                          | `src/content/docs/en/knowledge/website-architecture.md`        | Markdown page               |
+| `/en/knowledge/processing-and-evaluation/`   | en       | Acquisition, processing & evaluation                    | `src/content/docs/en/knowledge/processing-and-evaluation.md`   | Markdown page               |
 | `/en/`                                       | en       | Frontend Architecture for GEO & AEO                     | `src/content/docs/en/index.mdoc`                               | Dashboard (Markdoc)         |
 | `/de/01-foundation/approach/`                | de       | Forschungsansatz                                        | `src/content/docs/de/01-foundation/approach.md`                | Markdown page               |
 | `/de/01-foundation/`                         | de       | Forschungsüberblick                                     | `src/content/docs/de/01-foundation/index.md`                   | Section overview (Markdown) |
@@ -544,6 +555,8 @@ flowchart TB
 | `/de/03-notes/meeting-notes/`                | de       | Besprechungsnotizen                                     | `src/content/docs/de/03-notes/meeting-notes.md`                | Markdown page               |
 | `/de/03-notes/paper-notes/`                  | de       | Paper-Notizen                                           | `src/content/docs/de/03-notes/paper-notes.md`                  | Markdown page               |
 | `/de/03-notes/paper-notes/htmlrag/`          | de       | PAPER-001 — HtmlRAG                                     | `src/content/docs/de/03-notes/paper-notes/htmlrag.md`          | Markdown page               |
+| `/de/03-notes/paper-notes/simpdom/`          | de       | PAPER-002 — SimpDOM                                     | `src/content/docs/de/03-notes/paper-notes/simpdom.md`          | Markdown page               |
+| `/de/03-notes/paper-notes/dom-lm/`           | de       | PAPER-003 — DOM-LM                                      | `src/content/docs/de/03-notes/paper-notes/dom-lm.md`           | Markdown page               |
 | `/de/03-notes/research-journal/`             | de       | Forschungstagebuch                                      | `src/content/docs/de/03-notes/research-journal.md`             | Markdown page               |
 | `/de/03-notes/research-journal/2026-11-04/`  | de       | 2026-11-04 — Einrichtung und erster Forschungsrahmen    | `src/content/docs/de/03-notes/research-journal/2026-11-04.md`  | Journal entry (Markdown)    |
 | `/de/03-notes/technical-notes/`              | de       | Technische Notizen                                      | `src/content/docs/de/03-notes/technical-notes.md`              | Markdown page               |
@@ -587,6 +600,10 @@ flowchart TB
 | `/de/07-guidelines/templates/guideline/`     | de       | Vorlage für Guideline-Datensätze                        | `src/content/docs/de/07-guidelines/templates/guideline.mdoc`   | Template (Markdoc)          |
 | `/de/07-guidelines/validation/`              | de       | Validierung und Tests                                   | `src/content/docs/de/07-guidelines/validation.md`              | Markdown page               |
 | `/de/13-reference/glossary/`                 | de       | Glossar / Kompaktwissen                                 | `src/content/docs/de/13-reference/glossary.md`                 | Markdown page               |
+| `/de/knowledge/`                             | de       | Themenübersicht                                         | `src/content/docs/de/knowledge/index.md`                       | Section overview (Markdown) |
+| `/de/knowledge/ai-systems/`                  | de       | KI-Suche und Informationssysteme                        | `src/content/docs/de/knowledge/ai-systems.md`                  | Markdown page               |
+| `/de/knowledge/website-architecture/`        | de       | Website- und Inhaltsarchitektur                         | `src/content/docs/de/knowledge/website-architecture.md`        | Markdown page               |
+| `/de/knowledge/processing-and-evaluation/`   | de       | Beschaffung, Verarbeitung und Evaluation                | `src/content/docs/de/knowledge/processing-and-evaluation.md`   | Markdown page               |
 | `/de/`                                       | de       | Frontend-Architektur für GEO & AEO                      | `src/content/docs/de/index.mdoc`                               | Dashboard (Markdoc)         |
 
 ---
@@ -595,7 +612,7 @@ flowchart TB
 
 The initial commit is **`899d7c9` — `Initial commit: bilingual research workspace`**, on branch `main`. It was pushed to the now-public repository [raynd/research-fe-arch-guide](https://github.com/raynd/research-fe-arch-guide).
 
-The pnpm consolidation was committed as **`ca53748`**, technical stabilization as **`39d3071`**, sidebar/README updates as **`ae16982`**, quality tooling/dependency updates as **`c2e8bbe`**, and trunk-based workflow documentation as **`27bfa28`**. The initial glossary and subsequent HtmlRAG/content-discovery additions were committed and pushed as **`afbdea2`**. The HTML-semantics glossary extension is subsequent working-tree work. The tracked lockfile remains `pnpm-lock.yaml`; it was not removed, restored, or changed. `.notes/` remains ignored and untouched. The earlier implementation phases in [`PROJECT_CHANGELOG.md`](PROJECT_CHANGELOG.md) were reconstructed from work history because all of them preceded the first commit.
+The pnpm consolidation was committed as **`ca53748`**, technical stabilization as **`39d3071`**, sidebar/README updates as **`ae16982`**, quality tooling/dependency updates as **`c2e8bbe`**, and trunk-based workflow documentation as **`27bfa28`**. The initial glossary and subsequent HtmlRAG/content-discovery additions were committed as **`afbdea2`**. Later research and navigation changes are recorded in [`PROJECT_CHANGELOG.md`](PROJECT_CHANGELOG.md). The tracked lockfile remains `pnpm-lock.yaml`. The earlier implementation phases in the changelog were reconstructed from work history because all of them preceded the first commit.
 
 ---
 
@@ -630,6 +647,7 @@ Historical stabilization results from 2026-11-04, before the glossary addition (
 6. **No CI, deployment or automated tests.** Link checks, HTML validation and accessibility checks are currently manual.
 7. **Dependency pinning.** All direct packages, including TypeScript 6.0.3, are pinned exactly. TypeScript 7.0.2 is newer but outside `@astrojs/check`'s `^5 || ^6` and Volar's `<7` peer ranges. Biome 2.6.4 is retained because 2.6.5 is too recent for pnpm's active release-age policy; no exceptions were added. Other direct dependencies already match their registry latest tags.
 8. **Custom 404 metadata.** An origin-enabled test build emits canonical/alternate links for `/404/`, `/en/404/` and `/de/404/` from `dist/404.html`, although those routes are not generated; its `x-default` points to `/en/404/`. The page content now comes from `src/pages/404.astro` and Starlight's shared layout, with Starlight's injected route disabled. Correct the 404 metadata before publication; normal documentation routes and the sitemap are unaffected.
+9. **Refactored navigation browser review.** Desktop and mobile interaction checks for the 2026-12-03 navigation remain outstanding; the browser test was redirected to a sign-in page. Generated routes, sidebar links, fragments and Pagefind results were checked separately.
 
 ### 5.2 Controlled evaluation readiness
 
@@ -653,7 +671,7 @@ The site itself is a usable **test subject** for the research questions because 
 
 ## 7. How to extend
 
-- **New English page:** add `src/content/docs/en/<section>/<slug>.md` (or `.mdoc`) with `title`/`description` frontmatter. For pages in sections 03 and 07, add the slug to `sectionItems` in `astro.config.mjs` directly or to the Architecture group's `items`, as appropriate. Other sections and Journal/Templates contents remain autogenerated.
+- **New English page:** add `src/content/docs/en/<section>/<slug>.md` (or `.mdoc`) with `title`/`description` frontmatter. Add Knowledge pages and direct pages in sections 03 and 07 to the appropriate explicit sidebar items in `astro.config.mjs`. Other sections and Journal/Templates contents remain autogenerated.
 - **German translation:** add the same relative path under `src/content/docs/de/`. Keep IDs, `value`/`level` attributes and links (with `/de/` prefixes) aligned.
 - **Markdoc research object:** use `{% research-status value="…" label="…" /%}` and `{% evidence level="…" label="…" /%}` with canonical values. New tags belong in `markdoc.config.mjs` with attribute schemas.
 - **Validate:** run `pnpm run check && pnpm run build`.

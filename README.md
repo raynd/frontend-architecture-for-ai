@@ -94,7 +94,19 @@ Knowledge has three domains: AI search and information systems; website and cont
 
 Pages share the same filenames under `src/content/docs/en/` and `src/content/docs/de/`. This gives Starlight page-level translation pairing and English fallback with a visible untranslated notice if a translation is not yet available. Keep research IDs, statuses, and evidence classifications identical across locales; translate only their displayed labels. The literature register contains three targeted source appraisals, and the evidence matrix contains two claim-specific C assessments of indirect evidence. No project findings or experiment results have been recorded; initial hypotheses and experiment briefs remain proposals.
 
-Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP-001`–`EXP-005`) are preserved; use `PAPER-###`, `HYP-###`, `EXP-###`, `FIND-###`, and `FE-###` for new research objects. Markdoc has one shared configuration; its status and evidence schemas are language-independent, while localized labels are supplied by each content file.
+Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP-001`–`EXP-005`) are preserved; use these prefixes for new research objects:
+
+| Prefix      | Meaning                              |
+| ----------- | ------------------------------------ |
+| `PAPER-###` | Literature source or paper appraisal |
+| `HYP-###`   | Hypothesis                           |
+| `EXP-###`   | Experiment                           |
+| `FIND-###`  | Research finding                     |
+| `FE-###`    | Frontend architecture guideline      |
+
+`H-###` is the legacy hypothesis prefix; do not rename existing `H-` records. `###` represents a numeric identifier, not a status or evidence level.
+
+Markdoc has one shared configuration; its status and evidence schemas are language-independent, while localized labels are supplied by each content file.
 
 The [project map](PROJECT_MAP.md) describes the current implementation; the [changelog](PROJECT_CHANGELOG.md) records its history. The [architecture audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) are historical snapshots, not current research sources.
 

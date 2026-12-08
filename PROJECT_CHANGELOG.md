@@ -6,6 +6,13 @@ Summary of changes since project initialization.
 
 ---
 
+## Active HTML architecture research — 2026-12-08
+
+- Merged [PR #2](https://github.com/raynd/frontend-architecture-for-ai/pull/2), including an expanded README research overview and synchronized English/German research records and indexes.
+- Established H-001 and EXP-001 as the active focus in preparation; H-002–H-006 and EXP-002–EXP-005 are Planned. No experiment has been executed or hypothesis validated.
+- Expanded H-001 to address HTML architecture, extraction, signal-to-noise, entity and relationship preservation, and downstream content understanding. H-001 remains at evidence level D.
+- Redesigned the EXP-001 protocol as a five-pair Swiss Life legacy/modern comparison, subject to content-parity verification. Its four dimensions are extraction quality, signal-to-noise, entity/relationship preservation, and downstream comprehension; structure and context are evaluated separately within the preservation dimension. The comparison is composite and does not isolate individual HTML factors.
+
 ## Multi-representation research project — 2026-12-03
 
 - Added eight paired EN/DE research notes under `03-notes/research-projects/multi-representation/`: overview, technical background, provider access, AEM Cloud case study, experiment design, hypotheses, provisional recommendations and annotated sources.

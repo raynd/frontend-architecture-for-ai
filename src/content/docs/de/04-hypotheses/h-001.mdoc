@@ -35,10 +35,17 @@ HTML und der Browser-DOM stellen Element-, Verschachtelungs-, Reihenfolge-, Link
 
 ## Unterstützende Literatur
 
-- **Indirekte Modellebenz:** [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) berichten, dass gelernte Modelle DOM-Kontext oder Baumsignale für ausgewählte Benchmark-Aufgaben nutzen. Sie vergleichen weder vollständige Legacy- und moderne Website-Architekturen noch belegen sie allgemeine Extraktionsvorteile durch eine Frontend-Änderung.
-- **Indirekte Evidenz zu nachgelagerten Repräsentationen:** [PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) vergleicht ausgewählte Repräsentationen und Verarbeitungsschritte in einem bestimmten RAG-Setting. Die Studie untersucht keinen Eingriff in die Website-Architektur.
+Bestehende Forschung liefert Grundlagen für die Untersuchung, wie die Struktur von HTML-Dokumenten die maschinelle Verarbeitung und das Inhaltsverständnis beeinflusst.
 
-Diese Studien begründen die Messung von Struktur und nachgelagerter Verarbeitung; keine bestätigt H-001.
+- **DOM-Struktur und gelernte Repräsentationen:** [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) zeigen, dass DOM-Kontext, Baumstruktur und strukturelle Signale bei ausgewählten Aufgaben zur Modellleistung beitragen können. Das unterstützt die Untersuchung der HTML-Architektur als möglichen Faktor der KI-orientierten Inhaltsverarbeitung.
+
+- **HTML-Repräsentation und nachgelagerte Verarbeitung:** [PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) untersucht, wie HTML-Repräsentationen und Verarbeitungsstrategien den Umgang mit Informationen in einem bestimmten RAG-Setting beeinflussen. Die Ergebnisse liefern Kontext für die Untersuchung von Dokumentstruktur und Repräsentation in der nachgelagerten Inhaltsverarbeitung.
+
+Diese Studien zeigen Zusammenhänge zwischen Dokumentstruktur, maschineller Verarbeitung und Informationsrepräsentation. Sie beantworten jedoch nicht direkt die umfassendere Forschungsfrage, wie sich unterschiedliche Website-Architekturen auf Inhaltsextraktion, Signal-Rausch-Verhältnis, den Erhalt von Entitäten und Beziehungen sowie das nachgelagerte Inhaltsverständnis auswirken. Sie belegen insbesondere keinen allgemeinen Vorteil moderner gegenüber Legacy-Architekturen.
+
+**H-001 untersucht diese umfassendere Frage anhand mehrerer sich ergänzender Experimente.** EXP-001 ist ein erster angewandter Vergleich von Legacy- und modernen HTML-Architekturen anhand gepaarter Webseiten; die Inhaltsparität muss noch geprüft werden, und das Experiment wurde noch nicht durchgeführt. Weitere Experimente sind geplant, um zusätzliche Websites, HTML-Architekturen und Verarbeitungsbedingungen zu untersuchen. Sie sollen prüfen, ob gegebenenfalls beobachtete Effekte konsistent sind, Einflussfaktoren identifizieren und die Hypothese verfeinern.
+
+Die Literatur bildet somit den theoretischen und methodischen Ausgangspunkt; die Experimente sollen direkte Evidenz für die Bewertung von H-001 liefern. Die Hypothese bleibt offen und kann mit zunehmender Evidenz verfeinert oder widerlegt werden.
 
 ## Vorhandene Evidenz
 

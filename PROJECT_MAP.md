@@ -2,7 +2,7 @@
 
 Technical overview of the current implementation, for architecture review and knowledge sharing.
 
-- **Inspected:** 2026-11-20; architecture and documentation reviewed 2026-12-03.
+- **Inspected:** architecture and documentation reviewed 2026-12-03; research status and repository metadata checked 2026-12-08.
 - **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005, targeted paper appraisals and the knowledge-navigation refactoring. Changes are recorded in `PROJECT_CHANGELOG.md`; historical test results below retain their original scope.
 - **Toolchain:** Node.js 24.21.0; pnpm 11.25.0 is the selected package manager.
 - **Historical architecture records:** the [repository audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) capture the pre-refactoring baseline; current research gaps are maintained in the bilingual documentation.
@@ -111,19 +111,19 @@ The file extends `starlightMarkdoc()`, which adds Starlight's built-in Markdoc t
 
 **Project tags**
 
-| Tag               | Output                                                   | Validation                                                                                       |
-| ----------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `hero`            | `<header class="research-hero">`                         | —                                                                                                |
-| `section`         | `<section>`                                              | —                                                                                                |
-| `nav`             | `<nav aria-labelledby>`                                  | `labelledby` required                                                                            |
-| `time`            | `<time datetime>` (inline)                               | `datetime` must match `YYYY-MM-DD`                                                               |
-| `progress`        | `<progress value max aria-label>` (inline, self-closing) | all three attributes required; `value`/`max` are numbers                                         |
-| `terms` / `term`  | `<dl class="research-terms">` with `<dt>`/`<dd>` pairs   | `term.name` required; non-`dt`/`dd` children are dropped                                         |
-| `toggletip`       | `Toggletip.astro` (Popover API)                          | `id` must match `^[a-z][a-z0-9-]*$`; `label` required                                            |
-| `research-cards`  | `ResearchCardGrid.astro`                                 | —                                                                                                |
-| `research-card`   | `ResearchCard.astro`                                     | `title` required. The body must be exactly one block element; otherwise a build error is raised. |
-| `evidence`        | `EvidenceBadge.astro`                                    | `level` ∈ `A B C D`                                                                              |
-| `research-status` | `StatusBadge.astro`                                      | `value` ∈ `Proposed`, `Under Investigation`, `Supported`, `Rejected`, `Inconclusive`             |
+| Tag               | Output                                                   | Validation                                                                                                |
+| ----------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `hero`            | `<header class="research-hero">`                         | —                                                                                                         |
+| `section`         | `<section>`                                              | —                                                                                                         |
+| `nav`             | `<nav aria-labelledby>`                                  | `labelledby` required                                                                                     |
+| `time`            | `<time datetime>` (inline)                               | `datetime` must match `YYYY-MM-DD`                                                                        |
+| `progress`        | `<progress value max aria-label>` (inline, self-closing) | all three attributes required; `value`/`max` are numbers                                                  |
+| `terms` / `term`  | `<dl class="research-terms">` with `<dt>`/`<dd>` pairs   | `term.name` required; non-`dt`/`dd` children are dropped                                                  |
+| `toggletip`       | `Toggletip.astro` (Popover API)                          | `id` must match `^[a-z][a-z0-9-]*$`; `label` required                                                     |
+| `research-cards`  | `ResearchCardGrid.astro`                                 | —                                                                                                         |
+| `research-card`   | `ResearchCard.astro`                                     | `title` required. The body must be exactly one block element; otherwise a build error is raised.          |
+| `evidence`        | `EvidenceBadge.astro`                                    | `level` ∈ `A B C D`                                                                                       |
+| `research-status` | `StatusBadge.astro`                                      | `value` ∈ `Proposed`, `Planned`, `Active`, `Under Investigation`, `Supported`, `Rejected`, `Inconclusive` |
 
 Schemas are **language-independent**. German pages keep the canonical value (for example `value="Proposed"`) and pass a translated `label`.
 
@@ -184,8 +184,8 @@ The paper note records primary-source methods, dataset/metric definitions, selec
 
 These IDs are identical in both locales:
 
-- Existing records: `H-001`–`H-006` and `EXP-001`–`EXP-004`
-- Proposed record: `EXP-005` — one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results)
+- Active in preparation: `H-001` and `EXP-001`; the experiment has not been executed.
+- Planned: `H-002`–`H-006` and `EXP-002`–`EXP-005`. `EXP-005` is a one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results).
 - Registered literature sources: `PAPER-001` — HtmlRAG, `PAPER-002` — SimpDOM and `PAPER-003` — DOM-LM (same IDs in both locales)
 - Formats for new records: `PAPER-###`, `H-###`, `EXP-###`, `FIND-###` and `FE-###`
 

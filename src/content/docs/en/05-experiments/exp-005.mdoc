@@ -1,9 +1,9 @@
 ---
 title: EXP-005 — Content Extraction Case Study
-description: Proposed, single-page comparison of a Swiss Life legacy page and a content-equivalent modern reconstruction.
+description: Planned, single-page comparison of a Swiss Life legacy page and a content-equivalent modern reconstruction.
 ---
 
-{% research-status value="Proposed" /%}
+{% research-status value="Planned" /%}
 
 ## Experiment ID and title
 
@@ -26,12 +26,12 @@ This case study evaluates the path from frontend implementation through delivere
 
 ## Related hypotheses and experiments
 
-- [H-001 — Semantic HTML vs. Generic DOM](/en/04-hypotheses/h-001/) and [H-002 — DOM Hierarchy and Content Extraction](/en/04-hypotheses/h-002/) are related, but this experiment does **not** isolate either hypothesis: Variant B changes several architectural characteristics at once.
-- [EXP-001 — HTML Structure](/en/05-experiments/exp-001/) is the controlled semantic-markup comparison. EXP-005 must not be used to attribute a composite architecture difference specifically to semantic HTML.
+- [H-001 — HTML Architecture and AI Content Processing](/en/04-hypotheses/h-001/) and [H-002 — DOM Hierarchy and Content Extraction](/en/04-hypotheses/h-002/) are related, but this experiment does **not** isolate either hypothesis: Variant B changes several architectural characteristics at once.
+- [EXP-001 — Legacy vs. Modern HTML Architecture](/en/05-experiments/exp-001/) also compares composite architecture variants, but across five supplied local page pairs and with a controlled comprehension stage. EXP-005 remains a separate, single-page case study using a specifically approved live source page and reconstruction; it measures extraction and structure only. If a page overlaps, record the shared source and do not treat the cases as independent replications. Neither experiment isolates semantic HTML or another single feature.
 - [EXP-004 — Content Architecture](/en/05-experiments/exp-004/) addresses source structure and downstream chunking/retrieval, which this case study does not measure.
 - [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) show task-specific learned models using DOM context or tree signals; neither tests a frontend intervention or general-purpose extraction. They motivate measuring structure, not a presumed benefit.
 - The [benchmark proposal appraisal](/en/03-notes/technical-notes/#2026-12-03--appraisal-of-a-proposed-html-extraction-benchmark) discusses optional measures and follow-up ideas without changing this protocol.
-- No hypothesis status, evidence level, or finding is changed by this proposal.
+- The experiment remains a planned case study; it supplies no hypothesis evidence, evidence-level change, or finding.
 
 ## Background and prior observation
 
@@ -72,7 +72,7 @@ Record document metadata separately, at minimum language, title, description, ro
 
 Keep the modern page visually comparable to the source: same viewport and comparable spacing, density, image placement, and hierarchy. Review screenshots against a short qualitative checklist before extraction and record differences; do not create a visual-fidelity score. Do not rebrand or redesign the page.
 
-Variant B may reduce wrappers or change elements, nesting, class conventions, component boundaries, CSS, delivery origin, scripts, or metadata. These changes are part of the bundled treatment or unavoidable differences. This two-arm case study cannot identify the separate causal contribution of semantic HTML, DOM depth, CSS, component architecture, or delivery behavior. A later controlled contrast may isolate one factor as in EXP-001.
+Variant B may reduce wrappers or change elements, nesting, class conventions, component boundaries, CSS, delivery origin, scripts, or metadata. These changes are part of the bundled treatment or unavoidable differences. This two-arm case study cannot identify the separate causal contribution of semantic HTML, DOM depth, CSS, component architecture, or delivery behavior. EXP-001 is also a composite comparison and does not isolate one factor; a separately designed controlled contrast would be required.
 
 Before reconstruction, freeze Variant B's framework and version, rendering/build mode, hydration and client-side behavior, component boundaries, CSS approach, and asset policy. These implementation choices are still pending review; do not treat the word “modern” as a reproducible specification.
 
@@ -239,4 +239,4 @@ Until these gates are met, the source URL remains unselected, the modern page an
 
 ## Results and status
 
-**Proposed; not executed.** No source page has been selected, no modern page has been implemented, no experiment capture or extraction has been run, and there are no measured results. Do not treat the protocol, candidate metrics, or reported audit score as findings.
+**Planned; not executed.** No source page has been selected, no modern page has been implemented, no experiment capture or extraction has been run, and there are no measured results. Do not treat the protocol, candidate metrics, or reported audit score as findings.

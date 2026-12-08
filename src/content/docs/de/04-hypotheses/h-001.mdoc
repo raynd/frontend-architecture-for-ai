@@ -1,50 +1,70 @@
 ---
-title: H-001 — Semantisches HTML und generische DOM-Strukturen
-description: Vorläufige Hypothese zu semantischem Markup und Extraktionsergebnissen.
+title: H-001 — HTML-Architektur und KI-gestützte Inhaltsverarbeitung
+description: Aktive Hypothese mit Evidenz-Level D zur zusammengesetzten HTML-Architektur und nachgelagerten Inhaltsverarbeitung.
 ---
 
-{% research-status value="Proposed" label="Vorgeschlagen" /%} {% evidence level="D" label="Evidenz-Level D" /%}
+{% research-status value="Active" label="Aktiv" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
-**H-001 — Semantisches HTML und generische DOM-Strukturen**
+**H-001 — HTML-Architektur und KI-gestützte Inhaltsverarbeitung**
+
+**Status:** Aktiv bedeutet, dass die Hypothese ausgearbeitet und für die Prüfung vorbereitet wird. Sie ist nicht bestätigt, und das Experiment wurde nicht durchgeführt. **Evidenz-Level: D** (Hypothese/ungeprüft); das Level bleibt unverändert.
 
 ## Forschungsfrage
 
-Wie beeinflusst semantisches HTML die Extraktion und Interpretation von Webinhalten im Vergleich zu generischen DOM-Strukturen?
+Wie beeinflusst die Architektur von HTML-Dokumenten die Extraktionsqualität, das Signal-Rausch-Verhältnis, den Erhalt von Entitäten und Beziehungen sowie das nachgelagerte Verständnis von Webinhalten durch KI-orientierte Verarbeitungssysteme?
 
 ## Hypothese
 
-Bei inhaltlich und visuell gleichwertigen Seiten könnte semantisches HTML5 die Genauigkeit der Inhaltsextraktion oder strukturellen Interpretation gegenüber generischem `div`-Markup verbessern.
+Bei gleichwertigen zugrunde liegenden Inhalten kann eine moderne, semantisch aussagekräftige und strukturell klare HTML-Architektur die Qualität nachgelagerter Inhaltsverarbeitung gegenüber einer Legacy-Architektur verbessern, die durch übermäßige DOM-Verschachtelung, generische Container, duplizierte Inhalte und strukturelles Rauschen gekennzeichnet ist. Mögliche Verbesserungen sind genauere und vollständigere Extraktion, ein höherer Anteil relevanter Informationen, besserer Erhalt der Dokumentstruktur und des Abschnittskontexts, genauere Identifikation und Bewahrung von Entitäten, Attributen und Beziehungen sowie besseres nachgelagertes Verständnis.
+
+Dies ist eine gerichtete, prüfbare Hypothese, kein gesichertes Ergebnis. „Modern“ und „Legacy“ bezeichnen die im Protokoll untersuchten Implementierungen, keine universellen Architekturklassen.
+
+## Umfang und begriffliche Grenzen
+
+Der Vergleich betrifft die **zusammengesetzte HTML-Architektur**, darunter möglicherweise DOM-Tiefe und Verschachtelung, generische und semantische Elemente, Gruppierung und Abschnittsgrenzen, Überschriftenhierarchie, Textreihenfolge und -platzierung, doppelte Inhalte, Navigation/Boilerplate, barrierefreiheitsbezogene Semantik und Attribute sowie den Erhalt von Tabellen, Listen und Links.
+
+Diese Merkmale können gemeinsam variieren. Ohne separaten kontrollierten Vergleich eines einzelnen Merkmals lässt sich ein beobachteter Unterschied nicht semantischem HTML, DOM-Tiefe, Wrappern oder einem einzelnen Faktor zuschreiben. „Relevantes Signal“ und „Rauschen“ hängen vom vorab festgelegten Seitenzweck und der Aufgabe ab: Rechtshinweise, Haftungsausschlüsse, Bedingungen, Navigation und ergänzende Inhalte sind nicht automatisch irrelevant.
+
+Die Hypothese betrifft gemessene lokale Extraktions- und Verständnis-Pipelines in [EXP-001](/de/05-experiments/exp-001/). Sie behauptet nicht, wie kommerzielle Anbieter intern crawlen, parsen, indexieren, abrufen oder Antworten erzeugen. Extraktion und Verständnis unterscheiden sich von RAG-Retrieval, Ranking, Zitation und KI-Sichtbarkeit.
 
 ## Theoretischer Hintergrund
 
-HTML-Elemente können neben Textinhalten auch Dokumentrollen und Beziehungen ausdrücken. Ob ein bestimmter Extractor oder eine generative Retrieval-Pipeline diese Signale verwendet und ob sie Ergebnisse verändern, ist empirisch zu prüfen.
+HTML und der Browser-DOM stellen Element-, Verschachtelungs-, Reihenfolge-, Link- und Tabellenbeziehungen bereit. Ein Extraktor kann diese Signale erhalten, verändern oder verwerfen. Ein nachgelagertes Sprachmodell kann nur die Repräsentation und den Kontext interpretieren, die es erhält; seine Leistung kann sowohl von der Extraktion als auch vom Modellverhalten abhängen. Dies sind plausible Mechanismen, kein Beweis für einen Architekturvorteil.
 
 ## Unterstützende Literatur
 
-Indirekter Bezug: [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) zeigen aufgabenspezifische gelernte Modelle, die DOM-Kontext, Tags oder Baumsignale nutzen. Keines vergleicht semantisches HTML5 mit inhaltsgleichem generischem `div`-Markup. Sie bestätigen diese Hypothese nicht; ihr Status bleibt Vorgeschlagen mit Evidenz-Level D.
+- **Indirekte Modellebenz:** [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) berichten, dass gelernte Modelle DOM-Kontext oder Baumsignale für ausgewählte Benchmark-Aufgaben nutzen. Sie vergleichen weder vollständige Legacy- und moderne Website-Architekturen noch belegen sie allgemeine Extraktionsvorteile durch eine Frontend-Änderung.
+- **Indirekte Evidenz zu nachgelagerten Repräsentationen:** [PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) vergleicht ausgewählte Repräsentationen und Verarbeitungsschritte in einem bestimmten RAG-Setting. Die Studie untersucht keinen Eingriff in die Website-Architektur.
+
+Diese Studien begründen die Messung von Struktur und nachgelagerter Verarbeitung; keine bestätigt H-001.
 
 ## Vorhandene Evidenz
 
-Für diese Hypothese ist keine direkte Evidenz erfasst. Die oben verlinkten benachbarten Quellenbewertungen testen den Vergleich semantischen HTMLs nicht; dies bleibt eine prüfbare Annahme, kein Ergebnis.
+Ein direkter, im Projekt erhobener Vergleich für H-001 ist nicht dokumentiert. Die Literatur ist indirekt; Grenzen sind in den verknüpften Bewertungen und der [Evidenzmatrix](/de/06-evidence/matrix/) festgehalten. Evidenz-Level bleibt **D**. Es ist kein Finding registriert.
 
-## Erwartetes Ergebnis
+## Erwartete Ergebnisse
 
-Falls die Hypothese im getesteten Aufbau gestützt wird, erzielen semantische Varianten bei vorab festgelegten Metriken für Extraktion und strukturelle Interpretation höhere Werte als die inhaltsgleiche generische Variante.
+Falls die Hypothese im getesteten Aufbau gestützt wird, könnte die moderne Variante höhere Precision/Recall/F1 und Vollständigkeit der Inhaltsextraktion, geringere Anteile irrelevanter/duplizierter/Boilerplate-Inhalte bei höherem Anteil relevanter Inhalte, stärkeren Erhalt von Struktur und Abschnittskontext, genauere Extraktion von Entitäten/Attributen/Beziehungen sowie bessere Antworten auf kontrollierte Verständnisfragen zeigen. Die Ergebnisse werden je Stufe getrennt ausgewertet; weder ein einzelner Messwert noch ein positives Resultat wird vorausgesetzt.
 
 ## Alternative Erklärungen und Gegenargumente
 
-- Extractors könnten hauptsächlich Text, Accessibility-Tree, lernbasierte Parser oder andere Signale verwenden.
-- Semantik könnte in nachgelagerten Parsern verloren gehen.
-- Unterschiede könnten durch DOM-Größe, Verschachtelung, Textreihenfolge, Styling oder ARIA-Attribute statt durch Elementsemantik entstehen.
-- Ein Extraktionsvorteil muss sich nicht auf Retrieval oder generierte Antworten übertragen.
+- Die moderne Rekonstruktion könnte Inhalte verändert haben; vor Interpretation von Architekturunterschieden muss die Parität geprüft werden.
+- Extraktorregeln, Textreihenfolge, Styling/Sichtbarkeit, Skripte, Metadaten, Links, Hosting, DOM-Unterschiede oder Toolkonfiguration – nicht ein einzelnes semantisches Merkmal – könnten die Ergebnisse erklären.
+- Extraktoren können Markup abflachen oder ignorieren; ein größerer oder anders organisierter DOM kann einem Parser helfen und einem anderen schaden.
+- Einstufungen von Rauschen und Annotationen von Entitäten/Beziehungen hängen von Aufgaben und Beurteilungen ab.
+- Verständnisergebnisse hängen vom ausgewählten Modell, Prompt, Kontextbudget, Fragensatz und der Laufvariabilität ab.
+- Fünf Seitenpaare und ausgewählte Tools repräsentieren weder das öffentliche Web noch kommerzielle KI-Anbieterpipelines.
+- Bessere Extraktion oder besseres Verständnis belegen weder ein besseres RAG-Retrieval noch Antworten im Produktiveinsatz, Ranking, Zitation oder Sichtbarkeit.
 
 ## Validierungsansatz
 
-Die inhaltsgleichen Varianten aus [EXP-001](/de/05-experiments/exp-001/) mit vorab festgelegten Annotationen und Metriken testen, Wiederholungen durchführen und Prozessstufen getrennt ausweisen.
+Die primäre Validierungsstudie ist [EXP-001 — Legacy- vs. moderne HTML-Architektur: Inhaltsextraktion und semantisches Verständnis](/de/05-experiments/exp-001/), derzeit **Aktiv** und **nicht durchgeführt**. Sie vergleicht fünf gepaarte lokale Seitenbeispiele als zusammengesetzten Architekturkontrast, nach manueller Prüfung der Inhaltsparität und Annotation der Ground Truth. Die Studie trennt Extraktion, Signal/Rauschen, Strukturerhalt, Extraktion von Entitäten/Beziehungen und kontrolliertes nachgelagertes Verständnis. Fehler einer Stufe werden dokumentiert und nicht stillschweigend einer späteren Stufe zugeschrieben.
 
 ## Zugehörige Experimente und Erkenntnisse
 
-- Vorgeschlagen: [EXP-001 — HTML-Struktur](/de/05-experiments/exp-001/)
-- Erkenntnisse: keine erfasst.
+- **Aktives Validierungsdesign, keine Ergebnisse:** [EXP-001](/de/05-experiments/exp-001/).
+- [EXP-005](/de/05-experiments/exp-005/) ist eine separate vorgeschlagene Ein-Seiten-Fallstudie zu Swiss Life. Sie überschneidet sich thematisch mit dem zusammengesetzten Legacy-/Moderne-Vergleich, beschränkt sich aber auf Extraktion und Struktur; sie ist weder unabhängige Replikation noch Test eines isolierten Faktors.
+- [EXP-004](/de/05-experiments/exp-004/) behandelt getrennt Quellstruktur, Segmentierung/Chunking und Retrieval. Das Experiment ersetzt nicht den Extraktions-/Verständnisvergleich von EXP-001.
+- **Erkenntnisse:** keine dokumentiert.

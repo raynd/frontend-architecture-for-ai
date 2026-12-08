@@ -43,6 +43,20 @@ const sectionItems = {
         '03-notes/paper-notes/dom-lm',
       ],
     },
+    {
+      label: 'Multi-Representation Research Project',
+      translations: { de: 'Forschungsprojekt Mehrfachrepräsentation' },
+      items: [
+        '03-notes/research-projects/multi-representation',
+        '03-notes/research-projects/multi-representation/technical-background',
+        '03-notes/research-projects/multi-representation/ai-provider-content-access',
+        '03-notes/research-projects/multi-representation/aem-implementation',
+        '03-notes/research-projects/multi-representation/experiment-design',
+        '03-notes/research-projects/multi-representation/hypotheses-and-evidence',
+        '03-notes/research-projects/multi-representation/architecture-recommendations',
+        '03-notes/research-projects/multi-representation/sources',
+      ],
+    },
     'ideas-questions',
     'meeting-notes',
     'research-journal',
@@ -97,11 +111,10 @@ export default defineConfig({
     markdoc(),
     starlight({
       title: {
-        en: 'Frontend Architecture for GEO & AEO',
-        de: 'Frontend-Architektur für GEO & AEO',
+        en: 'Frontend Architecture for AI',
+        de: 'Frontend-Architektur für KI',
       },
-      description:
-        'An evidence-led research workspace on frontend architecture and generative search.',
+      description: 'Evidence-based web and content architecture for the AI era.',
       defaultLocale: 'en',
       disable404Route: true,
       locales: {

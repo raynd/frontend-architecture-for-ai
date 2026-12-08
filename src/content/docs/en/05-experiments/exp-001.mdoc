@@ -1,74 +1,134 @@
 ---
-title: EXP-001 — HTML Structure
-description: Proposed content-equivalent comparison of text and HTML structures.
+title: EXP-001 — Legacy vs. Modern HTML Architecture
+description: Active, unexecuted five-page-pair comparison of extraction and controlled content comprehension.
 ---
 
-{% research-status value="Proposed" /%}
+{% research-status value="Active" /%}
 
 ## Experiment ID and title
 
-**EXP-001 — HTML Structure**
+**EXP-001 — Legacy vs. Modern HTML Architecture: Content Extraction and Semantic Understanding**
+
+**Status:** Active means this design is being developed and prepared for execution; it does not mean the experiment has been conducted. **Not yet executed; no results are available.**
 
 ## Objective and research question
 
-Compare whether representation and semantic structure of equivalent content affects content extraction, structural interpretation, retrieval, or answer outcomes. Addresses RQ1 and supports H-001 and H-002.
+Compare legacy and modern HTML architectures using equivalent web content and evaluate whether their structural differences influence how downstream content-processing systems extract, preserve and understand that content. The objective is to establish a measurable baseline for the impact of HTML architecture on AI-oriented content processing.
 
-## Related hypothesis
+**Research question:** Does a modern, semantically meaningful and structurally clear HTML architecture improve content extraction quality, reduce irrelevant-content/noise measures, preserve entities and relationships more accurately, and enable better downstream understanding than a legacy HTML architecture?
 
-- H-001 — Semantic HTML vs. generic DOM
-- H-002 — DOM hierarchy and content extraction
+## Related hypotheses
 
-## Background
+- **Primary:** [H-001 — HTML Architecture and AI Content Processing](/en/04-hypotheses/h-001/), Active, evidence level D.
+- **Related, not independently isolated:** [H-002 — DOM Hierarchy and Content Extraction](/en/04-hypotheses/h-002/), Planned. EXP-001 records structural outcomes, but its composite variants do not identify a DOM-hierarchy effect separately.
 
-Semantic markup and section hierarchy may expose structure, but the evaluated parsers and retrieval systems may ignore, transform, or use those signals. This design tests variants; it does not presume an effect.
+## Experimental material and design
 
-The proposed [EXP-005 Swiss Life case study](/en/05-experiments/exp-005/) compares a bundled legacy-to-modern architecture change. It is not a substitute for this matched semantic-element contrast and cannot isolate H-001.
+The researcher has prepared five page/content examples originating from `swisslife.ch`, paired between:
 
-## Independent variables
+- **A — Legacy:** `research_resources/aem-geo-analysis/legacy` (the supplied legacy local site; configured host `http://localhost:3000`).
+- **B — Modern:** `research_resources/aem-geo-analysis/modern` (the AI-assisted reconstruction with a flatter, cleaner HTML architecture; configured host `http://localhost:3001`).
 
-- **Primary factor:** generic container elements vs. corresponding semantic HTML5 elements, while matching text, nesting depth, order, visibility, and page delivery.
-- **Separate exploratory arms:** plain text and semantic HTML5 with ARIA where native semantics are insufficient. Do not combine these arms into the primary estimate: transport and ARIA introduce additional factors.
-- DOM hierarchy or complexity is a separate factor and requires its own contrast.
+The configured hosts and local resources are experimental inputs, not evidence that a server is running or that any page has been captured or evaluated. The files are researcher-supplied local material; they are not modified by this documentation update.
 
-## Dependent variables
+Pair each of the five legacy examples with its corresponding modern version. **Content identity is not assumed.** Before extraction, verify and document page purpose, language, facts, wording, headings and order, lists, tables, links, metadata, visible/dynamic content and page-specific scope. Create a manually reviewed reference (ground truth) for each pair. If parity is incomplete, record differences and either exclude affected items from a defined primary comparison or score the changed content explicitly; do not silently treat unequal content as an architecture effect.
 
-Predefine measures for target content extraction, section/heading association, retrieval relevance, answer quality, and citation behavior. See [metrics](/en/05-experiments/metrics/).
+**Design and estimand:** A paired, descriptive comparison of the whole supplied legacy versus modern implementation across five page pairs and named local processing systems. The treatment is a **composite architecture change**, not one isolated HTML characteristic. The page pair is the primary content unit; extractor outputs, blocks, entities, questions and repeated runs are nested observations, not independent page replications. Report paired page-level and per-system results; five pairs do not justify broad population claims.
 
-## Control variables
+Potentially co-varying characteristics include DOM size/depth, generic-container count, semantic elements, wrapper sequences, content grouping, section boundaries, heading hierarchy, text order/placement, duplicated content, navigation/boilerplate, accessibility-related semantics/attributes, and preservation of tables, lists and links. Do not infer the causal contribution of an individual characteristic without a separate controlled contrast.
 
-Exact content and fact set, wording, URLs/hosting where feasible, styling and visibility, metadata, query set, parser/retriever/model configuration, timing, and run count. Record unavoidable differences, especially the plain-text delivery path.
+## Evaluation pipeline
 
-## Experimental setup and test variants
+```text
+Legacy + modern HTML
+  → capture both variants and verify content parity
+  → extract content with each frozen candidate system
+  → A: extraction quality + B: signal/noise
+  → C: structure preservation + entity/relationship extraction
+  → D: controlled comprehension of extracted content
+  → paired analysis and stage-specific reporting
+```
 
-Prepare matched fixture pairs for the primary comparison: (A) generic containers and (B) semantically corresponding HTML5 elements with otherwise matched tree shape. Maintain a content manifest and verify text/fact parity, order, visibility, and HTTP delivery. Optional (C) ARIA and (D) plain-text arms are reported separately as exploratory comparisons. Record any semantic role that cannot be matched structurally as a design difference.
+Keep the response HTML and rendered DOM distinct where both are captured. Preserve artifacts and failures at each stage. A failure or content loss in an earlier stage may affect later stages; do not collapse these into one score or infer the cause from a final answer alone.
 
-## Test procedure
+## Evaluation dimensions
 
-1. Freeze the fixture pair, content manifest, test set, primary outcome, and analysis plan.
-2. Verify response and rendered content, tree shape, and content parity for every fixture.
-3. Randomize fixture/run order within content blocks; execute the generic-versus-semantic contrast in the same declared pipeline and time window.
-4. Score extraction and section association against a frozen reference; blind annotators to the variant when the output allows it.
-5. Treat plain text, ARIA, retrieval, and generated answers as distinct exploratory or secondary arms; do not infer downstream benefits from extraction alone.
-6. Preserve failures and report results per content item, pipeline stage, and repetition.
+### A — Content extraction quality
 
-## Tools and metrics
+Against the manually reviewed, page-specific reference, assess:
 
-**Tools:** Not selected. Document names and versions before execution.
+- Content/token precision = correctly matched relevant extracted material / all extracted material; recall = correctly recovered relevant reference material / all relevant reference material; F1 is the harmonic mean. Define normalization, matching unit, duplicate handling, and zero-denominator rules before scoring.
+- Completeness and missing facts/blocks; duplicated content; irrelevant/boilerplate contamination.
+- Preservation of headings, paragraphs, lists, tables, links and their meaningful structure/relationships. Report exact and partial recovery separately.
 
-**Primary candidate:** field-level extraction F1 or exact fact recovery against a frozen gold set, selected after a pilot and frozen before confirmation. **Secondary:** section association accuracy. Retrieval and answer/citation metrics require a separately defined pipeline and analysis.
+Ground truth is manually reviewed for each page pair, not generated by one extraction tool. Where source versions differ, preserve version-specific facts and annotator decisions; parity verification precedes architecture interpretation.
 
-## Results and interpretation
+### B — Signal-to-noise and relevance
 
-Not run. No results or interpretation recorded.
+Write a page-purpose statement, target information needs and annotation rules before labeling. Manually classify reference and extracted material as **relevant signal**, **context-dependent**, **irrelevant/noise**, or **unmatched/unknown**. A disclaimer, legal notice, product condition, navigation item or supporting passage may be signal when it answers the declared question; it is not automatically noise because it is outside the main content.
 
-## Limitations
+Report relevant-content proportion, context share, irrelevant-content/noise proportion, boilerplate share, duplicate share, and signal-to-noise ratio (signal:noise; higher is better). Define each denominator and account for unknown material. If noise is zero, report SNR as undefined and state that no noise was observed; do not imply an infinite measured value. Use at least two reviewers where feasible, with disagreements and adjudication documented; otherwise report single-reviewer limitations.
 
-Plain text may differ in transport and available metadata. ARIA can add signals or introduce noise; it is not appropriate as a blanket addition. Semantic element substitution may also alter browser accessibility semantics, which should be measured or checked as a guardrail. Results are specific to selected content, parsers, and downstream systems.
+### C — Structure and entity/relationship preservation
 
-## Reproducibility information
+**Structural preservation** measures whether extracted representations retain source context and relationships: heading/section ancestry, heading-to-content associations, order, list membership/nesting, table header-to-cell associations, link text/destination and entity-to-section provenance. Use annotated gold relationships and report precision/recall or accuracy with explicit denominators.
 
-Not yet specified. Dataset, fixture source, tool versions, run environment, protocol revision, run order, and raw-output archive must be recorded before execution. Use the shared [analysis plan](/en/05-experiments/analysis-plan/).
+**Semantic entity extraction** separately measures whether a named downstream NLP/LLM extractor correctly identifies organizations, products/services, people or other present entities, attributes/properties, product–organization and product–feature relationships, and which statement belongs to which entity. Candidate measures are entity, attribute and relationship precision/recall/F1; entity-to-section association; context preservation; and traceability to source passages.
 
-## Related papers and findings
+Do not treat retained markup or a correct structural association as proof that an NLP/LLM identified an entity correctly. Conversely, correct entity strings without their source section or relationship do not demonstrate structural preservation.
 
-No reviewed papers or findings linked.
+### D — Downstream content comprehension
+
+Use a predefined, page-specific question set covering the main subject/entities, attributes, entity relationships, product features/benefits, eligibility/limitations, attribution of claims, information distributed across sections, and explicitly unanswerable facts. Supply the same kind of extracted content to the same fixed model and use the same model/version, prompt, context/token budget, question set, generation settings and answer rubric for both variants. Freeze them before comparative runs; record run order and repetitions.
+
+Score answer correctness and completeness, attribute and relationship accuracy, context preservation, unsupported-claim rate, and abstention accuracy against the manually reviewed reference. Questions must distinguish “not stated” from “false”. Keep human or independent rubric scoring separate from model-generated evaluation; any LLM judge is supplementary and must not be the sole ground truth.
+
+This tests comprehension of supplied extracted content under controlled conditions. It is **not** a RAG retrieval, ranking, citation, or production answer-engine evaluation.
+
+## Controls and records
+
+For each page pair, control or record: page pairing; content/fact differences; response HTML and rendered DOM; capture timestamp and response status/headers; visibility and dynamically loaded content; language and page state; metadata and links; extraction inputs and normalization; extractor/model versions and configurations; question set and context budget; evaluation criteria; run order/repetitions; errors, exclusions and protocol deviations.
+
+Use the same capture conditions and processing configuration across A/B wherever feasible. Preserve input/output checksums and intermediate representations. No local host has been started, page request made, content captured, extraction run or data collected as part of this documentation task.
+
+## Candidate tools (not selected)
+
+- **Capture/rendered page:** Playwright.
+- **Deterministic DOM inspection:** BeautifulSoup or lxml, plus a custom structural parser if needed.
+- **Main-content extraction / HTML partitioning:** Trafilatura and Unstructured as candidate extractors.
+- **Downstream comprehension:** one fixed LLM/model and controlled prompt/settings; version and access mode must be selected later.
+- **Optional evaluation framework:** Ragas may supplement a declared evaluation but is not ground truth or the sole source of truth.
+
+Capture libraries, parsers, extraction tools, LLMs, RAG orchestration and evaluation frameworks have different roles. Select and version tools in a later implementation protocol. These local tools do not represent the private extraction pipelines of ChatGPT, Claude, Gemini, Perplexity or other commercial systems.
+
+## Analysis and interpretation
+
+After a non-confirmatory feasibility pilot, but before confirmatory comparisons, select and freeze primary outcomes, scoring adapters, annotation rules, analysis unit and missing/failure handling. Report metrics by dimension, page pair, tool, input stage and run, including denominators and uncertainty where estimable. Treat the five pairs as a small comparative case study; repeated outputs do not increase the number of independent pages. Do not create a composite “AI readiness” score.
+
+An observed difference would describe these variants and selected tools. Because architecture characteristics co-vary, the comparison cannot show that semantic HTML alone, shallower DOM, fewer wrappers or any other individual feature caused it. It also cannot establish commercial-provider behavior.
+
+## Relationship to other experiments
+
+- **H-001:** primary hypothesis for this composite architecture comparison.
+- **H-002:** related structural question, but not separately identified by this experiment.
+- **EXP-004:** separate downstream research on source organization, segmentation/chunking and retrieval. EXP-001 comprehension does not test retrieval; do not conflate their outcomes.
+- **EXP-005:** retain as a separate proposed, single-page Swiss Life case study using a specifically approved live source page and a corresponding modern reconstruction. EXP-005 measures extraction/structure and stops before comprehension, retrieval or generation. EXP-001 uses five supplied local pairs and includes controlled comprehension. Both involve composite architecture contrasts; if source pages overlap, document that dependence rather than treating the experiments as independent replications. Neither isolates a single HTML feature.
+
+## Results, status and limitations
+
+**Active; not yet executed. No experimental results are available, and no conclusions may be drawn.** The five page pairs, content parity, ground-truth annotations, tool versions, model, prompts, metrics and analysis plan remain to be verified or selected. This documentation update does not implement tools or modify source fixtures.
+
+Limitations include:
+
+- Only five page pairs are currently supplied; this is a small comparative case study, not broadly generalizable evidence.
+- Content may differ between the source and AI-assisted reconstruction.
+- The architecture change is composite; individual features are not causally isolated.
+- Different extraction tools may interpret the same HTML differently.
+- LLM-based comprehension varies by model/version, prompt, context and run.
+- Manual relevance and ground-truth annotation require explicit rules and reviewer agreement.
+- Local extraction/comprehension results do not reveal private commercial-provider pipelines.
+- Extraction quality does not automatically imply improved RAG retrieval or answer quality.
+
+## Related literature and records
+
+[PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) provide indirect evidence that selected learned models use DOM context on benchmark tasks. [PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) studies downstream representation in a specific RAG setting. None is a direct result of EXP-001. See shared [metrics](/en/05-experiments/metrics/), [analysis plan](/en/05-experiments/analysis-plan/), [test data](/en/05-experiments/test-cases-data/) and [reproducibility](/en/05-experiments/reproducibility/) records.

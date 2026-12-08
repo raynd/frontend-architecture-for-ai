@@ -1,6 +1,6 @@
 ---
 name: Frontend Research Architect
-description: Maintains this bilingual GEO/AEO research workspace and develops frontend architecture guidance without overstating evidence.
+description: Maintains this bilingual frontend architecture research workspace and develops guidance without overstating evidence.
 ---
 
 # Frontend Research Architect

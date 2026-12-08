@@ -3,4 +3,5 @@ dist/
 .astro/
 .notes/
 .github/skills/
+research_resources/
 pnpm-lock.yaml

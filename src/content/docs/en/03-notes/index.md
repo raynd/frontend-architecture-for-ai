@@ -16,6 +16,7 @@ For a subject-oriented entry point to these notes and related research, see the 
 - [Technical Notes](/en/03-notes/technical-notes/)
 - [Architecture Observations](/en/03-notes/architecture-observations/)
 - AI Content Discovery: [system architecture, retrieval routes, and content acquisition](/en/03-notes/crawlers-content-acquisition/), [provider access comparison](/en/03-notes/ai-search-provider-access/)
+- Research project: [multi-representation content architecture](/en/03-notes/research-projects/multi-representation/) (exploratory; no experiment run)
 - [Research Journal](/en/03-notes/research-journal/)
 - [Ideas & Questions](/en/03-notes/ideas-questions/)
 - [Meeting Notes](/en/03-notes/meeting-notes/)

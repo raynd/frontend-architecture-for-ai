@@ -6,6 +6,31 @@ Summary of changes since project initialization.
 
 ---
 
+## Multi-representation research project — 2026-12-03
+
+- Added eight paired EN/DE research notes under `03-notes/research-projects/multi-representation/`: overview, technical background, provider access, AEM Cloud case study, experiment design, hypotheses, provisional recommendations and annotated sources.
+- Connected the project to Research Notes, its localized sidebar and all three Knowledge maps; updated the project map. Existing research IDs, routes and statuses remain unchanged. `MR-H1`–`MR-H7` are local exploratory labels, not canonical hypotheses.
+- The source review is targeted, not systematic; provider-specific documentation does not disclose all acquisition or retrieval behavior. The protocol is a draft: no dataset, experiment, findings or guideline approval was created. AEM generation and release workflows are proposed custom implementations, not verified native functionality.
+- Validation: `pnpm run validate` passed (171 built pages; sitemap skipped without `SITE_URL`); 19,400 rendered internal links/fragments resolved, all 85 EN/DE paths matched, and the 16 project pages had the expected active sidebar links. This is not a browser, accessibility or provider benchmark; the existing 404 publication-metadata issue remains.
+
+## Repository cleanup — 2026-12-03
+
+- Standardized new hypothesis IDs on `H-###`, retaining all existing IDs, research links and routes. Updated the README, project map and both research approach pages.
+- Removed the completed root review and rename reports; their validation scope, limitations and rename history remain summarized in this changelog and the project map. Historical audit and migration records remain under `docs/architecture/`.
+
+## Architecture refinement and validation — 2026-12-03
+
+- Reviewed the Knowledge/refactoring commit `d5e25ab`: it added four subject-map pages per locale, grouped Knowledge and Research workspace in `astro.config.mjs`, exposed paper appraisals, and updated the README, project map, changelog, research summaries and historical architecture records. No existing research route or ID was moved.
+- Refined the README and project map; added a review report and repository name proposal (subsequently removed in the cleanup above). Extended the three bilingual domain maps with traceable research/guideline links and future-topic candidates; no subject page was added.
+- Updated both guideline indexes and Markdoc templates to distinguish standards, evidence-supported recommendations and experimental candidates while retaining the existing evidence policy. No research result, approved guideline or status was introduced.
+- Validation: `pnpm run validate` passed; the build produced 155 pages and Pagefind indexed 156 HTML files, with the expected missing-`SITE_URL` sitemap warning. An ad hoc rendered check found zero issues in 16,465 internal links/fragments and matching 77 EN/77 DE paths. Headless Chrome checked desktop/mobile navigation, keyboard/focus, locale switching, metadata on the AI systems page and search for the eight localized Knowledge pages. These targeted checks were not a full accessibility, visual or device audit.
+- Remaining: research and experiment approval/execution, broader accessibility and browser coverage, a real deployment origin and the documented 404 metadata issue. The GitHub rename had already occurred before this review; no new rename was performed.
+
+## Repository and project name — 2026-12-03
+
+- Renamed the GitHub repository to `raynd/frontend-architecture-for-ai` and updated its description and local `origin` remote. GitHub Pages was not enabled, and no deployment URL was set.
+- Updated the project title, bilingual dashboard branding and package name while retaining the existing generative-search research scope, research IDs, statuses and historical changelog entries.
+
 ## Root documentation cleanup — 2026-12-03
 
 - Consolidated the refactoring's research agenda into the bilingual research-gaps pages and added durable architecture and evidence-handling conventions to the Copilot instructions and research agent.

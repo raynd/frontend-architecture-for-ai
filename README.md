@@ -1,4 +1,8 @@
-# Frontend Architecture for GEO & AEO
+# Frontend Architecture for AI
+
+**Research & Knowledge Framework**
+
+Evidence-based web and content architecture for the AI era.
 
 ![Project started: 2026-11-04](https://img.shields.io/badge/started-2026--11--04-blue)
 ![Research phase: planning](https://img.shields.io/badge/research-planning-yellow)
@@ -6,7 +10,48 @@
 
 A local-first, bilingual (English/German) research workspace for investigating how frontend architecture relates to machine readability, content extraction, retrieval, answer quality, and citation behavior in generative search systems.
 
-**Project status:** Started on November 4, 2026. Research is currently in planning, and the workspace is under active development. Experiments have not been executed; hypotheses and architecture guidelines remain provisional, not validated findings. The documentation site remains available in English and German; this repository uses one English README.
+**Project status:** Started on November 4, 2026. H-001 and EXP-001 are being prepared as the active research focus; other registered hypotheses and experiments are planned. No experiments have been executed, and the hypotheses and architecture guidelines remain provisional. The documentation site is bilingual; this repository uses one English README.
+
+## Motivation and scope
+
+Websites serve people and browsers, but their information can also be encountered by search crawlers, browser agents, parsers, extractors, indexes, retrieval and RAG systems, and AI-powered answer or discovery products. The central question is how website and content architecture decisions influence external systems' ability to discover, access, extract, interpret, structure, retrieve and represent information. The website controls only part of that chain; provider behavior and downstream effects require separate investigation.
+
+GEO, AEO, SEO, zero-click search and AI visibility are application domains or possible outcomes, not the entire technical scope. This workspace is intended for frontend and content architects, developers, information architects and researchers evaluating those relationships.
+
+## Research scope
+
+The project explores how frontend and content architecture can support people and AI-driven information systems. Research areas include semantic HTML and DOM structure; content extraction and information quality; AI search, answer engines and generative search visibility; entities and their relationships; rendering and content availability; structured data; and RAG chunking, retrieval and downstream comprehension. Accessibility, performance and maintainability are considered where relevant.
+
+The goal is evidence-based frontend and content architecture guidance, not a collection of SEO recommendations. See the [Knowledge overview](src/content/docs/en/knowledge/index.md) and [architecture guidelines](src/content/docs/en/07-guidelines/index.md).
+
+## Research hypotheses
+
+| ID                                                    | Research area                               | Status  |
+| ----------------------------------------------------- | ------------------------------------------- | ------- |
+| [H-001](src/content/docs/en/04-hypotheses/h-001.mdoc) | HTML architecture and AI content processing | Active  |
+| [H-002](src/content/docs/en/04-hypotheses/h-002.mdoc) | DOM hierarchy and content extraction        | Planned |
+| [H-003](src/content/docs/en/04-hypotheses/h-003.mdoc) | Rendering strategy and content availability | Planned |
+| [H-004](src/content/docs/en/04-hypotheses/h-004.mdoc) | JSON-LD and equivalent visible HTML         | Planned |
+| [H-005](src/content/docs/en/04-hypotheses/h-005.mdoc) | Content architecture and RAG chunking       | Planned |
+| [H-006](src/content/docs/en/04-hypotheses/h-006.mdoc) | Document structure and retrieval quality    | Planned |
+
+See the [hypotheses index](src/content/docs/en/04-hypotheses/index.md). Active means preparation, not confirmation; H-001 remains evidence level D.
+
+## Experiments
+
+| ID                                                         | Experiment                    | Main objective                                               | Status  |
+| ---------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------ | ------- |
+| [EXP-001](src/content/docs/en/05-experiments/exp-001.mdoc) | Legacy vs. modern HTML        | Compare composite architectures and content processing       | Active  |
+| [EXP-002](src/content/docs/en/05-experiments/exp-002.mdoc) | Rendering strategy            | Compare CSR, SSR and SSG content availability                | Planned |
+| [EXP-003](src/content/docs/en/05-experiments/exp-003.mdoc) | Structured data               | Compare equivalent visible HTML with and without JSON-LD     | Planned |
+| [EXP-004](src/content/docs/en/05-experiments/exp-004.mdoc) | Content architecture          | Compare source structures, chunk context and retrieval       | Planned |
+| [EXP-005](src/content/docs/en/05-experiments/exp-005.mdoc) | Content extraction case study | Compare extraction and structure in one Swiss Life page pair | Planned |
+
+EXP-002–EXP-004 propose controlled contrasts; EXP-001 and EXP-005 compare bundled architecture changes, not isolated features. See the [experiments index](src/content/docs/en/05-experiments/index.md), [experimental design](src/content/docs/en/05-experiments/design.md), [methodology](src/content/docs/en/01-foundation/methodology.md) and [metrics](src/content/docs/en/05-experiments/metrics.md).
+
+## Current research focus
+
+H-001 and EXP-001 investigate whether legacy and modern HTML architectures differ in extraction quality and completeness, signal-to-noise, preservation of entities, attributes and relationships, structural and contextual preservation, and downstream understanding of extracted content. The initial material comprises five paired pages originating from Swiss Life, with a legacy implementation and a modern reconstruction. Content parity must be verified; the experiment has not been executed and has no results.
 
 ## Run locally
 
@@ -36,7 +81,7 @@ pnpm run preview
 | `commit-msg` | commitlint          | Requires Conventional Commits, for example `feat(navigation): group architecture notes` or `docs: clarify research status`. |
 | `pre-push`   | `pnpm run validate` | Biome, Prettier, Astro/TypeScript diagnostics and production build across the project.                                      |
 
-Use `pnpm run lint:fix` for Biome fixes, `pnpm run format` for Prettier formatting, and `pnpm run validate` for the full check. Biome and Prettier have non-overlapping file ownership. Biome checks lint and formatting rules, **not TypeScript types**; `astro check` checks types, including Astro components. Markdoc uses Prettier's Markdown parser with embedded-language formatting disabled; do not treat formatting as Markdoc schema validation.
+Use `pnpm run lint:fix` for Biome fixes, `pnpm run format` for Prettier formatting, and `pnpm run validate` for the full check. Local `research_resources/` material is ignored by Git and excluded from Biome, Prettier, and Astro/TypeScript checks. Biome and Prettier have non-overlapping file ownership. Biome checks lint and formatting rules, **not TypeScript types**; `astro check` checks types, including Astro components. Markdoc uses Prettier's Markdown parser with embedded-language formatting disabled; do not treat formatting as Markdoc schema validation.
 
 Generated files, local notes and the unmodified vendored Google skill are excluded. The pnpm lockfile is generated by pnpm, not formatted manually. Hooks provide fast local feedback but can be bypassed and are not a substitute for CI or branch protection; neither is configured yet. Existing historical commit messages are not rewritten.
 
@@ -80,9 +125,23 @@ Content in `src/content/docs/` is the source of truth. Use Markdown (`.md`) for 
 
 The [Knowledge map](src/content/docs/en/knowledge/index.md) connects subject-oriented explanations; the research workspace organizes foundation, literature, notes, hypotheses, experiments, and evidence. Architecture guidelines remain a separate practical entry point. English is the default locale at `/en/`; German is at `/de/`. Starlight supplies the language selector and links equivalent pages when a translation exists.
 
-Pages share the same filenames under `src/content/docs/en/` and `src/content/docs/de/`. This gives Starlight page-level translation pairing and English fallback with a visible untranslated notice if a translation is not yet available. Keep research IDs, statuses, and evidence classifications identical across locales; translate only their displayed labels. The literature register contains three targeted source appraisals, and the evidence matrix contains two claim-specific C assessments of indirect evidence. No project findings or experiment results have been recorded; initial hypotheses and experiment briefs remain proposals.
+Knowledge has three domains: AI search and information systems; website and content architecture; and acquisition, processing and evaluation. **Knowledge → Research → Guidelines** connects technical context to sources and testable claims, then to practical guidance only where its scope and support justify it. The [guideline policy](src/content/docs/en/07-guidelines/index.md) distinguishes standards-based requirements, evidence-supported recommendations and experimental candidates; none of those labels substitutes for claim-specific evidence or establishes an AI-search effect.
 
-Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP-001`–`EXP-005`) are preserved; use `PAPER-###`, `HYP-###`, `EXP-###`, `FIND-###`, and `FE-###` for new research objects. Markdoc has one shared configuration; its status and evidence schemas are language-independent, while localized labels are supplied by each content file.
+Pages share the same filenames under `src/content/docs/en/` and `src/content/docs/de/`. This gives Starlight page-level translation pairing and English fallback with a visible untranslated notice if a translation is not yet available. Keep research IDs, statuses, and evidence classifications identical across locales; translate only their displayed labels. The literature register contains three targeted source appraisals, and the evidence matrix contains two claim-specific C assessments of indirect evidence. No project findings or experiment results have been recorded; the active and planned research remains provisional.
+
+Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP-001`–`EXP-005`) are preserved; use these prefixes for new research objects:
+
+| Prefix      | Meaning                              |
+| ----------- | ------------------------------------ |
+| `PAPER-###` | Literature source or paper appraisal |
+| `H-###`     | Hypothesis                           |
+| `EXP-###`   | Experiment                           |
+| `FIND-###`  | Research finding                     |
+| `FE-###`    | Frontend architecture guideline      |
+
+`###` represents a numeric identifier, not a status or evidence level.
+
+Markdoc has one shared configuration; its status and evidence schemas are language-independent, while localized labels are supplied by each content file.
 
 The [project map](PROJECT_MAP.md) describes the current implementation; the [changelog](PROJECT_CHANGELOG.md) records its history. The [architecture audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) are historical snapshots, not current research sources.
 

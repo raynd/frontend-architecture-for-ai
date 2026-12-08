@@ -1,11 +1,13 @@
 ---
-title: Frontend-Architektur für GEO & AEO
+title: Frontend-Architektur für KI
 description: Forschungs-Dashboard zur Untersuchung des Einflusses von Frontend-Architektur auf generative Suche.
 ---
 
 {% hero %}
 
 ## Forschungsbereich
+
+**Forschungs- und Wissensrahmen** — Evidenzbasierte Web- und Inhaltsarchitektur für das KI-Zeitalter.
 
 Wir untersuchen, wie Frontend-Architektur die maschinelle Lesbarkeit, Inhaltsextraktion, den Informationsabruf, die Beantwortbarkeit und die Zitierfähigkeit von Webinhalten in generativen Such- und Antwortsystemen beeinflusst.
 
@@ -20,7 +22,7 @@ Technologieunabhängige, evidenzbasierte Architektur-Leitlinien entwickeln. Wiss
 ## Forschungsstand auf einen Blick
 
 {% research-card title="Aktuelle Phase" lead="Grundlagen und Forschungsdesign" %}
-Alle sechs Hypothesen und fünf Experimente sind **vorgeschlagen**. Es wurden noch keine Experimente durchgeführt und keine Projekterkenntnisse dokumentiert.
+H-001 und EXP-001 sind **Aktiv** und werden vorbereitet; H-002–H-006 und EXP-002–EXP-005 sind **Geplant**. Aktiv bedeutet weder bestätigt noch durchgeführt. Es liegen keine experimentellen Ergebnisse oder Projekterkenntnisse vor.
 {% /research-card %}
 
 {% research-card title="Forschungsfortschritt" lead="1 von 5 Forschungsphasen begonnen" %}
@@ -28,10 +30,10 @@ Alle sechs Hypothesen und fünf Experimente sind **vorgeschlagen**. Es wurden no
 {% /research-card %}
 
 {% research-card title="Nächste Schritte" lead="Vor der Datenerhebung" %}
-1. Protokoll für Suche, Screening und Datenextraktion des Scoping Reviews finalisieren und versionieren, bevor die Suche beginnt.
-2. Estimands, primäre Endpunkte, Annotationsregeln, Analysepläne und die pilotbasierte Stichprobenbegründung für Experimente festlegen.
-3. Ein Experiment vollständig pilotieren; Inhaltsparität, Messzuverlässigkeit und Pipeline-Fehler prüfen, bevor skaliert wird.
-4. Tools erst auswählen, wenn Maße und Reproduzierbarkeitsanforderungen feststehen.
+1. Inhaltsparität der fünf gepaarten lokalen Legacy-/Moderne-Seitenbeispiele prüfen und eine begutachtete Referenzmenge vorbereiten.
+2. Ergebnisse, Relevanz- und Annotationsregeln, Analyseplan sowie Machbarkeits-/Pilotanforderungen für H-001/EXP-001 festlegen.
+3. Überschneidungen und Abhängigkeiten mit der separaten Ein-Seiten-Fallstudie EXP-005 klären.
+4. Tools erst nach Festlegung von Messungen, Berechtigungen und Reproduzierbarkeitsanforderungen auswählen; Implementierung und Datenerhebung gehören nicht zu dieser Dokumentationsphase.
 {% /research-card %}
 
 {% research-card title="Offene Forschungsfragen" lead="Methodische Fragen" %}
@@ -47,20 +49,22 @@ Alle sechs Hypothesen und fünf Experimente sind **vorgeschlagen**. Es wurden no
 
 ## Aktuelle Forschung
 
-Der aktuelle Schwerpunkt liegt auf einer reproduzierbaren Literaturrecherche und kontrollierten Untersuchungen zu Semantik, Rendering, strukturierten Daten und Content-Architektur. Experimentelle Ergebnisse liegen noch nicht vor.
+Der aktuelle Schwerpunkt liegt auf der Ausarbeitung von H-001 und der Vorbereitung des gepaarten zusammengesetzten Architekturvergleichs EXP-001 für eine mögliche Durchführung. EXP-001 ist nur als Design aktiv und wurde nicht durchgeführt. Andere Hypothesen und Experimente bleiben geplant. Experimentelle Ergebnisse liegen nicht vor.
 
 {% /section %}
 
 {% section %}
 
-## Aktive Hypothesen
+## Hypothesenstatus
 
 Die folgenden Hypothesen sind Vorschläge, keine bestätigten Ergebnisse.
 
 {% toggletip id="status-legend" label="Was bedeuten die Status?" %}
 {% terms %}
-{% term name="Vorgeschlagen" %}Zur Prüfung formuliert; verknüpfte indirekte Evidenz bestätigt die Hypothese nicht.{% /term %}
-{% term name="In Untersuchung" %}Literaturbewertung oder Experiment läuft; eine Schlussfolgerung wurde noch nicht gezogen.{% /term %}
+{% term name="Aktiv" %}Der aktuelle Forschungsschwerpunkt wird ausgearbeitet und für die Durchführung vorbereitet; dies bedeutet weder, dass die Hypothese bestätigt noch ein Experiment durchgeführt wurde.{% /term %}
+{% term name="Geplant" %}Für künftige Forschung registriert, aber derzeit nicht der aktive Schwerpunkt.{% /term %}
+{% term name="Vorgeschlagen" %}Als Kandidat zur Erwägung formuliert, aber noch nicht als geplant registriert; verknüpfte indirekte Evidenz bestätigt die Hypothese nicht.{% /term %}
+{% term name="In Untersuchung" %}Evidenzprüfung oder Datenerhebung hat begonnen; dies geht über die Vorbereitung hinaus, und eine Schlussfolgerung wurde noch nicht gezogen.{% /term %}
 {% term name="Gestützt" %}Verknüpfte, dokumentierte Evidenz ist innerhalb des angegebenen Geltungsbereichs mit der Hypothese vereinbar.{% /term %}
 {% term name="Widerlegt" %}Verknüpfte, dokumentierte Evidenz widerspricht der Hypothese innerhalb des angegebenen Geltungsbereichs.{% /term %}
 {% term name="Nicht eindeutig" %}Evidenz liegt vor, ist aber unzureichend oder widersprüchlich; sie stützt die Hypothese weder noch widerlegt sie sie.{% /term %}
@@ -75,49 +79,49 @@ Die folgenden Hypothesen sind Vorschläge, keine bestätigten Ergebnisse.
 ---
 
 - H-001
-- [Semantisches HTML und generische DOM-Strukturen](/de/04-hypotheses/h-001/)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- [HTML-Architektur und KI-gestützte Inhaltsverarbeitung](/de/04-hypotheses/h-001/)
+- {% research-status value="Active" label="Aktiv" /%}
 
 ---
 
 - H-002
 - [DOM-Hierarchie und Inhaltsextraktion](/de/04-hypotheses/h-002/)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-003
 - [Rendering-Strategie und Verfügbarkeit von Inhalten](/de/04-hypotheses/h-003/)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-004
 - [Sichtbares HTML und JSON-LD](/de/04-hypotheses/h-004/)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-005
 - [Content-Architektur und RAG-Chunking](/de/04-hypotheses/h-005/)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-006
 - [Dokumentstruktur und Retrieval-Qualität](/de/04-hypotheses/h-006/)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 {% /table %}
 
 {% /section %}
 
 {% section %}
 
-## Laufende Experimente
+## Experimentstatus
 
-Alle nachfolgenden Designs sind vorgeschlagen und wurden noch nicht durchgeführt.
+EXP-001 ist nur als Design aktiv und wurde nicht durchgeführt. EXP-002–EXP-005 sind geplant; kein Experiment wurde durchgeführt.
 
-{% table caption="Vorgeschlagene Experimente und die geprüften Hypothesen" %}
+{% table caption="Registrierte Experimente und ihr aktueller Status" %}
 - ID
 - Experiment
 - Hypothesen
@@ -126,37 +130,37 @@ Alle nachfolgenden Designs sind vorgeschlagen und wurden noch nicht durchgeführ
 ---
 
 - EXP-001
-- [HTML-Struktur](/de/05-experiments/exp-001/)
-- H-001, H-002
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- [Legacy- vs. moderne HTML-Architektur](/de/05-experiments/exp-001/)
+- H-001; H-002 verwandt, nicht isoliert
+- {% research-status value="Active" label="Aktiv" /%}
 
 ---
 
 - EXP-002
 - [Rendering-Strategie](/de/05-experiments/exp-002/)
 - H-003
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - EXP-003
 - [Strukturierte Daten](/de/05-experiments/exp-003/)
 - H-004
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - EXP-004
 - [Content-Architektur](/de/05-experiments/exp-004/)
 - H-005, H-006
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - EXP-005
 - [Inhaltsextraktion: bestehende und moderne Website](/de/05-experiments/exp-005/)
 - H-001, H-002 (verwandt; nicht isoliert)
-- {% research-status value="Proposed" label="Vorgeschlagen" /%}
+- {% research-status value="Planned" label="Geplant" /%}
 {% /table %}
 
 {% /section %}
@@ -173,7 +177,7 @@ Es wurden noch keine Projekterkenntnisse dokumentiert. Die [Evidenzmatrix](/de/0
 
 ## Evidenzübersicht
 
-Die [Evidenzmatrix](/de/06-evidence/matrix/) enthält zwei aussagenspezifische C-Bewertungen indirekter veröffentlichter Evidenz. Alle Ausgangshypothesen bleiben Vorgeschlagen/D; kein Projektexperiment wurde durchgeführt. Die Level werden wie folgt vergeben:
+Die [Evidenzmatrix](/de/06-evidence/matrix/) enthält zwei aussagenspezifische C-Bewertungen indirekter veröffentlichter Evidenz. Alle sechs Hypothesen bleiben auf Evidenz-Level D; der Forschungsstatus ist davon getrennt (H-001 Aktiv, H-002–H-006 Geplant). Kein Projektexperiment wurde durchgeführt. Die Level werden wie folgt vergeben:
 
 {% terms %}
 {% term name="A — Starke Evidenz" %}Mehrere hochwertige, unabhängige Studien oder robuste empirische Evidenz.{% /term %}

@@ -1,13 +1,17 @@
-# Project Map — Frontend Architecture for GEO & AEO
+# Project Map — Frontend Architecture for AI
 
 Technical overview of the current implementation, for architecture review and knowledge sharing.
 
-- **Inspected:** 2026-11-20; content and navigation updated 2026-12-03.
+- **Inspected:** 2026-11-20; architecture and documentation reviewed 2026-12-03.
 - **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005, targeted paper appraisals and the knowledge-navigation refactoring. Changes are recorded in `PROJECT_CHANGELOG.md`; historical test results below retain their original scope.
 - **Toolchain:** Node.js 24.21.0; pnpm 11.25.0 is the selected package manager.
 - **Historical architecture records:** the [repository audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) capture the pre-refactoring baseline; current research gaps are maintained in the bilingual documentation.
 
 > **Summary.** This is a **static documentation site**. All content lives as Markdown/Markdoc files in the repository, Astro + Starlight compile it to plain HTML/CSS/JS at build time, and any static file host can serve the `dist/` folder. There is **no backend server, no database, no API and no CMS**.
+
+The current navigation separates **Knowledge** (AI systems, website architecture, acquisition/processing/evaluation), **Research workspace** (foundation through evidence), **Architecture Guidelines**, and **Reference**. Knowledge maps link to canonical records; guidelines are a separate provisional synthesis, not a second research register. Current validation and limitations are summarized below; earlier checks retain their historical scope.
+
+**Validation (2026-12-03):** `pnpm run validate` passed with a missing-`SITE_URL` sitemap warning; 19,400 rendered internal links/fragments resolved, 85 locale paths matched in each language, and the 16 project pages had the expected active sidebar links. Earlier targeted headless Chrome checks covered desktop/mobile navigation, keyboard/focus, language switching, all eight localized Knowledge page searches and title/description presence on the bilingual AI systems page; those checks did not cover the new project pages. These are not a full accessibility, visual or device audit. The 404 publication metadata issue and broader accessibility/device testing remain open.
 
 ---
 
@@ -17,8 +21,8 @@ Technical overview of the current implementation, for architecture review and kn
 
 | Path                    | Purpose                                                                                              | Versioned         |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
-| `src/content/docs/en/`  | English documentation pages (77 files), the default locale                                           | yes               |
-| `src/content/docs/de/`  | German documentation pages (77 files), mirroring `en/` path by path                                  | yes               |
+| `src/content/docs/en/`  | English documentation pages (85 files), the default locale                                           | yes               |
+| `src/content/docs/de/`  | German documentation pages (85 files), mirroring `en/` path by path                                  | yes               |
 | `src/pages/404.astro`   | Custom static 404 page using Starlight's shared page layout                                          | yes               |
 | `src/content/i18n/`     | Project-specific UI strings (`en.json`, `de.json`)                                                   | yes               |
 | `src/content.config.ts` | Content collection definitions (`docs`, `i18n`)                                                      | yes               |
@@ -46,8 +50,8 @@ Technical overview of the current implementation, for architecture review and kn
 
 | Setting         | Value                                                                                                                                                                                                                                                                                      |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`         | Localized: EN “Frontend Architecture for GEO & AEO”, DE “Frontend-Architektur für GEO & AEO”                                                                                                                                                                                               |
-| `description`   | One English site description, used as the fallback meta description                                                                                                                                                                                                                        |
+| `title`         | Localized: EN “Frontend Architecture for AI”, DE “Frontend-Architektur für KI”                                                                                                                                                                                                             |
+| `description`   | “Evidence-based web and content architecture for the AI era.”; one English fallback meta description                                                                                                                                                                                       |
 | `defaultLocale` | `en`                                                                                                                                                                                                                                                                                       |
 | `locales`       | `en` (English), `de` (Deutsch). Both are prefixed, so URLs are `/en/…` and `/de/…`.                                                                                                                                                                                                        |
 | `customCss`     | `layers.css`, `custom.css`, `components/{badge,dashboard,data-table,research-card,toggletip}.css`, in that order                                                                                                                                                                           |
@@ -64,7 +68,7 @@ Starlight features in use without extra configuration:
 
 **Nested sidebar navigation**
 
-Starlight's native recursive `items` configuration groups lifecycle areas within Research workspace. Journal and Templates are autogenerated; Research Notes also groups architecture, acquisition and paper appraisals:
+Starlight's native recursive `items` configuration groups lifecycle areas within Research workspace. Journal and Templates are autogenerated; Research Notes also groups architecture, acquisition, paper appraisals and the multi-representation research project:
 
 ```text
 Research workspace / Forschungsarbeitsbereich
@@ -75,11 +79,9 @@ Research workspace / Forschungsarbeitsbereich
     ├── AI Content Discovery / KI-Inhaltserschließung
     │   ├── Crawlers & Content Acquisition
     │   └── AI Search Provider Access
-    └── Paper Notes / Paper-Notizen
-        ├── Paper Notes / Paper-Notizen (index)
-        ├── PAPER-001 — HtmlRAG
-        ├── PAPER-002 — SimpDOM
-        └── PAPER-003 — DOM-LM
+    ├── Paper Notes / Paper-Notizen (index and PAPER-001–003)
+    └── Multi-Representation Research Project / Forschungsprojekt Mehrfachrepräsentation
+        └── Overview, background, providers, AEM, experiment, hypotheses, recommendations, sources
 ```
 
 In `sectionItems['03-notes']` in `astro.config.mjs`, a group object has a `label`, `translations.de`, and locale-independent `items`. String entries remain section-relative page names; group objects are passed directly to Starlight. For example:
@@ -140,6 +142,7 @@ src/content/docs/{en,de}/
 │                               HTML vs. plain text
 ├── 03-notes/                   paper/technical/architecture notes, ideas, meetings, journal
 │   ├── paper-notes/            PAPER-001–003; template/index stays paper-notes.md
+│   ├── research-projects/      multi-representation project: eight paired research notes
 │   ├── research-journal/       dated entries (YYYY-MM-DD.md)
 │   └── templates/              journal entry template
 ├── 04-hypotheses/              index + h-001 … h-006 (.mdoc)
@@ -156,9 +159,9 @@ src/content/docs/{en,de}/
 
 |                         | Count |
 | ----------------------- | ----- |
-| Pages per locale        | 77    |
-| Total source pages      | 154   |
-| Markdown (`.md`) files  | 128   |
+| Pages per locale        | 85    |
+| Total source pages      | 170   |
+| Markdown (`.md`) files  | 144   |
 | Markdoc (`.mdoc`) files | 26    |
 
 The Markdoc files are 2 dashboards, 12 hypotheses, 10 experiments and 2 templates.
@@ -184,7 +187,7 @@ These IDs are identical in both locales:
 - Existing records: `H-001`–`H-006` and `EXP-001`–`EXP-004`
 - Proposed record: `EXP-005` — one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results)
 - Registered literature sources: `PAPER-001` — HtmlRAG, `PAPER-002` — SimpDOM and `PAPER-003` — DOM-LM (same IDs in both locales)
-- Reserved formats for new records: `PAPER-###`, `HYP-###`, `EXP-###`, `FIND-###` and `FE-###`
+- Formats for new records: `PAPER-###`, `H-###`, `EXP-###`, `FIND-###` and `FE-###`
 
 ### 1.6 Components
 
@@ -434,7 +437,9 @@ flowchart TB
 
 ### 3.3 Route inventory
 
-154 documentation routes are listed below: 77 English and 77 German, with identical relative paths.
+The inventory below lists the original 154 documentation routes (77 per locale). The additional 16 routes are listed immediately below; all 170 routes have paired relative paths.
+
+The multi-representation project adds `/en/03-notes/research-projects/multi-representation/` and its `/de/` counterpart, plus these seven paired child routes: `technical-background/`, `ai-provider-content-access/`, `aem-implementation/`, `experiment-design/`, `hypotheses-and-evidence/`, `architecture-recommendations/`, and `sources/`. Their source files are the corresponding `index.md` and `.md` files under each locale's `03-notes/research-projects/multi-representation/` directory.
 
 **Content types**
 
@@ -449,168 +454,168 @@ flowchart TB
 | Template (Markdown)         | 2     |
 | Template (Markdoc)          | 2     |
 
-| Route                                        | Language | Page title                                              | Source file                                                    | Content type                |
-| -------------------------------------------- | -------- | ------------------------------------------------------- | -------------------------------------------------------------- | --------------------------- |
-| `/en/01-foundation/approach/`                | en       | Research Approach                                       | `src/content/docs/en/01-foundation/approach.md`                | Markdown page               |
-| `/en/01-foundation/`                         | en       | Research Overview                                       | `src/content/docs/en/01-foundation/index.md`                   | Section overview (Markdown) |
-| `/en/01-foundation/literature-search/`       | en       | Literature Search Protocol                              | `src/content/docs/en/01-foundation/literature-search.md`       | Markdown page               |
-| `/en/01-foundation/methodology/`             | en       | Research Methodology                                    | `src/content/docs/en/01-foundation/methodology.md`             | Markdown page               |
-| `/en/01-foundation/motivation/`              | en       | Motivation                                              | `src/content/docs/en/01-foundation/motivation.md`              | Markdown page               |
-| `/en/01-foundation/objectives/`              | en       | Research Objectives                                     | `src/content/docs/en/01-foundation/objectives.md`              | Markdown page               |
-| `/en/01-foundation/problem-statement/`       | en       | Problem Statement                                       | `src/content/docs/en/01-foundation/problem-statement.md`       | Markdown page               |
-| `/en/01-foundation/questions/`               | en       | Research Questions                                      | `src/content/docs/en/01-foundation/questions.md`               | Markdown page               |
-| `/en/01-foundation/scope/`                   | en       | Scope & Limitations                                     | `src/content/docs/en/01-foundation/scope.md`                   | Markdown page               |
-| `/en/01-foundation/terminology/`             | en       | Terminology & Definitions                               | `src/content/docs/en/01-foundation/terminology.md`             | Markdown page               |
-| `/en/02-literature/evaluation/`              | en       | Evaluation                                              | `src/content/docs/en/02-literature/evaluation.md`              | Markdown page               |
-| `/en/02-literature/geo-aeo/`                 | en       | GEO & AEO                                               | `src/content/docs/en/02-literature/geo-aeo.md`                 | Markdown page               |
-| `/en/02-literature/html-content-processing/` | en       | HTML Content Processing                                 | `src/content/docs/en/02-literature/html-content-processing.md` | Markdown page               |
-| `/en/02-literature/html-vs-plain-text/`      | en       | HTML vs. Plain Text                                     | `src/content/docs/en/02-literature/html-vs-plain-text.md`      | Markdown page               |
-| `/en/02-literature/`                         | en       | Literature Review                                       | `src/content/docs/en/02-literature/index.md`                   | Section overview (Markdown) |
-| `/en/02-literature/rag-retrieval/`           | en       | RAG & Information Retrieval                             | `src/content/docs/en/02-literature/rag-retrieval.md`           | Markdown page               |
-| `/en/02-literature/rendering-crawling/`      | en       | Rendering & Crawling                                    | `src/content/docs/en/02-literature/rendering-crawling.md`      | Markdown page               |
-| `/en/02-literature/semantics-dom/`           | en       | Semantic HTML & DOM                                     | `src/content/docs/en/02-literature/semantics-dom.md`           | Markdown page               |
-| `/en/02-literature/structured-data/`         | en       | Structured Data & Entities                              | `src/content/docs/en/02-literature/structured-data.md`         | Markdown page               |
-| `/en/03-notes/architecture-observations/`    | en       | Architecture Observations                               | `src/content/docs/en/03-notes/architecture-observations.md`    | Markdown page               |
-| `/en/03-notes/ai-search-provider-access/`    | en       | AI Search Provider Access                               | `src/content/docs/en/03-notes/ai-search-provider-access.md`    | Markdown page               |
-| `/en/03-notes/crawlers-content-acquisition/` | en       | Crawlers & Content Acquisition                          | `src/content/docs/en/03-notes/crawlers-content-acquisition.md` | Markdown page               |
-| `/en/03-notes/ideas-questions/`              | en       | Ideas & Questions                                       | `src/content/docs/en/03-notes/ideas-questions.md`              | Markdown page               |
-| `/en/03-notes/`                              | en       | Research Notes                                          | `src/content/docs/en/03-notes/index.md`                        | Section overview (Markdown) |
-| `/en/03-notes/meeting-notes/`                | en       | Meeting Notes                                           | `src/content/docs/en/03-notes/meeting-notes.md`                | Markdown page               |
-| `/en/03-notes/paper-notes/`                  | en       | Paper Notes                                             | `src/content/docs/en/03-notes/paper-notes.md`                  | Markdown page               |
-| `/en/03-notes/paper-notes/htmlrag/`          | en       | PAPER-001 — HtmlRAG                                     | `src/content/docs/en/03-notes/paper-notes/htmlrag.md`          | Markdown page               |
-| `/en/03-notes/paper-notes/simpdom/`          | en       | PAPER-002 — SimpDOM                                     | `src/content/docs/en/03-notes/paper-notes/simpdom.md`          | Markdown page               |
-| `/en/03-notes/paper-notes/dom-lm/`           | en       | PAPER-003 — DOM-LM                                      | `src/content/docs/en/03-notes/paper-notes/dom-lm.md`           | Markdown page               |
-| `/en/03-notes/research-journal/`             | en       | Research Journal                                        | `src/content/docs/en/03-notes/research-journal.md`             | Markdown page               |
-| `/en/03-notes/research-journal/2026-11-04/`  | en       | 2026-11-04 — Workspace setup and initial framing        | `src/content/docs/en/03-notes/research-journal/2026-11-04.md`  | Journal entry (Markdown)    |
-| `/en/03-notes/technical-notes/`              | en       | Technical Notes                                         | `src/content/docs/en/03-notes/technical-notes.md`              | Markdown page               |
-| `/en/03-notes/templates/journal-entry/`      | en       | Research Journal Entry Template                         | `src/content/docs/en/03-notes/templates/journal-entry.md`      | Template (Markdown)         |
-| `/en/04-hypotheses/h-001/`                   | en       | H-001 — Semantic HTML vs. Generic DOM                   | `src/content/docs/en/04-hypotheses/h-001.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-002/`                   | en       | H-002 — DOM Hierarchy and Content Extraction            | `src/content/docs/en/04-hypotheses/h-002.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-003/`                   | en       | H-003 — Rendering Strategy                              | `src/content/docs/en/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-004/`                   | en       | H-004 — JSON-LD and Visible HTML                        | `src/content/docs/en/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-005/`                   | en       | H-005 — Content Architecture and RAG Chunking           | `src/content/docs/en/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-006/`                   | en       | H-006 — Document Structure and Retrieval Quality        | `src/content/docs/en/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/`                         | en       | Hypotheses                                              | `src/content/docs/en/04-hypotheses/index.md`                   | Section overview (Markdown) |
-| `/en/05-experiments/analysis-plan/`          | en       | Experiment Analysis Plan                                | `src/content/docs/en/05-experiments/analysis-plan.md`          | Markdown page               |
-| `/en/05-experiments/design/`                 | en       | Experimental Design                                     | `src/content/docs/en/05-experiments/design.md`                 | Markdown page               |
-| `/en/05-experiments/environments/`           | en       | Test Environments                                       | `src/content/docs/en/05-experiments/environments.md`           | Markdown page               |
-| `/en/05-experiments/exp-001/`                | en       | EXP-001 — HTML Structure                                | `src/content/docs/en/05-experiments/exp-001.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-002/`                | en       | EXP-002 — Rendering Strategy                            | `src/content/docs/en/05-experiments/exp-002.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-003/`                | en       | EXP-003 — Structured Data                               | `src/content/docs/en/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-004/`                | en       | EXP-004 — Content Architecture                          | `src/content/docs/en/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-005/`                | en       | EXP-005 — Content Extraction Case Study                 | `src/content/docs/en/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/`                        | en       | Experiments                                             | `src/content/docs/en/05-experiments/index.md`                  | Section overview (Markdown) |
-| `/en/05-experiments/metrics/`                | en       | Metrics & Evaluation                                    | `src/content/docs/en/05-experiments/metrics.md`                | Markdown page               |
-| `/en/05-experiments/reproducibility/`        | en       | Reproducibility                                         | `src/content/docs/en/05-experiments/reproducibility.md`        | Markdown page               |
-| `/en/05-experiments/results/`                | en       | Experiment Results                                      | `src/content/docs/en/05-experiments/results.md`                | Markdown page               |
-| `/en/05-experiments/test-cases-data/`        | en       | Test Cases & Test Data                                  | `src/content/docs/en/05-experiments/test-cases-data.md`        | Markdown page               |
-| `/en/06-evidence/conclusions/`               | en       | Conclusions                                             | `src/content/docs/en/06-evidence/conclusions.md`               | Markdown page               |
-| `/en/06-evidence/contradictions/`            | en       | Contradictory Evidence                                  | `src/content/docs/en/06-evidence/contradictions.md`            | Markdown page               |
-| `/en/06-evidence/gaps/`                      | en       | Research Gaps                                           | `src/content/docs/en/06-evidence/gaps.md`                      | Markdown page               |
-| `/en/06-evidence/`                           | en       | Findings & Evidence                                     | `src/content/docs/en/06-evidence/index.md`                     | Section overview (Markdown) |
-| `/en/06-evidence/key-findings/`              | en       | Key Findings                                            | `src/content/docs/en/06-evidence/key-findings.md`              | Markdown page               |
-| `/en/06-evidence/limitations/`               | en       | Limitations                                             | `src/content/docs/en/06-evidence/limitations.md`               | Markdown page               |
-| `/en/06-evidence/matrix/`                    | en       | Evidence Matrix                                         | `src/content/docs/en/06-evidence/matrix.md`                    | Markdown page               |
-| `/en/07-guidelines/accessibility/`           | en       | Accessibility                                           | `src/content/docs/en/07-guidelines/accessibility.md`           | Markdown page               |
-| `/en/07-guidelines/content-architecture/`    | en       | Content Architecture                                    | `src/content/docs/en/07-guidelines/content-architecture.md`    | Markdown page               |
-| `/en/07-guidelines/entities/`                | en       | Entity Architecture                                     | `src/content/docs/en/07-guidelines/entities.md`                | Markdown page               |
-| `/en/07-guidelines/extractability/`          | en       | AI Readability & Extractability                         | `src/content/docs/en/07-guidelines/extractability.md`          | Markdown page               |
-| `/en/07-guidelines/`                         | en       | Frontend Architecture Guidelines                        | `src/content/docs/en/07-guidelines/index.md`                   | Section overview (Markdown) |
-| `/en/07-guidelines/performance/`             | en       | Performance & Technical Quality                         | `src/content/docs/en/07-guidelines/performance.md`             | Markdown page               |
-| `/en/07-guidelines/rendering/`               | en       | Rendering & Crawlability                                | `src/content/docs/en/07-guidelines/rendering.md`               | Markdown page               |
-| `/en/07-guidelines/semantics-dom/`           | en       | Semantic HTML & DOM                                     | `src/content/docs/en/07-guidelines/semantics-dom.md`           | Markdown page               |
-| `/en/07-guidelines/structured-data/`         | en       | Structured Data                                         | `src/content/docs/en/07-guidelines/structured-data.md`         | Markdown page               |
-| `/en/07-guidelines/templates/guideline/`     | en       | Guideline Record Template                               | `src/content/docs/en/07-guidelines/templates/guideline.mdoc`   | Template (Markdoc)          |
-| `/en/07-guidelines/validation/`              | en       | Validation & Testing                                    | `src/content/docs/en/07-guidelines/validation.md`              | Markdown page               |
-| `/en/13-reference/glossary/`                 | en       | Glossary / Quick Knowledge                              | `src/content/docs/en/13-reference/glossary.md`                 | Markdown page               |
-| `/en/knowledge/`                             | en       | Knowledge map                                           | `src/content/docs/en/knowledge/index.md`                       | Section overview (Markdown) |
-| `/en/knowledge/ai-systems/`                  | en       | AI search & information systems                         | `src/content/docs/en/knowledge/ai-systems.md`                  | Markdown page               |
-| `/en/knowledge/website-architecture/`        | en       | Website & content architecture                          | `src/content/docs/en/knowledge/website-architecture.md`        | Markdown page               |
-| `/en/knowledge/processing-and-evaluation/`   | en       | Acquisition, processing & evaluation                    | `src/content/docs/en/knowledge/processing-and-evaluation.md`   | Markdown page               |
-| `/en/`                                       | en       | Frontend Architecture for GEO & AEO                     | `src/content/docs/en/index.mdoc`                               | Dashboard (Markdoc)         |
-| `/de/01-foundation/approach/`                | de       | Forschungsansatz                                        | `src/content/docs/de/01-foundation/approach.md`                | Markdown page               |
-| `/de/01-foundation/`                         | de       | Forschungsüberblick                                     | `src/content/docs/de/01-foundation/index.md`                   | Section overview (Markdown) |
-| `/de/01-foundation/literature-search/`       | de       | Suchprotokoll für die Literaturrecherche                | `src/content/docs/de/01-foundation/literature-search.md`       | Markdown page               |
-| `/de/01-foundation/methodology/`             | de       | Forschungsmethodik                                      | `src/content/docs/de/01-foundation/methodology.md`             | Markdown page               |
-| `/de/01-foundation/motivation/`              | de       | Motivation                                              | `src/content/docs/de/01-foundation/motivation.md`              | Markdown page               |
-| `/de/01-foundation/objectives/`              | de       | Forschungsziele                                         | `src/content/docs/de/01-foundation/objectives.md`              | Markdown page               |
-| `/de/01-foundation/problem-statement/`       | de       | Problemstellung                                         | `src/content/docs/de/01-foundation/problem-statement.md`       | Markdown page               |
-| `/de/01-foundation/questions/`               | de       | Forschungsfragen                                        | `src/content/docs/de/01-foundation/questions.md`               | Markdown page               |
-| `/de/01-foundation/scope/`                   | de       | Umfang und Einschränkungen                              | `src/content/docs/de/01-foundation/scope.md`                   | Markdown page               |
-| `/de/01-foundation/terminology/`             | de       | Terminologie und Definitionen                           | `src/content/docs/de/01-foundation/terminology.md`             | Markdown page               |
-| `/de/02-literature/evaluation/`              | de       | Evaluation                                              | `src/content/docs/de/02-literature/evaluation.md`              | Markdown page               |
-| `/de/02-literature/geo-aeo/`                 | de       | GEO und AEO                                             | `src/content/docs/de/02-literature/geo-aeo.md`                 | Markdown page               |
-| `/de/02-literature/html-content-processing/` | de       | HTML-Inhaltsverarbeitung                                | `src/content/docs/de/02-literature/html-content-processing.md` | Markdown page               |
-| `/de/02-literature/html-vs-plain-text/`      | de       | HTML vs. Plain Text                                     | `src/content/docs/de/02-literature/html-vs-plain-text.md`      | Markdown page               |
-| `/de/02-literature/`                         | de       | Literaturrecherche                                      | `src/content/docs/de/02-literature/index.md`                   | Section overview (Markdown) |
-| `/de/02-literature/rag-retrieval/`           | de       | RAG und Information Retrieval                           | `src/content/docs/de/02-literature/rag-retrieval.md`           | Markdown page               |
-| `/de/02-literature/rendering-crawling/`      | de       | Rendering und Crawling                                  | `src/content/docs/de/02-literature/rendering-crawling.md`      | Markdown page               |
-| `/de/02-literature/semantics-dom/`           | de       | Semantisches HTML und DOM                               | `src/content/docs/de/02-literature/semantics-dom.md`           | Markdown page               |
-| `/de/02-literature/structured-data/`         | de       | Strukturierte Daten und Entitäten                       | `src/content/docs/de/02-literature/structured-data.md`         | Markdown page               |
-| `/de/03-notes/architecture-observations/`    | de       | Architekturbeobachtungen                                | `src/content/docs/de/03-notes/architecture-observations.md`    | Markdown page               |
-| `/de/03-notes/ai-search-provider-access/`    | de       | Inhaltszugriff von KI-Suchanbietern                     | `src/content/docs/de/03-notes/ai-search-provider-access.md`    | Markdown page               |
-| `/de/03-notes/crawlers-content-acquisition/` | de       | Crawler und Inhaltsbeschaffung                          | `src/content/docs/de/03-notes/crawlers-content-acquisition.md` | Markdown page               |
-| `/de/03-notes/ideas-questions/`              | de       | Ideen und Fragen                                        | `src/content/docs/de/03-notes/ideas-questions.md`              | Markdown page               |
-| `/de/03-notes/`                              | de       | Forschungsnotizen                                       | `src/content/docs/de/03-notes/index.md`                        | Section overview (Markdown) |
-| `/de/03-notes/meeting-notes/`                | de       | Besprechungsnotizen                                     | `src/content/docs/de/03-notes/meeting-notes.md`                | Markdown page               |
-| `/de/03-notes/paper-notes/`                  | de       | Paper-Notizen                                           | `src/content/docs/de/03-notes/paper-notes.md`                  | Markdown page               |
-| `/de/03-notes/paper-notes/htmlrag/`          | de       | PAPER-001 — HtmlRAG                                     | `src/content/docs/de/03-notes/paper-notes/htmlrag.md`          | Markdown page               |
-| `/de/03-notes/paper-notes/simpdom/`          | de       | PAPER-002 — SimpDOM                                     | `src/content/docs/de/03-notes/paper-notes/simpdom.md`          | Markdown page               |
-| `/de/03-notes/paper-notes/dom-lm/`           | de       | PAPER-003 — DOM-LM                                      | `src/content/docs/de/03-notes/paper-notes/dom-lm.md`           | Markdown page               |
-| `/de/03-notes/research-journal/`             | de       | Forschungstagebuch                                      | `src/content/docs/de/03-notes/research-journal.md`             | Markdown page               |
-| `/de/03-notes/research-journal/2026-11-04/`  | de       | 2026-11-04 — Einrichtung und erster Forschungsrahmen    | `src/content/docs/de/03-notes/research-journal/2026-11-04.md`  | Journal entry (Markdown)    |
-| `/de/03-notes/technical-notes/`              | de       | Technische Notizen                                      | `src/content/docs/de/03-notes/technical-notes.md`              | Markdown page               |
-| `/de/03-notes/templates/journal-entry/`      | de       | Vorlage für Tagebucheinträge                            | `src/content/docs/de/03-notes/templates/journal-entry.md`      | Template (Markdown)         |
-| `/de/04-hypotheses/h-001/`                   | de       | H-001 — Semantisches HTML und generische DOM-Strukturen | `src/content/docs/de/04-hypotheses/h-001.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-002/`                   | de       | H-002 — DOM-Hierarchie und Inhaltsextraktion            | `src/content/docs/de/04-hypotheses/h-002.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-003/`                   | de       | H-003 — Rendering-Strategie                             | `src/content/docs/de/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-004/`                   | de       | H-004 — JSON-LD und sichtbares HTML                     | `src/content/docs/de/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-005/`                   | de       | H-005 — Content-Architektur und RAG-Chunking            | `src/content/docs/de/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-006/`                   | de       | H-006 — Dokumentstruktur und Retrieval-Qualität         | `src/content/docs/de/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/`                         | de       | Hypothesen                                              | `src/content/docs/de/04-hypotheses/index.md`                   | Section overview (Markdown) |
-| `/de/05-experiments/analysis-plan/`          | de       | Analyseplan für Experimente                             | `src/content/docs/de/05-experiments/analysis-plan.md`          | Markdown page               |
-| `/de/05-experiments/design/`                 | de       | Versuchsdesign                                          | `src/content/docs/de/05-experiments/design.md`                 | Markdown page               |
-| `/de/05-experiments/environments/`           | de       | Testumgebungen                                          | `src/content/docs/de/05-experiments/environments.md`           | Markdown page               |
-| `/de/05-experiments/exp-001/`                | de       | EXP-001 — HTML-Struktur                                 | `src/content/docs/de/05-experiments/exp-001.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-002/`                | de       | EXP-002 — Rendering-Strategie                           | `src/content/docs/de/05-experiments/exp-002.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-003/`                | de       | EXP-003 — Strukturierte Daten                           | `src/content/docs/de/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-004/`                | de       | EXP-004 — Content-Architektur                           | `src/content/docs/de/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-005/`                | de       | EXP-005 — Content-Extraktion                            | `src/content/docs/de/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/`                        | de       | Experimente                                             | `src/content/docs/de/05-experiments/index.md`                  | Section overview (Markdown) |
-| `/de/05-experiments/metrics/`                | de       | Metriken und Evaluation                                 | `src/content/docs/de/05-experiments/metrics.md`                | Markdown page               |
-| `/de/05-experiments/reproducibility/`        | de       | Reproduzierbarkeit                                      | `src/content/docs/de/05-experiments/reproducibility.md`        | Markdown page               |
-| `/de/05-experiments/results/`                | de       | Experiment-Ergebnisse                                   | `src/content/docs/de/05-experiments/results.md`                | Markdown page               |
-| `/de/05-experiments/test-cases-data/`        | de       | Testfälle und Testdaten                                 | `src/content/docs/de/05-experiments/test-cases-data.md`        | Markdown page               |
-| `/de/06-evidence/conclusions/`               | de       | Schlussfolgerungen                                      | `src/content/docs/de/06-evidence/conclusions.md`               | Markdown page               |
-| `/de/06-evidence/contradictions/`            | de       | Widersprüchliche Evidenz                                | `src/content/docs/de/06-evidence/contradictions.md`            | Markdown page               |
-| `/de/06-evidence/gaps/`                      | de       | Forschungslücken                                        | `src/content/docs/de/06-evidence/gaps.md`                      | Markdown page               |
-| `/de/06-evidence/`                           | de       | Erkenntnisse und Evidenz                                | `src/content/docs/de/06-evidence/index.md`                     | Section overview (Markdown) |
-| `/de/06-evidence/key-findings/`              | de       | Zentrale Erkenntnisse                                   | `src/content/docs/de/06-evidence/key-findings.md`              | Markdown page               |
-| `/de/06-evidence/limitations/`               | de       | Einschränkungen                                         | `src/content/docs/de/06-evidence/limitations.md`               | Markdown page               |
-| `/de/06-evidence/matrix/`                    | de       | Evidenzmatrix                                           | `src/content/docs/de/06-evidence/matrix.md`                    | Markdown page               |
-| `/de/07-guidelines/accessibility/`           | de       | Barrierefreiheit                                        | `src/content/docs/de/07-guidelines/accessibility.md`           | Markdown page               |
-| `/de/07-guidelines/content-architecture/`    | de       | Content-Architektur                                     | `src/content/docs/de/07-guidelines/content-architecture.md`    | Markdown page               |
-| `/de/07-guidelines/entities/`                | de       | Entitätenarchitektur                                    | `src/content/docs/de/07-guidelines/entities.md`                | Markdown page               |
-| `/de/07-guidelines/extractability/`          | de       | KI-Lesbarkeit und Extrahierbarkeit                      | `src/content/docs/de/07-guidelines/extractability.md`          | Markdown page               |
-| `/de/07-guidelines/`                         | de       | Frontend-Architektur-Leitlinien                         | `src/content/docs/de/07-guidelines/index.md`                   | Section overview (Markdown) |
-| `/de/07-guidelines/performance/`             | de       | Performance und technische Qualität                     | `src/content/docs/de/07-guidelines/performance.md`             | Markdown page               |
-| `/de/07-guidelines/rendering/`               | de       | Rendering und Crawlability                              | `src/content/docs/de/07-guidelines/rendering.md`               | Markdown page               |
-| `/de/07-guidelines/semantics-dom/`           | de       | Semantisches HTML und DOM                               | `src/content/docs/de/07-guidelines/semantics-dom.md`           | Markdown page               |
-| `/de/07-guidelines/structured-data/`         | de       | Strukturierte Daten                                     | `src/content/docs/de/07-guidelines/structured-data.md`         | Markdown page               |
-| `/de/07-guidelines/templates/guideline/`     | de       | Vorlage für Guideline-Datensätze                        | `src/content/docs/de/07-guidelines/templates/guideline.mdoc`   | Template (Markdoc)          |
-| `/de/07-guidelines/validation/`              | de       | Validierung und Tests                                   | `src/content/docs/de/07-guidelines/validation.md`              | Markdown page               |
-| `/de/13-reference/glossary/`                 | de       | Glossar / Kompaktwissen                                 | `src/content/docs/de/13-reference/glossary.md`                 | Markdown page               |
-| `/de/knowledge/`                             | de       | Themenübersicht                                         | `src/content/docs/de/knowledge/index.md`                       | Section overview (Markdown) |
-| `/de/knowledge/ai-systems/`                  | de       | KI-Suche und Informationssysteme                        | `src/content/docs/de/knowledge/ai-systems.md`                  | Markdown page               |
-| `/de/knowledge/website-architecture/`        | de       | Website- und Inhaltsarchitektur                         | `src/content/docs/de/knowledge/website-architecture.md`        | Markdown page               |
-| `/de/knowledge/processing-and-evaluation/`   | de       | Beschaffung, Verarbeitung und Evaluation                | `src/content/docs/de/knowledge/processing-and-evaluation.md`   | Markdown page               |
-| `/de/`                                       | de       | Frontend-Architektur für GEO & AEO                      | `src/content/docs/de/index.mdoc`                               | Dashboard (Markdoc)         |
+| Route                                        | Language | Page title                                                    | Source file                                                    | Content type                |
+| -------------------------------------------- | -------- | ------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------- |
+| `/en/01-foundation/approach/`                | en       | Research Approach                                             | `src/content/docs/en/01-foundation/approach.md`                | Markdown page               |
+| `/en/01-foundation/`                         | en       | Research Overview                                             | `src/content/docs/en/01-foundation/index.md`                   | Section overview (Markdown) |
+| `/en/01-foundation/literature-search/`       | en       | Literature Search Protocol                                    | `src/content/docs/en/01-foundation/literature-search.md`       | Markdown page               |
+| `/en/01-foundation/methodology/`             | en       | Research Methodology                                          | `src/content/docs/en/01-foundation/methodology.md`             | Markdown page               |
+| `/en/01-foundation/motivation/`              | en       | Motivation                                                    | `src/content/docs/en/01-foundation/motivation.md`              | Markdown page               |
+| `/en/01-foundation/objectives/`              | en       | Research Objectives                                           | `src/content/docs/en/01-foundation/objectives.md`              | Markdown page               |
+| `/en/01-foundation/problem-statement/`       | en       | Problem Statement                                             | `src/content/docs/en/01-foundation/problem-statement.md`       | Markdown page               |
+| `/en/01-foundation/questions/`               | en       | Research Questions                                            | `src/content/docs/en/01-foundation/questions.md`               | Markdown page               |
+| `/en/01-foundation/scope/`                   | en       | Scope & Limitations                                           | `src/content/docs/en/01-foundation/scope.md`                   | Markdown page               |
+| `/en/01-foundation/terminology/`             | en       | Terminology & Definitions                                     | `src/content/docs/en/01-foundation/terminology.md`             | Markdown page               |
+| `/en/02-literature/evaluation/`              | en       | Evaluation                                                    | `src/content/docs/en/02-literature/evaluation.md`              | Markdown page               |
+| `/en/02-literature/geo-aeo/`                 | en       | GEO & AEO                                                     | `src/content/docs/en/02-literature/geo-aeo.md`                 | Markdown page               |
+| `/en/02-literature/html-content-processing/` | en       | HTML Content Processing                                       | `src/content/docs/en/02-literature/html-content-processing.md` | Markdown page               |
+| `/en/02-literature/html-vs-plain-text/`      | en       | HTML vs. Plain Text                                           | `src/content/docs/en/02-literature/html-vs-plain-text.md`      | Markdown page               |
+| `/en/02-literature/`                         | en       | Literature Review                                             | `src/content/docs/en/02-literature/index.md`                   | Section overview (Markdown) |
+| `/en/02-literature/rag-retrieval/`           | en       | RAG & Information Retrieval                                   | `src/content/docs/en/02-literature/rag-retrieval.md`           | Markdown page               |
+| `/en/02-literature/rendering-crawling/`      | en       | Rendering & Crawling                                          | `src/content/docs/en/02-literature/rendering-crawling.md`      | Markdown page               |
+| `/en/02-literature/semantics-dom/`           | en       | Semantic HTML & DOM                                           | `src/content/docs/en/02-literature/semantics-dom.md`           | Markdown page               |
+| `/en/02-literature/structured-data/`         | en       | Structured Data & Entities                                    | `src/content/docs/en/02-literature/structured-data.md`         | Markdown page               |
+| `/en/03-notes/architecture-observations/`    | en       | Architecture Observations                                     | `src/content/docs/en/03-notes/architecture-observations.md`    | Markdown page               |
+| `/en/03-notes/ai-search-provider-access/`    | en       | AI Search Provider Access                                     | `src/content/docs/en/03-notes/ai-search-provider-access.md`    | Markdown page               |
+| `/en/03-notes/crawlers-content-acquisition/` | en       | Crawlers & Content Acquisition                                | `src/content/docs/en/03-notes/crawlers-content-acquisition.md` | Markdown page               |
+| `/en/03-notes/ideas-questions/`              | en       | Ideas & Questions                                             | `src/content/docs/en/03-notes/ideas-questions.md`              | Markdown page               |
+| `/en/03-notes/`                              | en       | Research Notes                                                | `src/content/docs/en/03-notes/index.md`                        | Section overview (Markdown) |
+| `/en/03-notes/meeting-notes/`                | en       | Meeting Notes                                                 | `src/content/docs/en/03-notes/meeting-notes.md`                | Markdown page               |
+| `/en/03-notes/paper-notes/`                  | en       | Paper Notes                                                   | `src/content/docs/en/03-notes/paper-notes.md`                  | Markdown page               |
+| `/en/03-notes/paper-notes/htmlrag/`          | en       | PAPER-001 — HtmlRAG                                           | `src/content/docs/en/03-notes/paper-notes/htmlrag.md`          | Markdown page               |
+| `/en/03-notes/paper-notes/simpdom/`          | en       | PAPER-002 — SimpDOM                                           | `src/content/docs/en/03-notes/paper-notes/simpdom.md`          | Markdown page               |
+| `/en/03-notes/paper-notes/dom-lm/`           | en       | PAPER-003 — DOM-LM                                            | `src/content/docs/en/03-notes/paper-notes/dom-lm.md`           | Markdown page               |
+| `/en/03-notes/research-journal/`             | en       | Research Journal                                              | `src/content/docs/en/03-notes/research-journal.md`             | Markdown page               |
+| `/en/03-notes/research-journal/2026-11-04/`  | en       | 2026-11-04 — Workspace setup and initial framing              | `src/content/docs/en/03-notes/research-journal/2026-11-04.md`  | Journal entry (Markdown)    |
+| `/en/03-notes/technical-notes/`              | en       | Technical Notes                                               | `src/content/docs/en/03-notes/technical-notes.md`              | Markdown page               |
+| `/en/03-notes/templates/journal-entry/`      | en       | Research Journal Entry Template                               | `src/content/docs/en/03-notes/templates/journal-entry.md`      | Template (Markdown)         |
+| `/en/04-hypotheses/h-001/`                   | en       | H-001 — HTML Architecture and AI Content Processing           | `src/content/docs/en/04-hypotheses/h-001.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-002/`                   | en       | H-002 — DOM Hierarchy and Content Extraction                  | `src/content/docs/en/04-hypotheses/h-002.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-003/`                   | en       | H-003 — Rendering Strategy                                    | `src/content/docs/en/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-004/`                   | en       | H-004 — JSON-LD and Visible HTML                              | `src/content/docs/en/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-005/`                   | en       | H-005 — Content Architecture and RAG Chunking                 | `src/content/docs/en/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-006/`                   | en       | H-006 — Document Structure and Retrieval Quality              | `src/content/docs/en/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/`                         | en       | Hypotheses                                                    | `src/content/docs/en/04-hypotheses/index.md`                   | Section overview (Markdown) |
+| `/en/05-experiments/analysis-plan/`          | en       | Experiment Analysis Plan                                      | `src/content/docs/en/05-experiments/analysis-plan.md`          | Markdown page               |
+| `/en/05-experiments/design/`                 | en       | Experimental Design                                           | `src/content/docs/en/05-experiments/design.md`                 | Markdown page               |
+| `/en/05-experiments/environments/`           | en       | Test Environments                                             | `src/content/docs/en/05-experiments/environments.md`           | Markdown page               |
+| `/en/05-experiments/exp-001/`                | en       | EXP-001 — Legacy vs. Modern HTML Architecture                 | `src/content/docs/en/05-experiments/exp-001.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-002/`                | en       | EXP-002 — Rendering Strategy                                  | `src/content/docs/en/05-experiments/exp-002.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-003/`                | en       | EXP-003 — Structured Data                                     | `src/content/docs/en/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-004/`                | en       | EXP-004 — Content Architecture                                | `src/content/docs/en/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-005/`                | en       | EXP-005 — Content Extraction Case Study                       | `src/content/docs/en/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/`                        | en       | Experiments                                                   | `src/content/docs/en/05-experiments/index.md`                  | Section overview (Markdown) |
+| `/en/05-experiments/metrics/`                | en       | Metrics & Evaluation                                          | `src/content/docs/en/05-experiments/metrics.md`                | Markdown page               |
+| `/en/05-experiments/reproducibility/`        | en       | Reproducibility                                               | `src/content/docs/en/05-experiments/reproducibility.md`        | Markdown page               |
+| `/en/05-experiments/results/`                | en       | Experiment Results                                            | `src/content/docs/en/05-experiments/results.md`                | Markdown page               |
+| `/en/05-experiments/test-cases-data/`        | en       | Test Cases & Test Data                                        | `src/content/docs/en/05-experiments/test-cases-data.md`        | Markdown page               |
+| `/en/06-evidence/conclusions/`               | en       | Conclusions                                                   | `src/content/docs/en/06-evidence/conclusions.md`               | Markdown page               |
+| `/en/06-evidence/contradictions/`            | en       | Contradictory Evidence                                        | `src/content/docs/en/06-evidence/contradictions.md`            | Markdown page               |
+| `/en/06-evidence/gaps/`                      | en       | Research Gaps                                                 | `src/content/docs/en/06-evidence/gaps.md`                      | Markdown page               |
+| `/en/06-evidence/`                           | en       | Findings & Evidence                                           | `src/content/docs/en/06-evidence/index.md`                     | Section overview (Markdown) |
+| `/en/06-evidence/key-findings/`              | en       | Key Findings                                                  | `src/content/docs/en/06-evidence/key-findings.md`              | Markdown page               |
+| `/en/06-evidence/limitations/`               | en       | Limitations                                                   | `src/content/docs/en/06-evidence/limitations.md`               | Markdown page               |
+| `/en/06-evidence/matrix/`                    | en       | Evidence Matrix                                               | `src/content/docs/en/06-evidence/matrix.md`                    | Markdown page               |
+| `/en/07-guidelines/accessibility/`           | en       | Accessibility                                                 | `src/content/docs/en/07-guidelines/accessibility.md`           | Markdown page               |
+| `/en/07-guidelines/content-architecture/`    | en       | Content Architecture                                          | `src/content/docs/en/07-guidelines/content-architecture.md`    | Markdown page               |
+| `/en/07-guidelines/entities/`                | en       | Entity Architecture                                           | `src/content/docs/en/07-guidelines/entities.md`                | Markdown page               |
+| `/en/07-guidelines/extractability/`          | en       | AI Readability & Extractability                               | `src/content/docs/en/07-guidelines/extractability.md`          | Markdown page               |
+| `/en/07-guidelines/`                         | en       | Frontend Architecture Guidelines                              | `src/content/docs/en/07-guidelines/index.md`                   | Section overview (Markdown) |
+| `/en/07-guidelines/performance/`             | en       | Performance & Technical Quality                               | `src/content/docs/en/07-guidelines/performance.md`             | Markdown page               |
+| `/en/07-guidelines/rendering/`               | en       | Rendering & Crawlability                                      | `src/content/docs/en/07-guidelines/rendering.md`               | Markdown page               |
+| `/en/07-guidelines/semantics-dom/`           | en       | Semantic HTML & DOM                                           | `src/content/docs/en/07-guidelines/semantics-dom.md`           | Markdown page               |
+| `/en/07-guidelines/structured-data/`         | en       | Structured Data                                               | `src/content/docs/en/07-guidelines/structured-data.md`         | Markdown page               |
+| `/en/07-guidelines/templates/guideline/`     | en       | Guideline Record Template                                     | `src/content/docs/en/07-guidelines/templates/guideline.mdoc`   | Template (Markdoc)          |
+| `/en/07-guidelines/validation/`              | en       | Validation & Testing                                          | `src/content/docs/en/07-guidelines/validation.md`              | Markdown page               |
+| `/en/13-reference/glossary/`                 | en       | Glossary / Quick Knowledge                                    | `src/content/docs/en/13-reference/glossary.md`                 | Markdown page               |
+| `/en/knowledge/`                             | en       | Knowledge map                                                 | `src/content/docs/en/knowledge/index.md`                       | Section overview (Markdown) |
+| `/en/knowledge/ai-systems/`                  | en       | AI search & information systems                               | `src/content/docs/en/knowledge/ai-systems.md`                  | Markdown page               |
+| `/en/knowledge/website-architecture/`        | en       | Website & content architecture                                | `src/content/docs/en/knowledge/website-architecture.md`        | Markdown page               |
+| `/en/knowledge/processing-and-evaluation/`   | en       | Acquisition, processing & evaluation                          | `src/content/docs/en/knowledge/processing-and-evaluation.md`   | Markdown page               |
+| `/en/`                                       | en       | Frontend Architecture for AI                                  | `src/content/docs/en/index.mdoc`                               | Dashboard (Markdoc)         |
+| `/de/01-foundation/approach/`                | de       | Forschungsansatz                                              | `src/content/docs/de/01-foundation/approach.md`                | Markdown page               |
+| `/de/01-foundation/`                         | de       | Forschungsüberblick                                           | `src/content/docs/de/01-foundation/index.md`                   | Section overview (Markdown) |
+| `/de/01-foundation/literature-search/`       | de       | Suchprotokoll für die Literaturrecherche                      | `src/content/docs/de/01-foundation/literature-search.md`       | Markdown page               |
+| `/de/01-foundation/methodology/`             | de       | Forschungsmethodik                                            | `src/content/docs/de/01-foundation/methodology.md`             | Markdown page               |
+| `/de/01-foundation/motivation/`              | de       | Motivation                                                    | `src/content/docs/de/01-foundation/motivation.md`              | Markdown page               |
+| `/de/01-foundation/objectives/`              | de       | Forschungsziele                                               | `src/content/docs/de/01-foundation/objectives.md`              | Markdown page               |
+| `/de/01-foundation/problem-statement/`       | de       | Problemstellung                                               | `src/content/docs/de/01-foundation/problem-statement.md`       | Markdown page               |
+| `/de/01-foundation/questions/`               | de       | Forschungsfragen                                              | `src/content/docs/de/01-foundation/questions.md`               | Markdown page               |
+| `/de/01-foundation/scope/`                   | de       | Umfang und Einschränkungen                                    | `src/content/docs/de/01-foundation/scope.md`                   | Markdown page               |
+| `/de/01-foundation/terminology/`             | de       | Terminologie und Definitionen                                 | `src/content/docs/de/01-foundation/terminology.md`             | Markdown page               |
+| `/de/02-literature/evaluation/`              | de       | Evaluation                                                    | `src/content/docs/de/02-literature/evaluation.md`              | Markdown page               |
+| `/de/02-literature/geo-aeo/`                 | de       | GEO und AEO                                                   | `src/content/docs/de/02-literature/geo-aeo.md`                 | Markdown page               |
+| `/de/02-literature/html-content-processing/` | de       | HTML-Inhaltsverarbeitung                                      | `src/content/docs/de/02-literature/html-content-processing.md` | Markdown page               |
+| `/de/02-literature/html-vs-plain-text/`      | de       | HTML vs. Plain Text                                           | `src/content/docs/de/02-literature/html-vs-plain-text.md`      | Markdown page               |
+| `/de/02-literature/`                         | de       | Literaturrecherche                                            | `src/content/docs/de/02-literature/index.md`                   | Section overview (Markdown) |
+| `/de/02-literature/rag-retrieval/`           | de       | RAG und Information Retrieval                                 | `src/content/docs/de/02-literature/rag-retrieval.md`           | Markdown page               |
+| `/de/02-literature/rendering-crawling/`      | de       | Rendering und Crawling                                        | `src/content/docs/de/02-literature/rendering-crawling.md`      | Markdown page               |
+| `/de/02-literature/semantics-dom/`           | de       | Semantisches HTML und DOM                                     | `src/content/docs/de/02-literature/semantics-dom.md`           | Markdown page               |
+| `/de/02-literature/structured-data/`         | de       | Strukturierte Daten und Entitäten                             | `src/content/docs/de/02-literature/structured-data.md`         | Markdown page               |
+| `/de/03-notes/architecture-observations/`    | de       | Architekturbeobachtungen                                      | `src/content/docs/de/03-notes/architecture-observations.md`    | Markdown page               |
+| `/de/03-notes/ai-search-provider-access/`    | de       | Inhaltszugriff von KI-Suchanbietern                           | `src/content/docs/de/03-notes/ai-search-provider-access.md`    | Markdown page               |
+| `/de/03-notes/crawlers-content-acquisition/` | de       | Crawler und Inhaltsbeschaffung                                | `src/content/docs/de/03-notes/crawlers-content-acquisition.md` | Markdown page               |
+| `/de/03-notes/ideas-questions/`              | de       | Ideen und Fragen                                              | `src/content/docs/de/03-notes/ideas-questions.md`              | Markdown page               |
+| `/de/03-notes/`                              | de       | Forschungsnotizen                                             | `src/content/docs/de/03-notes/index.md`                        | Section overview (Markdown) |
+| `/de/03-notes/meeting-notes/`                | de       | Besprechungsnotizen                                           | `src/content/docs/de/03-notes/meeting-notes.md`                | Markdown page               |
+| `/de/03-notes/paper-notes/`                  | de       | Paper-Notizen                                                 | `src/content/docs/de/03-notes/paper-notes.md`                  | Markdown page               |
+| `/de/03-notes/paper-notes/htmlrag/`          | de       | PAPER-001 — HtmlRAG                                           | `src/content/docs/de/03-notes/paper-notes/htmlrag.md`          | Markdown page               |
+| `/de/03-notes/paper-notes/simpdom/`          | de       | PAPER-002 — SimpDOM                                           | `src/content/docs/de/03-notes/paper-notes/simpdom.md`          | Markdown page               |
+| `/de/03-notes/paper-notes/dom-lm/`           | de       | PAPER-003 — DOM-LM                                            | `src/content/docs/de/03-notes/paper-notes/dom-lm.md`           | Markdown page               |
+| `/de/03-notes/research-journal/`             | de       | Forschungstagebuch                                            | `src/content/docs/de/03-notes/research-journal.md`             | Markdown page               |
+| `/de/03-notes/research-journal/2026-11-04/`  | de       | 2026-11-04 — Einrichtung und erster Forschungsrahmen          | `src/content/docs/de/03-notes/research-journal/2026-11-04.md`  | Journal entry (Markdown)    |
+| `/de/03-notes/technical-notes/`              | de       | Technische Notizen                                            | `src/content/docs/de/03-notes/technical-notes.md`              | Markdown page               |
+| `/de/03-notes/templates/journal-entry/`      | de       | Vorlage für Tagebucheinträge                                  | `src/content/docs/de/03-notes/templates/journal-entry.md`      | Template (Markdown)         |
+| `/de/04-hypotheses/h-001/`                   | de       | H-001 — HTML-Architektur und KI-gestützte Inhaltsverarbeitung | `src/content/docs/de/04-hypotheses/h-001.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-002/`                   | de       | H-002 — DOM-Hierarchie und Inhaltsextraktion                  | `src/content/docs/de/04-hypotheses/h-002.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-003/`                   | de       | H-003 — Rendering-Strategie                                   | `src/content/docs/de/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-004/`                   | de       | H-004 — JSON-LD und sichtbares HTML                           | `src/content/docs/de/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-005/`                   | de       | H-005 — Content-Architektur und RAG-Chunking                  | `src/content/docs/de/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-006/`                   | de       | H-006 — Dokumentstruktur und Retrieval-Qualität               | `src/content/docs/de/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/`                         | de       | Hypothesen                                                    | `src/content/docs/de/04-hypotheses/index.md`                   | Section overview (Markdown) |
+| `/de/05-experiments/analysis-plan/`          | de       | Analyseplan für Experimente                                   | `src/content/docs/de/05-experiments/analysis-plan.md`          | Markdown page               |
+| `/de/05-experiments/design/`                 | de       | Versuchsdesign                                                | `src/content/docs/de/05-experiments/design.md`                 | Markdown page               |
+| `/de/05-experiments/environments/`           | de       | Testumgebungen                                                | `src/content/docs/de/05-experiments/environments.md`           | Markdown page               |
+| `/de/05-experiments/exp-001/`                | de       | EXP-001 — Legacy- vs. moderne HTML-Architektur                | `src/content/docs/de/05-experiments/exp-001.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-002/`                | de       | EXP-002 — Rendering-Strategie                                 | `src/content/docs/de/05-experiments/exp-002.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-003/`                | de       | EXP-003 — Strukturierte Daten                                 | `src/content/docs/de/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-004/`                | de       | EXP-004 — Content-Architektur                                 | `src/content/docs/de/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-005/`                | de       | EXP-005 — Content-Extraktion                                  | `src/content/docs/de/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/`                        | de       | Experimente                                                   | `src/content/docs/de/05-experiments/index.md`                  | Section overview (Markdown) |
+| `/de/05-experiments/metrics/`                | de       | Metriken und Evaluation                                       | `src/content/docs/de/05-experiments/metrics.md`                | Markdown page               |
+| `/de/05-experiments/reproducibility/`        | de       | Reproduzierbarkeit                                            | `src/content/docs/de/05-experiments/reproducibility.md`        | Markdown page               |
+| `/de/05-experiments/results/`                | de       | Experiment-Ergebnisse                                         | `src/content/docs/de/05-experiments/results.md`                | Markdown page               |
+| `/de/05-experiments/test-cases-data/`        | de       | Testfälle und Testdaten                                       | `src/content/docs/de/05-experiments/test-cases-data.md`        | Markdown page               |
+| `/de/06-evidence/conclusions/`               | de       | Schlussfolgerungen                                            | `src/content/docs/de/06-evidence/conclusions.md`               | Markdown page               |
+| `/de/06-evidence/contradictions/`            | de       | Widersprüchliche Evidenz                                      | `src/content/docs/de/06-evidence/contradictions.md`            | Markdown page               |
+| `/de/06-evidence/gaps/`                      | de       | Forschungslücken                                              | `src/content/docs/de/06-evidence/gaps.md`                      | Markdown page               |
+| `/de/06-evidence/`                           | de       | Erkenntnisse und Evidenz                                      | `src/content/docs/de/06-evidence/index.md`                     | Section overview (Markdown) |
+| `/de/06-evidence/key-findings/`              | de       | Zentrale Erkenntnisse                                         | `src/content/docs/de/06-evidence/key-findings.md`              | Markdown page               |
+| `/de/06-evidence/limitations/`               | de       | Einschränkungen                                               | `src/content/docs/de/06-evidence/limitations.md`               | Markdown page               |
+| `/de/06-evidence/matrix/`                    | de       | Evidenzmatrix                                                 | `src/content/docs/de/06-evidence/matrix.md`                    | Markdown page               |
+| `/de/07-guidelines/accessibility/`           | de       | Barrierefreiheit                                              | `src/content/docs/de/07-guidelines/accessibility.md`           | Markdown page               |
+| `/de/07-guidelines/content-architecture/`    | de       | Content-Architektur                                           | `src/content/docs/de/07-guidelines/content-architecture.md`    | Markdown page               |
+| `/de/07-guidelines/entities/`                | de       | Entitätenarchitektur                                          | `src/content/docs/de/07-guidelines/entities.md`                | Markdown page               |
+| `/de/07-guidelines/extractability/`          | de       | KI-Lesbarkeit und Extrahierbarkeit                            | `src/content/docs/de/07-guidelines/extractability.md`          | Markdown page               |
+| `/de/07-guidelines/`                         | de       | Frontend-Architektur-Leitlinien                               | `src/content/docs/de/07-guidelines/index.md`                   | Section overview (Markdown) |
+| `/de/07-guidelines/performance/`             | de       | Performance und technische Qualität                           | `src/content/docs/de/07-guidelines/performance.md`             | Markdown page               |
+| `/de/07-guidelines/rendering/`               | de       | Rendering und Crawlability                                    | `src/content/docs/de/07-guidelines/rendering.md`               | Markdown page               |
+| `/de/07-guidelines/semantics-dom/`           | de       | Semantisches HTML und DOM                                     | `src/content/docs/de/07-guidelines/semantics-dom.md`           | Markdown page               |
+| `/de/07-guidelines/structured-data/`         | de       | Strukturierte Daten                                           | `src/content/docs/de/07-guidelines/structured-data.md`         | Markdown page               |
+| `/de/07-guidelines/templates/guideline/`     | de       | Vorlage für Guideline-Datensätze                              | `src/content/docs/de/07-guidelines/templates/guideline.mdoc`   | Template (Markdoc)          |
+| `/de/07-guidelines/validation/`              | de       | Validierung und Tests                                         | `src/content/docs/de/07-guidelines/validation.md`              | Markdown page               |
+| `/de/13-reference/glossary/`                 | de       | Glossar / Kompaktwissen                                       | `src/content/docs/de/13-reference/glossary.md`                 | Markdown page               |
+| `/de/knowledge/`                             | de       | Themenübersicht                                               | `src/content/docs/de/knowledge/index.md`                       | Section overview (Markdown) |
+| `/de/knowledge/ai-systems/`                  | de       | KI-Suche und Informationssysteme                              | `src/content/docs/de/knowledge/ai-systems.md`                  | Markdown page               |
+| `/de/knowledge/website-architecture/`        | de       | Website- und Inhaltsarchitektur                               | `src/content/docs/de/knowledge/website-architecture.md`        | Markdown page               |
+| `/de/knowledge/processing-and-evaluation/`   | de       | Beschaffung, Verarbeitung und Evaluation                      | `src/content/docs/de/knowledge/processing-and-evaluation.md`   | Markdown page               |
+| `/de/`                                       | de       | Frontend-Architektur für KI                                   | `src/content/docs/de/index.mdoc`                               | Dashboard (Markdoc)         |
 
 ---
 
 ## 4. Project changes
 
-The initial commit is **`899d7c9` — `Initial commit: bilingual research workspace`**, on branch `main`. It was pushed to the now-public repository [raynd/research-fe-arch-guide](https://github.com/raynd/research-fe-arch-guide).
+The initial commit is **`899d7c9` — `Initial commit: bilingual research workspace`**, on branch `main`. The public repository is now [raynd/frontend-architecture-for-ai](https://github.com/raynd/frontend-architecture-for-ai), renamed from `raynd/research-fe-arch-guide`.
 
 The pnpm consolidation was committed as **`ca53748`**, technical stabilization as **`39d3071`**, sidebar/README updates as **`ae16982`**, quality tooling/dependency updates as **`c2e8bbe`**, and trunk-based workflow documentation as **`27bfa28`**. The initial glossary and subsequent HtmlRAG/content-discovery additions were committed as **`afbdea2`**. Later research and navigation changes are recorded in [`PROJECT_CHANGELOG.md`](PROJECT_CHANGELOG.md). The tracked lockfile remains `pnpm-lock.yaml`. The earlier implementation phases in the changelog were reconstructed from work history because all of them preceded the first commit.
 

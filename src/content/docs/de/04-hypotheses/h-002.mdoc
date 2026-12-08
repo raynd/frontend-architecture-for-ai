@@ -1,9 +1,9 @@
 ---
 title: H-002 — DOM-Hierarchie und Inhaltsextraktion
-description: Vorläufige Hypothese zu Hierarchie, Grenzen und Inhaltsextraktion.
+description: Geplante Hypothese zu Hierarchie, Grenzen und Inhaltsextraktion.
 ---
 
-{% research-status value="Proposed" label="Vorgeschlagen" /%} {% evidence level="D" label="Evidenz-Level D" /%}
+{% research-status value="Planned" label="Geplant" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
@@ -23,7 +23,7 @@ DOM-Eltern-Kind-Beziehungen und Überschriftenpositionen bilden sichtbare Strukt
 
 ## Literatur und vorhandene Evidenz
 
-Indirekter empirischer Kontext: [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) berichten, dass gelernte Modelle DOM-Nachbarschaft, Markup oder Baumpositionssignale für bestimmte Benchmark-Aufgaben nutzen können. Sie testen weder einen Eingriff in die Frontend-Hierarchie noch allgemeine Extraktion. Dies ist indirekte, keine bestätigende Evidenz; H-002 bleibt Vorgeschlagen auf Level D.
+Indirekter empirischer Kontext: [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) berichten, dass gelernte Modelle DOM-Nachbarschaft, Markup oder Baumpositionssignale für bestimmte Benchmark-Aufgaben nutzen können. Sie testen weder einen Eingriff in die Frontend-Hierarchie noch allgemeine Extraktion. Dies ist indirekte, keine bestätigende Evidenz; H-002 bleibt Geplant auf Level D.
 
 ## Erwartetes Ergebnis
 
@@ -35,9 +35,9 @@ Textreihenfolge, Überschriftenwortlaut, Parser-Heuristiken, Chunking-Regeln ode
 
 ## Validierungsansatz
 
-Hierarchie-Varianten und Annotationskriterien in [EXP-001](/de/05-experiments/exp-001/) und [EXP-004](/de/05-experiments/exp-004/) festlegen. Text konstant halten und strukturbezogene Ergebnisse vergleichen.
+H-002 bleibt eine eigenständige, Geplante Hypothese. [EXP-001](/de/05-experiments/exp-001/) erfasst Hierarchie- und Abschnittszuordnungen innerhalb eines zusammengesetzten Architekturvergleichs, kann den Hierarchieeffekt aber nicht unabhängig bestimmen. Ein künftiger kontrollierter Vergleich muss Hierarchievarianten und Annotationskriterien bei konstantem Inhalt operationalisieren; [EXP-004](/de/05-experiments/exp-004/) betrifft separat Segmentierung und Retrieval.
 
 ## Zugehörige Experimente und Erkenntnisse
 
-- Vorgeschlagen: EXP-001 und EXP-004.
+- Geplant: EXP-004. EXP-001 ist für H-001 aktiv; seine strukturellen Ergebnisse sind verwandt, validieren H-002 jedoch nicht unabhängig.
 - Erkenntnisse: keine erfasst.

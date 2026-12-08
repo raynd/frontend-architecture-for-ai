@@ -1,74 +1,134 @@
 ---
-title: EXP-001 — HTML-Struktur
-description: Vorgeschlagener inhaltsgleicher Vergleich von Text- und HTML-Strukturen.
+title: EXP-001 — Legacy- vs. moderne HTML-Architektur
+description: Aktiver, nicht durchgeführter Vergleich von fünf Seitenpaaren zur Extraktion und kontrolliertem Inhaltsverständnis.
 ---
 
-{% research-status value="Proposed" label="Vorgeschlagen" /%}
+{% research-status value="Active" label="Aktiv" /%}
 
 ## Experiment-ID und Titel
 
-**EXP-001 — HTML-Struktur**
+**EXP-001 — Legacy- vs. moderne HTML-Architektur: Inhaltsextraktion und semantisches Verständnis**
+
+**Status:** Aktiv bedeutet, dass dieses Design ausgearbeitet und für die Durchführung vorbereitet wird; das Experiment wurde damit nicht durchgeführt. **Noch nicht durchgeführt; es liegen keine Ergebnisse vor.**
 
 ## Ziel und Forschungsfrage
 
-Prüfen, ob Repräsentation und semantische Struktur inhaltsgleicher Inhalte Inhaltsextraktion, strukturelle Interpretation, Retrieval oder Antwortergebnisse beeinflussen. Bezieht sich auf RQ1 und H-001/H-002.
+Legacy- und moderne HTML-Architekturen anhand gleichwertiger Webinhalte vergleichen und untersuchen, ob ihre strukturellen Unterschiede beeinflussen, wie nachgelagerte Inhaltsverarbeitungssysteme Inhalte extrahieren, erhalten und verstehen. Ziel ist eine messbare Baseline für den Einfluss der HTML-Architektur auf KI-orientierte Inhaltsverarbeitung.
+
+**Forschungsfrage:** Verbessert eine moderne, semantisch aussagekräftige und strukturell klare HTML-Architektur die Inhaltsextraktion, verringert sie Maße für irrelevante Inhalte/Rauschen, erhält sie Entitäten und Beziehungen genauer und ermöglicht sie ein besseres nachgelagertes Verständnis als eine Legacy-HTML-Architektur?
 
 ## Zugehörige Hypothesen
 
-- H-001 — Semantisches HTML und generisches DOM
-- H-002 — DOM-Hierarchie und Inhaltsextraktion
+- **Primär:** [H-001 — HTML-Architektur und KI-gestützte Inhaltsverarbeitung](/de/04-hypotheses/h-001/), Aktiv, Evidenz-Level D.
+- **Verwandt, nicht unabhängig isoliert:** [H-002 — DOM-Hierarchie und Inhaltsextraktion](/de/04-hypotheses/h-002/), Geplant. EXP-001 erfasst strukturelle Ergebnisse, aber die zusammengesetzten Varianten identifizieren den Effekt der DOM-Hierarchie nicht getrennt.
 
-## Hintergrund
+## Experimentelles Material und Design
 
-Semantisches Markup und Abschnittshierarchie könnten Struktur vermitteln. Getestete Parser und Retrieval-Systeme können diese Signale jedoch ignorieren, transformieren oder nutzen. Das Design prüft Varianten und unterstellt keine Wirkung.
+Die forschende Person hat fünf Seiten-/Inhaltsbeispiele vorbereitet, die von `swisslife.ch` stammen und paarweise verglichen werden:
 
-Die vorgeschlagene [Swiss-Life-Fallstudie EXP-005](/de/05-experiments/exp-005/) vergleicht eine gebündelte Änderung von Legacy- zu moderner Architektur. Sie ersetzt nicht diesen inhaltsgleichen Elementvergleich und kann H-001 nicht isoliert prüfen.
+- **A — Legacy:** `research_resources/aem-geo-analysis/legacy` (die bereitgestellte lokale Legacy-Website; konfigurierter Host `http://localhost:3000`).
+- **B — Modern:** `research_resources/aem-geo-analysis/modern` (die KI-gestützte Rekonstruktion mit flacherer und saubererer HTML-Architektur; konfigurierter Host `http://localhost:3001`).
 
-## Unabhängige Variablen
+Konfigurierte Hosts und lokale Ressourcen sind experimentelle Eingaben, kein Beleg dafür, dass ein Server läuft oder eine Seite erfasst oder ausgewertet wurde. Die Dateien sind lokal bereitgestelltes Forschungsmaterial und werden durch diese Dokumentationsänderung nicht verändert.
 
-- **Primärer Faktor:** generische Containerelemente vs. entsprechende semantische HTML5-Elemente bei übereinstimmendem Text, Verschachtelungstiefe, Reihenfolge, Sichtbarkeit und Seitenauslieferung.
-- **Getrennte explorative Varianten:** Klartext sowie semantisches HTML5 mit ARIA, sofern native Semantik nicht ausreicht. Diese Varianten nicht in die primäre Schätzung aufnehmen: Übertragungsweg und ARIA führen zusätzliche Faktoren ein.
-- DOM-Hierarchie oder -Komplexität ist ein separater Faktor und benötigt einen eigenen Vergleich.
+Jedes der fünf Legacy-Beispiele dem entsprechenden modernen Beispiel zuordnen. **Inhaltsgleichheit wird nicht vorausgesetzt.** Vor der Extraktion Seitenzweck, Sprache, Fakten, Wortlaut, Überschriften und Reihenfolge, Listen, Tabellen, Links, Metadaten, sichtbare/dynamische Inhalte und seitenspezifischen Umfang prüfen und dokumentieren. Für jedes Paar eine manuell geprüfte Referenz (Ground Truth) erstellen. Bei unvollständiger Parität Unterschiede festhalten und betroffene Inhalte entweder aus einem definierten primären Vergleich ausschließen oder ausdrücklich bewerten; ungleiche Inhalte nicht stillschweigend als Architektureffekt werten.
 
-## Abhängige Variablen
+**Design und Estimand:** Gepaarter, deskriptiver Vergleich der gesamten bereitgestellten Legacy- und modernen Implementierung über fünf Seitenpaare und benannte lokale Verarbeitungssysteme. Die Behandlung ist eine **zusammengesetzte Architekturänderung**, kein isoliertes HTML-Merkmal. Das Seitenpaar ist die primäre Inhaltseinheit; Extraktor-Ausgaben, Blöcke, Entitäten, Fragen und Wiederholungsläufe sind verschachtelte Beobachtungen, keine unabhängigen Seitenreplikate. Gepaarte Ergebnisse je Seite und System berichten; fünf Paare begründen keine allgemeinen Aussagen zur Population.
 
-Vorab Messungen zu Zielinhaltsextraktion, struktureller Zuordnung, Retrieval-Relevanz, Antwortqualität und Zitierverhalten definieren. Siehe [Metriken](/de/05-experiments/metrics/).
+Möglicherweise gemeinsam variierende Merkmale sind DOM-Größe/-Tiefe, Zahl generischer Container, semantische Elemente, Wrapperfolgen, Inhaltsgruppierung, Abschnittsgrenzen, Überschriftenhierarchie, Textreihenfolge/-platzierung, doppelte Inhalte, Navigation/Boilerplate, barrierefreiheitsbezogene Semantik/Attribute sowie der Erhalt von Tabellen, Listen und Links. Ohne separaten kontrollierten Vergleich lässt sich der kausale Beitrag eines einzelnen Merkmals nicht ableiten.
 
-## Kontrollvariablen
+## Evaluationspipeline
 
-Exakter Inhalt und Faktenbestand, Formulierungen, URLs/Hosting soweit möglich, Styling und Sichtbarkeit, Metadaten, Query-Set, Parser-/Retriever-/Modellkonfiguration, Timing und Wiederholungen. Unvermeidbare Unterschiede, insbesondere der Übertragungsweg bei Klartext, dokumentieren.
+```text
+Legacy- und modernes HTML
+  → beide Varianten erfassen und Inhaltsparität prüfen
+  → Inhalt mit jedem eingefrorenen Kandidatensystem extrahieren
+  → A: Extraktionsqualität + B: Signal/Rauschen
+  → C: Strukturerhalt + Entitäts-/Beziehungsextraktion
+  → D: kontrolliertes Verständnis extrahierter Inhalte
+  → gepaarte Analyse und stufenbezogene Berichterstattung
+```
 
-## Versuchsaufbau und Varianten
+Antwort-HTML und gerenderten DOM getrennt halten, sofern beide erfasst werden. Artefakte und Fehler jeder Stufe erhalten. Ein Fehler oder Inhaltsverlust früherer Stufen kann spätere Stufen beeinflussen; Ergebnisse nicht zu einem Wert zusammenfassen und die Ursache nicht allein aus einer endgültigen Antwort ableiten.
 
-Für den primären Vergleich abgestimmte Fixture-Paare erstellen: (A) generische Container und (B) semantisch entsprechende HTML5-Elemente bei ansonsten gleicher Baumstruktur. Ein Inhaltsmanifest pflegen und Parität von Text/Fakten, Reihenfolge, Sichtbarkeit und HTTP-Auslieferung prüfen. Optionale Varianten (C) ARIA und (D) Klartext getrennt als explorative Vergleiche berichten. Semantische Rollen, die sich strukturell nicht angleichen lassen, als Designunterschied dokumentieren.
+## Evaluationsdimensionen
 
-## Ablauf
+### A — Qualität der Inhaltsextraktion
 
-1. Fixture-Paar, Inhaltsmanifest, Testmenge, primären Endpunkt und Analyseplan einfrieren.
-2. Antwort und gerenderte Inhalte, Baumstruktur und Inhaltsparität jeder Fixture prüfen.
-3. Fixture-/Laufreihenfolge innerhalb von Inhaltsblöcken randomisieren; generischen und semantischen Kontrast in derselben festgelegten Pipeline und im selben Zeitfenster ausführen.
-4. Extraktion und Abschnittszuordnung anhand einer eingefrorenen Referenz bewerten; Bewertende verblinden, sofern die Ausgabe dies zulässt.
-5. Klartext, ARIA, Retrieval und generierte Antworten als getrennte explorative oder sekundäre Varianten behandeln; aus Extraktion allein keinen nachgelagerten Nutzen ableiten.
-6. Fehlerläufe sichern und Ergebnisse je Inhaltselement, Pipeline-Stufe und Wiederholung berichten.
+Anhand der manuell geprüften, seitenspezifischen Referenz bewerten:
 
-## Tools und Metriken
+- Content-/Token-Precision = korrekt zugeordnetes relevantes extrahiertes Material / gesamtes extrahiertes Material; Recall = korrekt wiederhergestelltes relevantes Referenzmaterial / gesamtes relevantes Referenzmaterial; F1 ist das harmonische Mittel. Normalisierung, Zuordnungseinheit, Duplikatbehandlung und Nenner-null-Regeln vor der Bewertung festlegen.
+- Vollständigkeit und fehlende Fakten/Blöcke; doppelte Inhalte; irrelevante Inhalte/Boilerplate.
+- Erhalt von Überschriften, Absätzen, Listen, Tabellen, Links und deren sinntragender Struktur/Beziehungen. Exakte und teilweise Wiederherstellung getrennt berichten.
 
-**Tools:** Noch nicht ausgewählt. Namen und Versionen vor Durchführung dokumentieren.
+Die Ground Truth wird für jedes Seitenpaar manuell geprüft und nicht von einem Extraktionstool erzeugt. Bei abweichenden Quellversionen versionsspezifische Fakten und Annotationsentscheidungen erhalten; vor der Interpretation von Architekturunterschieden die Parität prüfen.
 
-**Primärer Kandidat:** F1 der feldweisen Extraktion oder exakte Faktenerkennung gegenüber einem eingefrorenen Goldstandard; nach Pilotierung auswählen und vor bestätigendem Test festschreiben. **Sekundär:** Genauigkeit der Abschnittszuordnung. Retrieval- und Antwort-/Zitiermetriken benötigen eine separat definierte Pipeline und Analyse.
+### B — Signal-Rausch-Verhältnis und Relevanz
 
-## Ergebnisse und Interpretation
+Vor der Annotation Seitenzweck, Informationsbedarf und Regeln zur Klassifizierung festlegen. Referenz- und Extraktionsmaterial manuell einstufen als **relevantes Signal**, **kontextabhängig**, **irrelevant/Rauschen** oder **nicht zugeordnet/unbekannt**. Ein Haftungsausschluss, Rechtshinweis, eine Produktbedingung, Navigation oder ein unterstützender Abschnitt kann ein Signal sein, wenn er die definierte Frage beantwortet; er gilt nicht allein deshalb als Rauschen, weil er außerhalb des Hauptinhalts steht.
 
-Nicht durchgeführt. Keine Ergebnisse oder Interpretationen dokumentiert.
+Anteil relevanter Inhalte, Kontextanteil, irrelevanten Inhalte/Rauschen, Boilerplate-Anteil, Duplikatanteil und Signal-Rausch-Verhältnis (Signal:Rauschen; höher ist besser) ausweisen. Nenner definieren und unbekanntes Material berücksichtigen. Bei null Rauschen SNR als undefiniert ausweisen und „kein Rauschen beobachtet“ angeben; keinen unendlichen Messwert behaupten. Soweit möglich mindestens zwei Prüfende einsetzen sowie Abweichungen und Adjudikation dokumentieren; andernfalls die Ein-Personen-Einschränkung nennen.
 
-## Einschränkungen
+### C — Struktur- sowie Entitäts-/Beziehungserhalt
 
-Klartext kann sich bei Transport und verfügbaren Metadaten unterscheiden. ARIA kann Signale hinzufügen oder Störungen verursachen; eine pauschale Ergänzung ist nicht angemessen. Der Austausch semantischer Elemente kann außerdem die Accessibility-Semantik des Browsers verändern, die als Schutzkriterium gemessen oder geprüft werden sollte. Ergebnisse hängen von Inhalten, Parsern und Systemen ab.
+**Strukturerhalt** misst, ob extrahierte Repräsentationen Quellkontext und Beziehungen bewahren: Überschriften-/Abschnittshierarchie, Zuordnung Überschrift zu Inhalt, Reihenfolge, Listenzugehörigkeit/-verschachtelung, Tabellenkopf-Zell-Zuordnung, Linktext/-ziel und Herkunft der Entität im Abschnitt. Annotierte Goldbeziehungen verwenden und Precision/Recall oder Genauigkeit mit expliziten Nennern berichten.
 
-## Reproduzierbarkeit
+**Semantische Entitätsextraktion** misst getrennt, ob ein benannter nachgelagerter NLP-/LLM-Extraktor Organisationen, Produkte/Dienstleistungen, Personen oder andere vorhandene Entitäten, Attribute/Eigenschaften, Produkt-Organisation- und Produkt-Merkmal-Beziehungen sowie die Zuordnung von Aussagen zu Entitäten korrekt erkennt. Mögliche Maße sind Entitäts-, Attribut- und Beziehungs-Precision/Recall/F1, Entität-Abschnitt-Zuordnung, Kontexterhalt und Rückverfolgbarkeit zu Quellpassagen.
 
-Noch nicht spezifiziert. Datensatz, Fixture-Quelle, Tool-Versionen, Laufumgebung, Protokollrevision, Laufreihenfolge und Rohdatenarchiv vor der Durchführung festlegen. Den gemeinsamen [Analyseplan](/de/05-experiments/analysis-plan/) verwenden.
+Erhaltenes Markup oder eine korrekte strukturelle Zuordnung sind kein Beleg dafür, dass NLP/LLM eine Entität korrekt identifiziert hat. Umgekehrt belegen korrekte Entitätsnamen ohne Quellabschnitt oder Beziehung keinen Strukturerhalt.
 
-## Zugehörige Paper und Erkenntnisse
+### D — Nachgelagertes Inhaltsverständnis
 
-Keine geprüften Paper oder Erkenntnisse verknüpft.
+Einen vordefinierten, seitenspezifischen Fragensatz verwenden, der Hauptthema/Entitäten, Attribute, Entitätsbeziehungen, Produktmerkmale/Vorteile, Teilnahmebedingungen/Einschränkungen, Zuordnung von Aussagen, über mehrere Abschnitte verteilte Informationen sowie ausdrücklich unbeantwortbare Fakten abdeckt. Für beide Varianten dieselbe Art extrahierten Inhalts an dasselbe feste Modell übergeben und Modell/Version, Prompt, Kontext-/Tokenbudget, Fragensatz, Generierungseinstellungen und Bewertungsraster gleich halten. Vor Vergleichsläufen einfrieren; Reihenfolge und Wiederholungen protokollieren.
+
+Antwortkorrektheit und -vollständigkeit, Attribut- und Beziehungsgenauigkeit, Kontexterhalt, Anteil unbelegter Aussagen und Enthaltungsgenauigkeit anhand der manuell geprüften Referenz bewerten. Fragen müssen „nicht angegeben“ von „falsch“ unterscheiden. Menschliche oder unabhängige Rasterbewertung von modellgenerierter Evaluation trennen; ein LLM-Bewerter ist nur ergänzend zulässig und darf nicht alleinige Ground Truth sein.
+
+Dies prüft das Verständnis der bereitgestellten extrahierten Inhalte unter kontrollierten Bedingungen. Es ist **keine Evaluation von RAG-Retrieval, Ranking, Zitation oder produktiven Antwortsystemen**.
+
+## Kontrollen und Aufzeichnungen
+
+Je Seitenpaar kontrollieren oder protokollieren: Paarzuordnung; Inhalts-/Faktenunterschiede; Antwort-HTML und gerenderten DOM; Erfassungszeitpunkt und Antwortstatus/-Header; Sichtbarkeit und dynamisch geladene Inhalte; Sprache und Seitenzustand; Metadaten und Links; Extraktionseingaben und Normalisierung; Extraktor-/Modellversionen und Konfigurationen; Fragensatz und Kontextbudget; Bewertungsregeln; Laufreihenfolge/Wiederholungen; Fehler, Ausschlüsse und Protokollabweichungen.
+
+Dieselben Erfassungsbedingungen und Verarbeitungskonfigurationen für A/B verwenden, soweit möglich. Ein-/Ausgabeprüfsummen und Zwischenrepräsentationen erhalten. Im Rahmen dieser Dokumentationsaufgabe wurde kein lokaler Host gestartet, keine Seite angefragt, kein Inhalt erfasst, keine Extraktion ausgeführt und keine Datenerhebung vorgenommen.
+
+## Mögliche Tools (noch nicht ausgewählt)
+
+- **Erfassung/gerenderte Seite:** Playwright.
+- **Deterministische DOM-Inspektion:** BeautifulSoup oder lxml sowie bei Bedarf ein eigener Strukturparser.
+- **Hauptinhaltextraktion / HTML-Partitionierung:** Trafilatura und Unstructured als mögliche Extraktoren.
+- **Nachgelagertes Verständnis:** ein festes LLM/Modell mit kontrolliertem Prompt und Einstellungen; Modell und Zugriffsart später auswählen.
+- **Optionale Evaluation:** Ragas kann eine definierte Evaluation ergänzen, ist aber weder Ground Truth noch alleinige Bewertungsgrundlage.
+
+Erfassungsbibliotheken, Parser, Extraktionstools, LLMs, RAG-Orchestrierung und Evaluationsframeworks haben unterschiedliche Aufgaben. Auswahl und Versionierung der Tools erfolgen in einem späteren Implementierungsprotokoll. Lokale Tools repräsentieren nicht die privaten Extraktionspipelines von ChatGPT, Claude, Gemini, Perplexity oder anderen kommerziellen Systemen.
+
+## Analyse und Interpretation
+
+Nach einem nicht bestätigenden Machbarkeitspilot, aber vor bestätigenden Vergleichen, primäre Ergebnisse, Bewertungsadapter, Annotationsregeln, Analyseeinheit sowie Umgang mit fehlenden Ergebnissen/Fehlern auswählen und einfrieren. Metriken nach Dimension, Seitenpaar, Tool, Eingabestufe und Lauf samt Nennern und, soweit schätzbar, Unsicherheit berichten. Die fünf Paare als kleine Vergleichsfallstudie behandeln; Wiederholungen erhöhen nicht die Zahl unabhängiger Seiten. Keinen zusammengesetzten „KI-Bereitschafts“-Score bilden.
+
+Ein beobachteter Unterschied beschreibt diese Varianten und ausgewählten Tools. Da Architekturmerkmale gemeinsam variieren, kann der Vergleich nicht zeigen, dass semantisches HTML, ein flacherer DOM, weniger Wrapper oder ein anderes Einzelmerkmal die Ursache war. Er belegt auch kein Verhalten kommerzieller Anbieter.
+
+## Verhältnis zu anderen Experimenten
+
+- **H-001:** primäre Hypothese dieses zusammengesetzten Architekturvergleichs.
+- **H-002:** verwandte Strukturfrage, aber durch dieses Experiment nicht separat identifiziert.
+- **EXP-004:** eigenständige nachgelagerte Forschung zu Inhaltsorganisation, Segmentierung/Chunking und Retrieval. Das Verständnis in EXP-001 testet kein Retrieval; Ergebnisse nicht gleichsetzen.
+- **EXP-005:** bleibt eine separate vorgeschlagene Ein-Seiten-Fallstudie zu Swiss Life mit eigens freigegebener Live-Quellseite und entsprechender moderner Rekonstruktion. EXP-005 misst Extraktion/Struktur und endet vor Verständnis, Retrieval oder Generierung. EXP-001 verwendet fünf bereitgestellte lokale Paare und umfasst kontrolliertes Verständnis. Beide untersuchen zusammengesetzte Architekturkontraste; falls Quellseiten überlappen, diese Abhängigkeit dokumentieren und nicht als unabhängige Replikationen werten. Keines isoliert ein einzelnes HTML-Merkmal.
+
+## Ergebnisse, Status und Einschränkungen
+
+**Aktiv; noch nicht durchgeführt. Es liegen keine experimentellen Ergebnisse vor, und es dürfen keine Schlussfolgerungen gezogen werden.** Die fünf Seitenpaare, Inhaltsparität, Ground-Truth-Annotationen, Toolversionen, Modell, Prompts, Metriken und Analyseplan müssen noch geprüft oder ausgewählt werden. Diese Dokumentationsänderung implementiert keine Tools und verändert keine Quell-Fixtures.
+
+Einschränkungen:
+
+- Aktuell liegen nur fünf Seitenpaare vor; dies ist eine kleine Vergleichsfallstudie, keine breit verallgemeinerbare Evidenz.
+- Inhalte können zwischen Quelle und KI-gestützter Rekonstruktion abweichen.
+- Die Architekturänderung ist zusammengesetzt; einzelne Merkmale sind kausal nicht isoliert.
+- Verschiedene Extraktionstools können dasselbe HTML unterschiedlich interpretieren.
+- LLM-basiertes Verständnis variiert nach Modell/Version, Prompt, Kontext und Lauf.
+- Manuelle Relevanz- und Ground-Truth-Annotation benötigen explizite Regeln und Übereinstimmung der Prüfenden.
+- Lokale Extraktions-/Verständnisergebnisse offenbaren keine privaten Pipelines kommerzieller Anbieter.
+- Extraktionsqualität impliziert nicht automatisch besseres RAG-Retrieval oder bessere Antworten.
+
+## Zugehörige Literatur und Datensätze
+
+[PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) liefern indirekte Evidenz, dass ausgewählte gelernte Modelle DOM-Kontext bei Benchmark-Aufgaben nutzen. [PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) untersucht nachgelagerte Repräsentationen in einem bestimmten RAG-Setting. Keines davon ist ein direktes Ergebnis von EXP-001. Siehe gemeinsame Datensätze zu [Metriken](/de/05-experiments/metrics/), [Analyseplan](/de/05-experiments/analysis-plan/), [Testdaten](/de/05-experiments/test-cases-data/) und [Reproduzierbarkeit](/de/05-experiments/reproducibility/).

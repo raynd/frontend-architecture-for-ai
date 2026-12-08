@@ -668,11 +668,11 @@ Fünf Beobachtungen getrennt halten:
 
 ### Crawling
 
-- **Deutscher Begriff:** Automatisiertes Abrufen von Webseiten.
-- **Kurzdefinition:** Automatisierter Abruf von Webressourcen durch einen Crawler, häufig anhand zuvor entdeckter URLs.
-- **Erklärung:** Ein Search Engine Crawler unterstützt Suchfunktionen; „AI Crawler“ ist ein Sammelbegriff für unterschiedliche Zwecke, etwa Training oder Suche. Rendering verarbeitet eine Seite zur Darstellung und kann Skripte ausführen; es ist nicht mit dem Abruf gleichzusetzen.
+- **Deutscher Begriff:** Web-Crawling; automatisiertes Entdecken und Abrufen von Webseiten.
+- **Kurzdefinition:** Automatisiertes Entdecken und Verfolgen von URLs, typischerweise einschließlich des Abrufs von Ressourcen zum Auffinden weiterer Links.
+- **Erklärung:** Ein Search Engine Crawler unterstützt Suchfunktionen; „AI Crawler“ ist ein Sammelbegriff für unterschiedliche Zwecke, etwa Training oder Suche. Der Abruf einer einzelnen bekannten URL erfordert nicht zwingend Crawling. Rendering kann Skripte ausführen und ist vom Abruf zu unterscheiden.
 - **Forschungsrelevanz:** Ein erfolgreicher Abruf belegt weder Indexierung noch Verwendung in einer Antwort.
-- **Verwandte Begriffe:** [Indexing](#indexing), [Content Acquisition](#content-acquisition), [CSR](#csr-client-side-rendering).
+- **Verwandte Begriffe:** [Web Scraping](#web-scraping), [Web Fetching](#web-fetching), [Indexing](#indexing), [Content Acquisition](#content-acquisition).
 - **Referenzen:** [Google: Funktionsweise der Suche](https://developers.google.com/search/docs/fundamentals/how-search-works).
 
 ### Indexing
@@ -703,6 +703,24 @@ Fünf Beobachtungen getrennt halten:
 - **Referenzen:** [Sitemap-Protokoll](https://www.sitemaps.org/protocol.html).
 
 ## Inhaltsbeschaffung und Discovery
+
+### Web Scraping
+
+- **Deutscher Begriff:** Web Scraping; automatisierte Erfassung und Verarbeitung von Website-Informationen.
+- **Kurzdefinition:** In diesem Projekt die automatisierte Sammlung und Verarbeitung von Informationen aus Websites.
+- **Erklärung:** Ein Scraper kann bekannte URLs abrufen, URLs über Sitemaps oder verfolgte Links entdecken, HTML parsen, Inhalte extrahieren oder einen JavaScript-fähigen Browser nutzen. Dies sind mögliche Tätigkeiten, keine Pflicht für jeden Scraper. Scraping ist nicht dasselbe wie Crawling oder Textextraktion; Suchmaschinen und KI-Agenten können überlappende, aber umfassendere Abläufe nutzen.
+- **Forschungsrelevanz:** Seitenzugriff von Informationen, Kontext und Beziehungen trennen, die ein System tatsächlich gewinnt.
+- **Verwandte Begriffe:** [Crawling](#crawling), [Web Fetching](#web-fetching), [Content Extraction](#content-extraction), [Information Extraction](#information-extraction).
+- **Referenzen:** [Crawler und Inhaltsbeschaffung](/de/03-notes/crawlers-content-acquisition/) (konzeptionelle Projektnotiz).
+
+### Web Fetching
+
+- **Deutscher Begriff:** Abruf einzelner Webressourcen; Web Fetching.
+- **Kurzdefinition:** Anfordern und Empfangen einer einzelnen Webressource, zum Beispiel über HTTP.
+- **Erklärung:** Eine bekannte URL kann ohne linkverfolgendes Crawling abgerufen werden; eine erfolgreiche Antwort bedeutet weder Rendering noch Extraktion oder Indexierung.
+- **Forschungsrelevanz:** Status, Weiterleitungen, Inhaltstyp und Antwort getrennt von der nachgelagerten Verarbeitung erfassen.
+- **Verwandte Begriffe:** [Crawling](#crawling), [Content Acquisition](#content-acquisition).
+- **Referenzen:** [Crawler und Inhaltsbeschaffung](/de/03-notes/crawlers-content-acquisition/) (konzeptionelle Projektnotiz).
 
 ### Content Acquisition
 
@@ -782,10 +800,37 @@ Fünf Beobachtungen getrennt halten:
 
 - **Deutscher Begriff:** Inhaltsextraktion.
 - **Kurzdefinition:** Identifizieren und Gewinnen relevanter Inhalte oder Informationen aus einem Quelldokument.
-- **Erklärung:** Im Projekt wird Hauptinhaltsextraktion von der Extraktion einzelner Fakten oder Entitäten getrennt. Navigation, Werbung und Artikeltext können unterschiedliche Behandlung erfordern.
+- **Erklärung:** Ausgaben können Text, Überschriften, Listen, Tabellen, Links und Metadaten erhalten. Hauptinhaltsextraktion wird von der Extraktion einzelner Fakten oder Entitäten getrennt. Navigation, Werbung und Artikeltext können unterschiedliche Behandlung erfordern.
 - **Forschungsrelevanz:** [EXP-001](/de/05-experiments/exp-001/) benötigt ein explizites Ziel und Referenzannotationen, bevor Extraktionsvollständigkeit messbar ist.
 - **Verwandte Begriffe:** [HTML Parsing](#html-parsing), [HTML Cleaning](#html-cleaning), [Chunking](#chunking).
 - **Referenzen:** [Mozilla Readability](https://github.com/mozilla/readability) (Implementierung zur Hauptinhaltsextraktion).
+
+### Information Extraction
+
+- **Deutscher Begriff:** Informationsextraktion.
+- **Kurzdefinition:** Identifikation spezifischer Entitäten, Attribute, Beziehungen oder anderer strukturierter Fakten aus Inhalten.
+- **Erklärung:** Das Erkennen eines Entitätsnamens allein belegt weder korrekte Zuordnung noch Beziehungsrichtung, Zeit, Umfang oder Quellenstützung.
+- **Forschungsrelevanz:** Fakten und ihren Quellkontext getrennt von der Hauptinhaltsextraktion bewerten.
+- **Verwandte Begriffe:** [Content Extraction](#content-extraction), [Semantic Extraction](#semantic-extraction), [Structured Data](#structured-data).
+- **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) (vorgeschlagene Bewertung, kein Ergebnis).
+
+### Semantic Extraction
+
+- **Deutscher Begriff:** Semantische Extraktion.
+- **Kurzdefinition:** In diesem Projekt die Extraktion strukturierter Informationen unter Erhalt von Bedeutung, Kontext und Beziehungen.
+- **Erklärung:** Eine strukturierte Entität oder Beziehung ist nicht notwendigerweise korrekt; explizite Quellaussagen sind von Schlussfolgerungen zu unterscheiden.
+- **Forschungsrelevanz:** Zuordnung, Einschränkungen und Rückverfolgbarkeit bewerten statt nur Schlüsselwörter zu zählen.
+- **Verwandte Begriffe:** [Information Extraction](#information-extraction), [AI Comprehension](#ai-comprehension).
+- **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) (vorgeschlagene Bewertung, kein Ergebnis).
+
+### AI Comprehension
+
+- **Deutscher Begriff:** KI-Verständnis.
+- **Kurzdefinition:** In diesem Projekt die bewertete Fähigkeit eines KI-Systems, bereitgestellte Informationen für die korrekte Beantwortung bestimmter Fragen zu nutzen.
+- **Erklärung:** Antworten hängen von den bereitgestellten Informationen, dem Modell und der Aufgabe ab; erfolgreiche Extraktion belegt kein korrektes Verständnis.
+- **Forschungsrelevanz:** Korrektheit, Kontext und angemessene Enthaltung getrennt von Beschaffung und Extraktion prüfen.
+- **Verwandte Begriffe:** [Semantic Extraction](#semantic-extraction), [Content Representation](#content-representation).
+- **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) (vorgeschlagenes kontrolliertes Verständnis, kein Benchmark produktiver Anbieter).
 
 ### HTML Parsing
 

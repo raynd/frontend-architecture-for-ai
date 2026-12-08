@@ -29,6 +29,8 @@ These characteristics may vary together. Unless a separate controlled contrast i
 
 This hypothesis addresses the measured local extraction and comprehension pipelines in [EXP-001](/en/05-experiments/exp-001/). It does not assert how commercial providers privately crawl, parse, index, retrieve or generate answers. Extraction and comprehension are distinct from RAG retrieval, ranking, citations and AI visibility.
 
+Web scraping provides a practical context for this hypothesis: frontend architecture may influence what an automated acquisition and extraction pipeline can recover and pass to a downstream model. Reliable access, extraction fidelity and comprehension are separate outcomes, and no improvement is assumed.
+
 ## Theoretical background
 
 HTML and the browser DOM expose element, nesting, ordering, link and table relationships. An extractor may preserve, transform or discard these signals. A downstream language model can interpret only the representation and context it receives; its performance may depend on both extraction and its own model behavior. These are plausible mechanisms, not proof that one architecture improves outcomes.
@@ -62,12 +64,12 @@ If the hypothesis is supported within the tested setup, the modern variant may s
 - Extractors may flatten or ignore markup; a larger or differently organized DOM may help a particular parser but hurt another.
 - Noise classifications and entity/relationship annotations involve task definitions and reviewer judgment.
 - Comprehension results depend on the selected model, prompt, context budget, question set and run variability.
-- Five page pairs and selected tools do not represent the public web or commercial AI-provider pipelines.
+- Six page pairs and selected tools do not represent the public web or commercial AI-provider pipelines.
 - Better extraction or comprehension does not establish improved RAG retrieval, answer quality in production, ranking, citation or visibility.
 
 ## Validation approach
 
-The primary validation study is [EXP-001 — Legacy vs. Modern HTML Architecture: Content Extraction and Semantic Understanding](/en/05-experiments/exp-001/), currently **Active** and **not executed**. It compares five paired local page examples as a composite architecture contrast, after manual content-parity review and ground-truth annotation. The study separates extraction, signal/noise, structural preservation, entity/relationship extraction and controlled downstream comprehension. A failure at one stage is retained and reported rather than silently attributed to a later stage.
+The primary validation study is [EXP-001 — Legacy vs. Modern HTML Architecture: Content Extraction and Semantic Understanding](/en/05-experiments/exp-001/), currently **Active** and **not executed**. It compares six paired local page examples as a composite architecture contrast, after manual content-parity review and ground-truth annotation. The study separates extraction, signal/noise, structural preservation, entity/relationship extraction and controlled downstream comprehension. A failure at one stage is retained and reported rather than silently attributed to a later stage.
 
 ## Related experiments and findings
 

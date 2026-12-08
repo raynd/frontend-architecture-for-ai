@@ -668,11 +668,11 @@ Keep five observations separate:
 
 ### Crawling
 
-- **German term:** Automatisiertes Abrufen von Webseiten.
-- **Quick definition:** Automated fetching of web resources by a crawler, often using discovered URLs.
-- **Explanation:** A search engine crawler supports search; an “AI crawler” is a broad label whose actual purpose may be training, search, or another task. Rendering means processing a page for presentation, potentially executing scripts; it is not the same as fetching it.
+- **German term:** Web-Crawling; automatisiertes Entdecken und Abrufen von Webseiten.
+- **Quick definition:** Automated discovery and traversal of URLs, typically including fetching resources to find further links.
+- **Explanation:** A search engine crawler supports search; an “AI crawler” is a broad label whose actual purpose may be training, search, or another task. Fetching one known URL does not necessarily involve crawling. Rendering may execute scripts and is distinct from fetching.
 - **Research relevance:** A successful fetch proves neither indexing nor use in an answer.
-- **Related terms:** [Indexing](#indexing), [Content Acquisition](#content-acquisition), [CSR](#csr-client-side-rendering).
+- **Related terms:** [Web Scraping](#web-scraping), [Web Fetching](#web-fetching), [Indexing](#indexing), [Content Acquisition](#content-acquisition).
 - **References:** [Google: how Search works](https://developers.google.com/search/docs/fundamentals/how-search-works).
 
 ### Indexing
@@ -703,6 +703,24 @@ Keep five observations separate:
 - **References:** [Sitemap protocol](https://www.sitemaps.org/protocol.html).
 
 ## Content Acquisition and Discovery
+
+### Web Scraping
+
+- **German term:** Web Scraping; automatisierte Erfassung und Verarbeitung von Website-Informationen.
+- **Quick definition:** In this project, automated collection and processing of information from websites.
+- **Explanation:** A scraper may fetch known URLs, discover URLs through sitemaps or followed links, parse HTML, extract content, or use a JavaScript-enabled browser. These are possible activities, not requirements for every scraper. Scraping is not synonymous with crawling or text extraction; search engines and AI agents can use overlapping but broader workflows.
+- **Research relevance:** Separates page access from the information, context and relationships a system actually recovers.
+- **Related terms:** [Crawling](#crawling), [Web Fetching](#web-fetching), [Content Extraction](#content-extraction), [Information Extraction](#information-extraction).
+- **References:** [Crawlers and content acquisition](/en/03-notes/crawlers-content-acquisition/) (project conceptual note).
+
+### Web Fetching
+
+- **German term:** Abruf einzelner Webressourcen; Web Fetching.
+- **Quick definition:** Requesting and receiving an individual web resource, for example via HTTP.
+- **Explanation:** A known URL can be fetched without link-following crawling; a successful response does not imply rendering, extraction or indexing.
+- **Research relevance:** Record status, redirects, content type and response separately from downstream processing.
+- **Related terms:** [Crawling](#crawling), [Content Acquisition](#content-acquisition).
+- **References:** [Crawlers and content acquisition](/en/03-notes/crawlers-content-acquisition/) (project conceptual note).
 
 ### Content Acquisition
 
@@ -782,10 +800,37 @@ Keep five observations separate:
 
 - **German term:** Inhaltsextraktion.
 - **Quick definition:** Identifying and obtaining relevant content or information from a source document.
-- **Explanation:** In this project, distinguish main-content extraction from extracting specific facts or entities. Navigation, advertisements, and article text may need different treatment.
+- **Explanation:** Outputs may retain text, headings, lists, tables, links and metadata. Distinguish main-content extraction from extracting specific facts or entities. Navigation, advertisements, and article text may need different treatment.
 - **Research relevance:** [EXP-001](/en/05-experiments/exp-001/) needs an explicit target and reference annotation before measuring extraction completeness.
 - **Related terms:** [HTML Parsing](#html-parsing), [HTML Cleaning](#html-cleaning), [Chunking](#chunking).
 - **References:** [Mozilla Readability](https://github.com/mozilla/readability) (main-content extraction implementation).
+
+### Information Extraction
+
+- **German term:** Informationsextraktion.
+- **Quick definition:** Identifying specific entities, attributes, relationships or other structured facts from content.
+- **Explanation:** Recognizing an entity name alone does not establish correct attribution, relationship direction, time, scope or source support.
+- **Research relevance:** Evaluate facts and their source context separately from main-content extraction.
+- **Related terms:** [Content Extraction](#content-extraction), [Semantic Extraction](#semantic-extraction), [Structured Data](#structured-data).
+- **References:** [EXP-001](/en/05-experiments/exp-001/) (proposed evaluation, not a result).
+
+### Semantic Extraction
+
+- **German term:** Semantische Extraktion.
+- **Quick definition:** In this project, extracting structured information while preserving its meaning, context and relationships.
+- **Explanation:** A structured entity or relationship is not necessarily correct; explicit source statements must be distinguished from inferences.
+- **Research relevance:** Assess attribution, qualifications and traceability rather than counting keywords alone.
+- **Related terms:** [Information Extraction](#information-extraction), [AI Comprehension](#ai-comprehension).
+- **References:** [EXP-001](/en/05-experiments/exp-001/) (proposed evaluation, not a result).
+
+### AI Comprehension
+
+- **German term:** KI-Verständnis.
+- **Quick definition:** In this project, the evaluated ability of an AI system to use supplied information to answer specified questions correctly.
+- **Explanation:** Answering depends on the information supplied, the model and the task; successful extraction does not establish correct comprehension.
+- **Research relevance:** Test correctness, context and appropriate abstention separately from acquisition and extraction.
+- **Related terms:** [Semantic Extraction](#semantic-extraction), [Content Representation](#content-representation).
+- **References:** [EXP-001](/en/05-experiments/exp-001/) (proposed controlled comprehension, not a production-provider benchmark).
 
 ### HTML Parsing
 

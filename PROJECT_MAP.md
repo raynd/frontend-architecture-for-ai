@@ -30,6 +30,9 @@ The current navigation separates **Knowledge** (AI systems, website architecture
 | `src/styles/`           | Layered CSS: layer order, tokens, base, and per-component files                                      | yes               |
 | `public/`               | Static files copied unchanged (`favicon.svg`)                                                        | yes               |
 | `.github/`              | Copilot repository instructions, a custom agent, and the vendored Google _Modern Web Guidance_ skill | yes               |
+| `.agents/skills/`       | Project-local agent skills, including Python testing guidance                                        | yes               |
+| `experiments/exp-001/`  | Six-pair manifest and preliminary structural measurement tool; the full harness is planned           | yes               |
+| `research_resources/`   | Local experiment inputs, isolated environment and future captured artifacts                          | no (`.gitignore`) |
 | `astro.config.mjs`      | Astro + Starlight configuration                                                                      | yes               |
 | `markdoc.config.mjs`    | Markdoc nodes, tags, schemas and validation                                                          | yes               |
 | `dist/`                 | Production build output (generated)                                                                  | no (`.gitignore`) |
@@ -168,7 +171,7 @@ The Markdoc files are 2 dashboards, 12 hypotheses, 10 experiments and 2 template
 
 **Glossary / Quick Knowledge**
 
-`13-reference/glossary.md` is one Markdown page per locale containing 87 entries across eight thematic categories. The HTML Semantics & Document Structure category expands the existing Semantic HTML, DOM, and Heading Hierarchy context and adds 47 terms covering document regions, headings, tables, lists, and accessibility. English term headings keep term fragments aligned; explanations and field labels are localized. Each entry supplies a German equivalent, definition, explanation, research relevance, related-term links, and sources; its section supplies the category. HTML entries optionally add semantic meaning, accessibility relevance, and code examples. Provider purposes are dated documentation summaries, not empirical findings.
+`13-reference/glossary.md` is one Markdown page per locale containing 92 entries across eight thematic categories. The HTML Semantics & Document Structure category expands the existing Semantic HTML, DOM, and Heading Hierarchy context and adds 47 terms covering document regions, headings, tables, lists, and accessibility. English term headings keep term fragments aligned; explanations and field labels are localized. Each entry supplies a German equivalent, definition, explanation, research relevance, related-term links, and sources; its section supplies the category. HTML entries optionally add semantic meaning, accessibility relevance, and code examples. Provider purposes are dated documentation summaries, not empirical findings.
 
 A separate examples/context section compares eight semantic elements, demonstrates a data table with row/column headers and caption, and distinguishes source HTML, rendered DOM, cleaned HTML, converted text, and retrieval input. It links the existing processing/representation literature, architecture/technical notes, and PAPER-001. WHATWG defines element meanings; W3C WAI/ARIA documents accessibility mappings. Neither source semantics nor accessibility roles establish AI-provider behavior, GEO/AEO gains, or citation effects.
 

@@ -1,0 +1,10 @@
+{
+  "pairs": [
+    { "id": "pair-01", "route": "/de/private.html" },
+    { "id": "pair-02", "route": "/de/private/anlegen/geld-anlegen.html" },
+    { "id": "pair-03", "route": "/de/private/gesundheit-mobilitaet/sorglos-paket.html" },
+    { "id": "pair-04", "route": "/de/unternehmen.html" },
+    { "id": "pair-05", "route": "/de/unternehmen/unsere-loesungen/unternehmen.html" },
+    { "id": "pair-06", "route": "/de/unternehmen/ihr-unternehmen/start-up/risikocheck.html" }
+  ]
+}

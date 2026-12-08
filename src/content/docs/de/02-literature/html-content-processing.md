@@ -15,6 +15,8 @@ Ein hilfreiches Analysemodell ist:
 
 Reale Pipelines können Stufen anders anordnen, kombinieren oder auslassen. Retrieval kann der HTML-Beschaffung vorausgehen, wenn eine Such-API Kandidaten-URLs liefert, und später über verarbeitete Dokumente erneut erfolgen. Browser-Rendering ist ein möglicher zusätzlicher Schritt, keine automatische Folge eines HTML-Abrufs.
 
+Web Scraping ist ein praktischer Kontext, in dem einige dieser Vorgänge kombiniert werden können; es ist weder mit Parsing oder Inhaltsextraktion noch mit der von HtmlRAG untersuchten Verarbeitung nach dem Retrieval gleichzusetzen. Die folgenden Abgrenzungen sind das analytische Vokabular dieses Projekts, kein Beleg für eine einheitliche Pipeline aller Systeme.
+
 | Vorgang                    | Zweck                                                                           | Was er nicht belegt                                                |
 | -------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | HTML Parsing               | Markup nach definierten Parserregeln als Knotenstruktur interpretieren          | Welche Inhalte relevant oder sichtbar sind                         |

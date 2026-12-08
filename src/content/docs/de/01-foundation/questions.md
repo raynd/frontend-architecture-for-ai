@@ -13,6 +13,8 @@ Dies ist die erste Formulierung und kann anhand der Literaturauswertung und Pilo
 
 **RQ1 — HTML-Architektur und Inhaltsverarbeitung:** Wie beeinflusst die Architektur von HTML-Dokumenten die Extraktionsqualität, das Signal-Rausch-Verhältnis, den Erhalt von Entitäten und Beziehungen sowie das nachgelagerte Verständnis von Webinhalten durch KI-orientierte Verarbeitungssysteme?
 
+RQ1 umfasst Web Scraping als praktischen Beschaffungs- und Extraktionskontext und kann kontrollierte KI-Agentenabläufe einordnen helfen. Zugriff, Extraktion und nachgelagertes Verständnis bleiben getrennte Ergebnisse; weder eine zusätzliche Forschungsfrage noch eine universelle Agenten-Pipeline wird damit vorausgesetzt.
+
 **RQ2 — Rendering:** Wie wirken sich CSR, SSR und SSG auf die Verfügbarkeit relevanter Inhalte für Such-Crawler und KI-basierte Retrieval-Systeme aus?
 
 **RQ3 — Strukturierte Daten:** Verbessern strukturierte Daten die Antwortqualität und das Verständnis von Entitäten, wenn dieselben Informationen bereits im sichtbaren HTML enthalten sind?

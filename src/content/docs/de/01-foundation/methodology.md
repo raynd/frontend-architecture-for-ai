@@ -13,6 +13,8 @@ Quellenqualität und Anwendbarkeit anhand designspezifischer Kriterien beurteile
 
 ## Empirische Evaluation
 
+Web Scraping ist in diesem Projekt ein praktischer Oberbegriff für die automatisierte Sammlung und Verarbeitung von Website-Informationen. Discovery/Crawling, einzelner Abruf, HTML-Parsing, Inhaltsextraktion und semantische Informationsextraktion sind getrennte Tätigkeiten; ein Scraper kann nur einige davon nutzen. KI-Verständnis wird separat nachgelagert bewertet. Suchmaschinen- und KI-Agentenabläufe können zusätzlich Indexierung, Retrieval und Schlussfolgern umfassen und müssen keiner Scraper-Reihenfolge folgen. Siehe das [Glossar](/de/13-reference/glossary/#web-scraping).
+
 Den Kausalpfad explizit modellieren: Frontend-Intervention → ausgelieferte Antwort → gerendertes DOM → Extraktion/Parsing → Segmentierung/Chunking → Retrieval → generierte Antwort → Zitierung. Dokumentieren, welche Übergänge direkt beobachtet werden. Eine Änderung der nachgelagerten Antwort lässt nicht erkennen, welche verborgene Stufe sich verändert hat.
 
 Für Kausalaussagen gleichwertige Inhalte unter einer vorab festgelegten Intervention vergleichen und jeweils einen Faktor variieren, sofern kein faktorielles Design begründet ist. Reihenfolge der Durchläufe randomisieren und Vergleiche nach Inhalt/Query und Zeit blocken, wenn möglich. Seiten, Queries, Wiederholungen und Bewertende können gruppierte Beobachtungen sein; korrelierte Ausgaben nicht als unabhängige Stichproben zählen. Kontrollierte, lokal beobachtbare Pipelines von Black-Box-externen Diensten trennen. Rohdaten, Umgebungsinformationen, Laufzeitpunkte und Tool-Versionen erfassen.

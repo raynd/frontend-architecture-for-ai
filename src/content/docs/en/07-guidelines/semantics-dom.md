@@ -18,6 +18,8 @@ Semantic elements, heading hierarchy, document outline, landmark regions, main-c
 
 Make the document hierarchy and local relationships between related content (for example, a label and its value) explicit in the DOM. Use semantic HTML where it accurately represents the content; do not add semantic elements or reduce nesting solely to target an extractor.
 
+Web-scraping extraction is one context in which this candidate can be evaluated. Whether the structure helps a particular extractor preserve relevant content and relationships remains an empirical question.
+
 DOM-LM and SimpDOM show that learned models can use DOM-tree or nearby-node context on selected extraction and question-answering benchmarks ([PAPER-003: DOM-LM](/en/03-notes/paper-notes/dom-lm/), [PAPER-002: SimpDOM](/en/03-notes/paper-notes/simpdom/)). Neither paper compares frontend implementations or semantic HTML with generic markup, nor evaluates GEO/AEO outcomes. This is a research-derived candidate, not an approved guideline. EXP-005 can assess an overall architecture transformation, but cannot by itself attribute an observed effect to any one structural choice.
 
 ### Illustrative markup comparisons

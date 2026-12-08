@@ -13,6 +13,8 @@ This is the initial framing and may be refined as the literature review and pilo
 
 **RQ1 — HTML architecture and content processing:** How does HTML document architecture influence extraction quality, signal-to-noise, preservation of entities and relationships, and downstream understanding of web content by AI-oriented processing systems?
 
+RQ1 includes web scraping as a practical acquisition and extraction context and may inform controlled AI-agent workflows. Access, extraction and downstream understanding remain distinct outcomes; no additional research question or universal agent pipeline is implied.
+
 **RQ2 — Rendering:** How do CSR, SSR, and SSG affect the availability of meaningful content to search crawlers and AI-based retrieval systems?
 
 **RQ3 — Structured Data:** Does structured data improve answer quality and entity understanding when the same information is already available in visible HTML content?

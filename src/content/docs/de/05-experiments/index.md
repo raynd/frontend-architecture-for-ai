@@ -5,13 +5,13 @@ description: Vorgeschlagene Versuchsdesigns, gemeinsame Ressourcen und Ergebnisp
 
 **EXP-001 ist Aktiv** und wird für die Durchführung vorbereitet; es wurde **nicht durchgeführt**. **EXP-002–EXP-005 sind Geplant**. Experimentelle Ergebnisse, Interpretationen und Schlussfolgerungen liegen nicht vor.
 
-| ID      | Titel                                 | Kernvergleich                                                                                                                  | Zugehörige Hypothesen                   | Status  |
-| ------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ------- |
-| EXP-001 | Legacy- vs. moderne HTML-Architektur  | Fünf gepaarte lokale Seiten; zusammengesetzte Architektur, Extraktion, Struktur-/Entitätserhalt und kontrolliertes Verständnis | H-001; H-002 verwandt, nicht isoliert   | Aktiv   |
-| EXP-002 | Rendering-Strategie                   | CSR, SSR, SSG                                                                                                                  | H-003                                   | Geplant |
-| EXP-003 | Strukturierte Daten                   | Sichtbares HTML und JSON-LD-Varianten                                                                                          | H-004                                   | Geplant |
-| EXP-004 | Content-Architektur                   | Quellstruktur, anschließend Retrieval mit eingefrorenen nachgelagerten Einstellungen                                           | H-005, H-006                            | Geplant |
-| EXP-005 | Legacy vs. moderne Content-Extraktion | Eine freizugebende Swiss-Life-Seite; zusammengesetzter Vergleich, nur Extraktion und Struktur                                  | H-001, H-002 (verwandt; nicht isoliert) | Geplant |
+| ID      | Titel                                 | Kernvergleich                                                                                                                   | Zugehörige Hypothesen                   | Status  |
+| ------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------- |
+| EXP-001 | Legacy- vs. moderne HTML-Architektur  | Sechs gepaarte lokale Seiten; zusammengesetzte Architektur, Extraktion, Struktur-/Entitätserhalt und kontrolliertes Verständnis | H-001; H-002 verwandt, nicht isoliert   | Aktiv   |
+| EXP-002 | Rendering-Strategie                   | CSR, SSR, SSG                                                                                                                   | H-003                                   | Geplant |
+| EXP-003 | Strukturierte Daten                   | Sichtbares HTML und JSON-LD-Varianten                                                                                           | H-004                                   | Geplant |
+| EXP-004 | Content-Architektur                   | Quellstruktur, anschließend Retrieval mit eingefrorenen nachgelagerten Einstellungen                                            | H-005, H-006                            | Geplant |
+| EXP-005 | Legacy vs. moderne Content-Extraktion | Eine freizugebende Swiss-Life-Seite; zusammengesetzter Vergleich, nur Extraktion und Struktur                                   | H-001, H-002 (verwandt; nicht isoliert) | Geplant |
 
 EXP-005 bleibt eine separate gebündelte Architektur-Fallstudie mit einer Seite und ist kein Test nur für semantisches HTML. Quell-URL, moderne Rekonstruktion und Toolchain benötigen noch Freigaben durch Forschende/Client. Es wurden weder Seiteninhalte erfasst noch ein Experiment durchgeführt.
 
@@ -29,4 +29,4 @@ Vor der Datenerhebung Protokoll und Analyseplan versionieren sowie primären End
 
 ## Zukünftige Toolchain
 
-Eine Python-basierte Toolchain für HTML-Extraktion, DOM-Analyse, Crawler-Verhalten, Dokument-Parsing, RAG-Chunking, Retrieval- und Antwortqualität wird in einer späteren Forschungsphase eingeführt. Tools werden erst nach Festlegung der konkreten Versuchsanforderungen ausgewählt.
+Für EXP-001 wurden lokal eine isolierte Python-Umgebung und ein vorläufiges Werkzeug zur Strukturmessung vorbereitet; der [Implementierungsplan für den Versuchs-Harness](/de/05-experiments/exp-001/#implementierungsplan-für-den-versuchs-harness) beschreibt die ausstehenden Arbeiten. Dies ist weder eine vollständige Extraktionspipeline noch ein durchgeführtes Experiment. Werkzeuge für andere Forschungsstufen bleiben von deren eigenen Anforderungen und Freigaben abhängig.

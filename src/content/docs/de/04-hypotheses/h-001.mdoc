@@ -29,6 +29,8 @@ Diese Merkmale können gemeinsam variieren. Ohne separaten kontrollierten Vergle
 
 Die Hypothese betrifft gemessene lokale Extraktions- und Verständnis-Pipelines in [EXP-001](/de/05-experiments/exp-001/). Sie behauptet nicht, wie kommerzielle Anbieter intern crawlen, parsen, indexieren, abrufen oder Antworten erzeugen. Extraktion und Verständnis unterscheiden sich von RAG-Retrieval, Ranking, Zitation und KI-Sichtbarkeit.
 
+Web Scraping bildet einen praktischen Kontext dieser Hypothese: Die Frontend-Architektur kann beeinflussen, was eine automatisierte Beschaffungs- und Extraktionspipeline gewinnt und an ein nachgelagertes Modell weitergibt. Zuverlässiger Zugriff, Extraktionstreue und Verständnis sind getrennte Ergebnisse; eine Verbesserung wird nicht vorausgesetzt.
+
 ## Theoretischer Hintergrund
 
 HTML und der Browser-DOM stellen Element-, Verschachtelungs-, Reihenfolge-, Link- und Tabellenbeziehungen bereit. Ein Extraktor kann diese Signale erhalten, verändern oder verwerfen. Ein nachgelagertes Sprachmodell kann nur die Repräsentation und den Kontext interpretieren, die es erhält; seine Leistung kann sowohl von der Extraktion als auch vom Modellverhalten abhängen. Dies sind plausible Mechanismen, kein Beweis für einen Architekturvorteil.
@@ -62,12 +64,12 @@ Falls die Hypothese im getesteten Aufbau gestützt wird, könnte die moderne Var
 - Extraktoren können Markup abflachen oder ignorieren; ein größerer oder anders organisierter DOM kann einem Parser helfen und einem anderen schaden.
 - Einstufungen von Rauschen und Annotationen von Entitäten/Beziehungen hängen von Aufgaben und Beurteilungen ab.
 - Verständnisergebnisse hängen vom ausgewählten Modell, Prompt, Kontextbudget, Fragensatz und der Laufvariabilität ab.
-- Fünf Seitenpaare und ausgewählte Tools repräsentieren weder das öffentliche Web noch kommerzielle KI-Anbieterpipelines.
+- Sechs Seitenpaare und ausgewählte Tools repräsentieren weder das öffentliche Web noch kommerzielle KI-Anbieterpipelines.
 - Bessere Extraktion oder besseres Verständnis belegen weder ein besseres RAG-Retrieval noch Antworten im Produktiveinsatz, Ranking, Zitation oder Sichtbarkeit.
 
 ## Validierungsansatz
 
-Die primäre Validierungsstudie ist [EXP-001 — Legacy- vs. moderne HTML-Architektur: Inhaltsextraktion und semantisches Verständnis](/de/05-experiments/exp-001/), derzeit **Aktiv** und **nicht durchgeführt**. Sie vergleicht fünf gepaarte lokale Seitenbeispiele als zusammengesetzten Architekturkontrast, nach manueller Prüfung der Inhaltsparität und Annotation der Ground Truth. Die Studie trennt Extraktion, Signal/Rauschen, Strukturerhalt, Extraktion von Entitäten/Beziehungen und kontrolliertes nachgelagertes Verständnis. Fehler einer Stufe werden dokumentiert und nicht stillschweigend einer späteren Stufe zugeschrieben.
+Die primäre Validierungsstudie ist [EXP-001 — Legacy- vs. moderne HTML-Architektur: Inhaltsextraktion und semantisches Verständnis](/de/05-experiments/exp-001/), derzeit **Aktiv** und **nicht durchgeführt**. Sie vergleicht sechs gepaarte lokale Seitenbeispiele als zusammengesetzten Architekturkontrast, nach manueller Prüfung der Inhaltsparität und Annotation der Ground Truth. Die Studie trennt Extraktion, Signal/Rauschen, Strukturerhalt, Extraktion von Entitäten/Beziehungen und kontrolliertes nachgelagertes Verständnis. Fehler einer Stufe werden dokumentiert und nicht stillschweigend einer späteren Stufe zugeschrieben.
 
 ## Zugehörige Experimente und Erkenntnisse
 

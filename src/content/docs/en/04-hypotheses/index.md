@@ -14,4 +14,4 @@ description: Provisional hypotheses and their status.
 | H-005 | Content architecture and RAG chunking       | Planned | [EXP-004](/en/05-experiments/exp-004/)                                                           |
 | H-006 | Document structure and retrieval quality    | Planned | [EXP-004](/en/05-experiments/exp-004/)                                                           |
 
-Use the [hypothesis record format](/en/07-guidelines/) as a guide to trace question, prediction, evidence, alternative explanations, validation, and related objects.
+Use [H-001](/en/04-hypotheses/h-001/) as an example of a hypothesis record tracing question, prediction, evidence, alternative explanations, validation, and related objects.

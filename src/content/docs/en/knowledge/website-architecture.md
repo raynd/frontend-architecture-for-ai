@@ -25,7 +25,7 @@ For the research boundary, see [scope](/en/01-foundation/scope/) and [research q
 
 ## Research connections and next topics
 
-- **Document structure:** [PAPER-002](/en/03-notes/paper-notes/simpdom/) and [PAPER-003](/en/03-notes/paper-notes/dom-lm/) provide indirect context for proposed [H-001](/en/04-hypotheses/h-001/), [H-002](/en/04-hypotheses/h-002/) and [EXP-001](/en/05-experiments/exp-001/). The [evidence matrix](/en/06-evidence/matrix/) records the limits; the [semantic guideline area](/en/07-guidelines/semantics-dom/) contains an unapproved candidate.
+- **Document structure:** [PAPER-002](/en/03-notes/paper-notes/simpdom/) and [PAPER-003](/en/03-notes/paper-notes/dom-lm/) provide indirect context for active [H-001](/en/04-hypotheses/h-001/) and [EXP-001](/en/05-experiments/exp-001/), and planned [H-002](/en/04-hypotheses/h-002/). The [evidence matrix](/en/06-evidence/matrix/) records the limits; the [semantic guideline area](/en/07-guidelines/semantics-dom/) contains an unapproved candidate.
 - **Delivery and metadata:** proposed [H-003](/en/04-hypotheses/h-003/) / [EXP-002](/en/05-experiments/exp-002/) concern rendering; [H-004](/en/04-hypotheses/h-004/) / [EXP-003](/en/05-experiments/exp-003/) concern structured data. See the [rendering](/en/07-guidelines/rendering/) and [structured data](/en/07-guidelines/structured-data/) guideline areas, not approved recommendations.
 - **Content organization:** proposed [H-005](/en/04-hypotheses/h-005/) and [H-006](/en/04-hypotheses/h-006/) connect to [EXP-004](/en/05-experiments/exp-004/) and the [content architecture guideline area](/en/07-guidelines/content-architecture/). The [architecture observations](/en/03-notes/architecture-observations/) are notes, not findings.
 

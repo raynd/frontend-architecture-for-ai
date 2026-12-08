@@ -35,10 +35,17 @@ HTML and the browser DOM expose element, nesting, ordering, link and table relat
 
 ## Supporting literature
 
-- **Indirect model evidence:** [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) report that learned models use DOM context or tree signals for selected benchmark tasks. They do not compare whole legacy and modern website architectures, nor establish general-purpose extraction gains from a frontend change.
-- **Indirect downstream representation evidence:** [PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) compares selected representations and processing choices in a particular RAG setting. It does not test a website architecture intervention.
+Existing research provides relevant foundations for investigating how HTML document structure influences machine processing and content understanding.
 
-These studies motivate measuring structure and downstream processing; none confirms H-001.
+- **DOM structure and learned representations:** [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) demonstrate that DOM context, tree structure and structural signals can contribute to model performance on selected tasks. This supports the relevance of investigating HTML architecture as a factor in AI-oriented content processing.
+
+- **HTML representation and downstream processing:** [PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) investigates how HTML representations and processing strategies affect information handling in a specific RAG setting. Its findings provide useful context for examining how document structure and representation influence downstream content processing.
+
+These studies establish relevant connections between document structure, machine processing and information representation. However, they do not directly answer the broader research question of how different website architectures affect content extraction, signal-to-noise ratio, entity and relationship preservation, or downstream content understanding.
+
+**H-001 addresses this broader question through a series of complementary experiments.** EXP-001 is an initial applied comparison between legacy and modern HTML architectures using paired website pages, subject to content-parity verification; it has not yet been executed. Future experiments could investigate additional websites, structural variations and processing conditions to test whether any observed effects are consistent, identify influential factors and refine the hypothesis.
+
+The literature therefore provides the theoretical and methodological starting point, while the experiments are intended to generate direct evidence for evaluating H-001. The hypothesis remains open and may be refined or rejected as evidence accumulates.
 
 ## Existing evidence
 

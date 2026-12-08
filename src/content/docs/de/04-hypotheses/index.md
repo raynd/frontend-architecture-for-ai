@@ -14,4 +14,4 @@ description: Vorläufige Hypothesen und ihr Status.
 | H-005 | Content-Architektur und RAG-Chunking                  | Geplant | [EXP-004](/de/05-experiments/exp-004/)                                                                |
 | H-006 | Dokumentstruktur und Retrieval-Qualität               | Geplant | [EXP-004](/de/05-experiments/exp-004/)                                                                |
 
-Für neue Einträge die [Vorlage für Leitlinien](/de/07-guidelines/templates/guideline/) als Orientierung für Fragen, Vorhersagen, Evidenz, Alternativerklärungen, Validierung und Verknüpfungen verwenden.
+[H-001](/de/04-hypotheses/h-001/) dient als Beispiel für einen Hypotheseneintrag mit Frage, Vorhersage, Evidenz, Alternativerklärungen, Validierung und Verknüpfungen.

@@ -3,7 +3,7 @@ title: Forschungsziele
 description: Ziele, die die Untersuchung leiten.
 ---
 
-1. Untersuchen, wie semantisches HTML im Vergleich zu generischen DOM-Strukturen mit Inhaltsextraktion und Interpretation zusammenhängt.
+1. Untersuchen, wie zusammengesetzte HTML-Architektur mit Extraktionsqualität, Relevanz/Rauschen, Erhalt von Struktur und Entitätsbeziehungen sowie nachgelagertem Inhaltsverständnis zusammenhängt.
 2. CSR, SSR und SSG hinsichtlich der Verfügbarkeit relevanter Inhalte sowie beobachtetem Crawler- und Retrieval-Verhalten vergleichen.
 3. Prüfen, ob strukturierte Daten einen messbaren zusätzlichen Nutzen für Entitäten oder Antworten bieten, wenn dieselben Fakten sichtbar im HTML stehen.
 4. Untersuchen, wie die Organisation von Quellinhalten mit nachgelagertem Parsing, Segmentierung, Chunking und Retrieval zusammenhängt.

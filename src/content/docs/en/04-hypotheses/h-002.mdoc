@@ -1,9 +1,9 @@
 ---
 title: H-002 — DOM Hierarchy and Content Extraction
-description: Proposed hypothesis about hierarchy, boundaries, and extraction.
+description: Planned hypothesis about hierarchy, boundaries, and extraction.
 ---
 
-{% research-status value="Proposed" /%} {% evidence level="D" /%}
+{% research-status value="Planned" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
@@ -23,7 +23,7 @@ DOM parent-child relationships and heading placement are inspectable structure. 
 
 ## Supporting literature and existing evidence
 
-Adjacent empirical context: [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) report that learned models can exploit DOM neighborhood, markup, or tree-position signals for specific benchmark tasks. They do not test a frontend hierarchy intervention or general-purpose extraction. This is indirect, not confirmatory evidence; H-002 remains Proposed at level D.
+Adjacent empirical context: [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) report that learned models can exploit DOM neighborhood, markup, or tree-position signals for specific benchmark tasks. They do not test a frontend hierarchy intervention or general-purpose extraction. This is indirect, not confirmatory evidence; H-002 remains Planned at level D.
 
 ## Expected outcome
 
@@ -35,9 +35,9 @@ Text order, heading wording, parser heuristics, chunking policy, or model behavi
 
 ## Validation approach
 
-Operationalize hierarchy variants and annotation criteria in [EXP-001](/en/05-experiments/exp-001/) and [EXP-004](/en/05-experiments/exp-004/). Keep text constant and compare structure-specific outcomes.
+H-002 remains a distinct, Planned hypothesis. [EXP-001](/en/05-experiments/exp-001/) records hierarchy and section-association outcomes within a composite architecture comparison, but cannot independently identify a hierarchy effect. A future controlled contrast must operationalize hierarchy variants and annotation criteria while holding content constant; [EXP-004](/en/05-experiments/exp-004/) separately concerns segmentation and retrieval.
 
 ## Related experiments and findings
 
-- Proposed: EXP-001 and EXP-004.
+- Planned: EXP-004. EXP-001 is active for H-001; its structural outcomes are related but do not independently validate H-002.
 - Findings: none recorded.

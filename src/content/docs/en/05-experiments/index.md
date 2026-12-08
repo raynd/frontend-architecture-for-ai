@@ -3,17 +3,17 @@ title: Experiments
 description: Proposed study designs, shared resources, and result records.
 ---
 
-All five registered experiments are **Proposed**, not completed. No results, interpretation, or conclusions are recorded.
+**EXP-001 is Active** and being prepared for execution; it has **not been executed**. **EXP-002–EXP-005 are Planned**. No experiment results, interpretations, or conclusions are recorded.
 
-| ID      | Title                                           | Core comparison                                                                                          | Hypothesis links                     | Status   |
-| ------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------ | -------- |
-| EXP-001 | HTML Structure                                  | Matched generic vs. semantic elements; exploratory arms separate                                         | H-001, H-002                         | Proposed |
-| EXP-002 | Rendering Strategy                              | CSR, SSR, SSG                                                                                            | H-003                                | Proposed |
-| EXP-003 | Structured Data                                 | Visible HTML and JSON-LD variants                                                                        | H-004                                | Proposed |
-| EXP-004 | Content Architecture                            | Source structure, then retrieval under frozen downstream settings                                        | H-005, H-006                         | Proposed |
-| EXP-005 | Legacy vs. Modern Content Extraction Case Study | One approved Swiss Life page vs. content-equivalent modern reconstruction; extraction and structure only | H-001, H-002 (related; not isolated) | Proposed |
+| ID      | Title                                           | Core comparison                                                                                                         | Hypothesis links                     | Status  |
+| ------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------- |
+| EXP-001 | Legacy vs. Modern HTML Architecture             | Five paired local pages; composite architecture, extraction, structure/entity preservation and controlled comprehension | H-001; H-002 related, not isolated   | Active  |
+| EXP-002 | Rendering Strategy                              | CSR, SSR, SSG                                                                                                           | H-003                                | Planned |
+| EXP-003 | Structured Data                                 | Visible HTML and JSON-LD variants                                                                                       | H-004                                | Planned |
+| EXP-004 | Content Architecture                            | Source structure, then retrieval under frozen downstream settings                                                       | H-005, H-006                         | Planned |
+| EXP-005 | Legacy vs. Modern Content Extraction Case Study | One approved Swiss Life page; composite comparison, extraction and structure only                                       | H-001, H-002 (related; not isolated) | Planned |
 
-EXP-005 is a one-page, bundled architecture comparison, not a test of semantic HTML alone. Its source URL, modern reconstruction, and toolchain await researcher/client approval. No page content has been captured and no experiment has been run.
+EXP-005 remains a separate one-page, bundled architecture case study; it is not a test of semantic HTML alone. Its source URL, modern reconstruction, and toolchain await researcher/client approval. No page content has been captured and no experiment has been run.
 
 ## Shared design records
 

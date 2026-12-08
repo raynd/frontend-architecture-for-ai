@@ -1,50 +1,70 @@
 ---
-title: H-001 — Semantic HTML vs. Generic DOM
-description: Proposed hypothesis about semantic markup and extraction outcomes.
+title: H-001 — HTML Architecture and AI Content Processing
+description: Active, evidence-level-D hypothesis about composite HTML architecture and downstream content processing.
 ---
 
-{% research-status value="Proposed" /%} {% evidence level="D" /%}
+{% research-status value="Active" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
-**H-001 — Semantic HTML vs. Generic DOM structures**
+**H-001 — HTML Architecture and AI Content Processing**
+
+**Status:** Active means this hypothesis is being developed and prepared for testing. It is not confirmed, and its experiment has not been executed. **Evidence level: D** (hypothesis/unverified); the level is unchanged.
 
 ## Research question
 
-How does semantic HTML influence the extraction and interpretation of web content compared to generic DOM structures?
+How does the architecture of HTML documents influence extraction quality, signal-to-noise, preservation of entities and relationships, and downstream understanding of web content by AI-oriented processing systems?
 
 ## Hypothesis statement
 
-For equivalent content and presentation, semantic HTML5 may improve the accuracy of content extraction or structural interpretation compared with generic `div`-based markup.
+For equivalent underlying content, a modern, semantically meaningful and structurally clear HTML architecture may improve downstream content-processing quality compared with a legacy architecture characterized by excessive DOM nesting, generic containers, duplicated content and structural noise. Potential improvements include more accurate and complete extraction, a higher proportion of relevant information, better preservation of document structure and section context, better identification and preservation of entities, attributes and relationships, and better downstream interpretation.
+
+This is a testable, directional hypothesis, not an established result. “Modern” and “legacy” refer to the measured implementations in the protocol, not universal architecture categories.
+
+## Scope and conceptual boundaries
+
+The comparison concerns the **composite HTML architecture**, including potentially DOM depth and nesting, generic and semantic elements, grouping and section boundaries, heading hierarchy, text order and placement, duplicate content, navigation/boilerplate, accessibility-related semantics and attributes, and preservation of tables, lists and links.
+
+These characteristics may vary together. Unless a separate controlled contrast isolates one characteristic, an observed difference cannot be attributed to semantic HTML, DOM depth, wrappers or any single feature. “Relevant signal” and “noise” depend on a predeclared page purpose and task: legal notices, disclaimers, conditions, navigation or supporting content are not automatically irrelevant.
+
+This hypothesis addresses the measured local extraction and comprehension pipelines in [EXP-001](/en/05-experiments/exp-001/). It does not assert how commercial providers privately crawl, parse, index, retrieve or generate answers. Extraction and comprehension are distinct from RAG retrieval, ranking, citations and AI visibility.
 
 ## Theoretical background
 
-HTML elements can express document roles and relationships in addition to containing text. Whether a target extractor or generative retrieval pipeline uses those signals, and whether they change outcomes, is an empirical question.
+HTML and the browser DOM expose element, nesting, ordering, link and table relationships. An extractor may preserve, transform or discard these signals. A downstream language model can interpret only the representation and context it receives; its performance may depend on both extraction and its own model behavior. These are plausible mechanisms, not proof that one architecture improves outcomes.
 
 ## Supporting literature
 
-Adjacent but indirect: [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) show task-specific learned models using DOM context, tags, or tree signals. Neither compares semantic HTML5 with equivalent generic `div` markup. They do not confirm this hypothesis; its status remains Proposed with evidence level D.
+- **Indirect model evidence:** [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) report that learned models use DOM context or tree signals for selected benchmark tasks. They do not compare whole legacy and modern website architectures, nor establish general-purpose extraction gains from a frontend change.
+- **Indirect downstream representation evidence:** [PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) compares selected representations and processing choices in a particular RAG setting. It does not test a website architecture intervention.
+
+These studies motivate measuring structure and downstream processing; none confirms H-001.
 
 ## Existing evidence
 
-No direct evidence for this hypothesis is recorded. The adjacent appraisals above are not tests of its semantic-HTML comparison; this remains a testable proposal, not a finding.
+No direct, project-collected comparison for H-001 is recorded. The literature is indirect, with limits documented in the linked appraisals and [evidence matrix](/en/06-evidence/matrix/). Evidence level remains **D**. No finding is registered.
 
-## Expected outcome
+## Expected outcomes
 
-If supported in the tested setup, semantic variants will score better on predeclared extraction and structural interpretation measures than the content-equivalent generic variant.
+If the hypothesis is supported within the tested setup, the modern variant may show higher content extraction precision/recall/F1 and completeness, lower irrelevant/duplicate/boilerplate shares with higher relevant-content proportion, stronger structural and section-context preservation, more accurate entity/attribute/relationship extraction, and better answers to the controlled comprehension questions. Outcomes are evaluated separately by stage; no one metric or favorable result is presumed.
 
-## Alternative explanations and potential counterarguments
+## Alternative explanations and counterarguments
 
-- Extractors may rely primarily on text, accessibility trees, learned parsing, or other signals.
-- HTML semantics may not be retained by downstream parsers.
-- Differences may result from DOM size, nesting, text order, styling, or accessibility attributes rather than element semantics.
-- A measured extraction gain may not transfer to retrieval or generated answers.
+- The modern reconstruction may change the content itself; parity must be checked before interpreting architecture differences.
+- Extractor rules, text order, styling/visibility, scripts, metadata, links, hosting, DOM differences or tool settings—not a single semantic feature—may explain results.
+- Extractors may flatten or ignore markup; a larger or differently organized DOM may help a particular parser but hurt another.
+- Noise classifications and entity/relationship annotations involve task definitions and reviewer judgment.
+- Comprehension results depend on the selected model, prompt, context budget, question set and run variability.
+- Five page pairs and selected tools do not represent the public web or commercial AI-provider pipelines.
+- Better extraction or comprehension does not establish improved RAG retrieval, answer quality in production, ranking, citation or visibility.
 
 ## Validation approach
 
-Use the content-equivalent variants in [EXP-001](/en/05-experiments/exp-001/), predefine annotations and metrics, repeat runs where applicable, and report each pipeline stage separately.
+The primary validation study is [EXP-001 — Legacy vs. Modern HTML Architecture: Content Extraction and Semantic Understanding](/en/05-experiments/exp-001/), currently **Active** and **not executed**. It compares five paired local page examples as a composite architecture contrast, after manual content-parity review and ground-truth annotation. The study separates extraction, signal/noise, structural preservation, entity/relationship extraction and controlled downstream comprehension. A failure at one stage is retained and reported rather than silently attributed to a later stage.
 
 ## Related experiments and findings
 
-- Proposed: [EXP-001 — HTML Structure](/en/05-experiments/exp-001/)
-- Findings: none recorded.
+- **Active validation design, not results:** [EXP-001](/en/05-experiments/exp-001/).
+- [EXP-005](/en/05-experiments/exp-005/) is a separate proposed, single-page Swiss Life case study. It overlaps in the composite legacy/modern theme, but its intended scope is extraction and structure only; it is not an independent replication or isolated-factor test.
+- [EXP-004](/en/05-experiments/exp-004/) separately concerns source structure, segmentation/chunking and retrieval. It does not substitute for EXP-001's extraction/comprehension comparison.
+- **Findings:** none recorded.

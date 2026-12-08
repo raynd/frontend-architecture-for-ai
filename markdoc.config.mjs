@@ -152,7 +152,15 @@ export default defineMarkdocConfig({
         value: {
           type: String,
           required: true,
-          enum: ['Proposed', 'Under Investigation', 'Supported', 'Rejected', 'Inconclusive'],
+          enum: [
+            'Proposed',
+            'Planned',
+            'Active',
+            'Under Investigation',
+            'Supported',
+            'Rejected',
+            'Inconclusive',
+          ],
         },
         label: { type: String },
       },

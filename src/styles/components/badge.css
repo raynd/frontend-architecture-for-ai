@@ -30,9 +30,15 @@
   }
 
   .evidence-d,
-  .status-proposed {
+  .status-proposed,
+  .status-planned {
     color: var(--research-badge-neutral-fg);
     background: var(--research-badge-neutral-bg);
+  }
+
+  .status-active {
+    color: var(--research-badge-caution-fg);
+    background: var(--research-badge-caution-bg);
   }
 
   .status-rejected {

@@ -7,3 +7,6 @@ dist/
 
 # Local EXP-005 source captures; do not commit website content.
 /subject-of-research-exp-005/
+
+# Local research material.
+/research_resources/

@@ -6,6 +6,18 @@ Summary of changes since project initialization.
 
 ---
 
+## Web scraping terminology — 2026-12-08
+
+- Introduced web scraping as a practical acquisition and processing context in the bilingual research introduction, methodology, H-001, EXP-001, acquisition and literature notes, and provisional semantic-structure guideline. Added aligned glossary entries distinguishing scraping, fetching, information extraction, semantic extraction and AI comprehension from crawling, parsing and content extraction.
+- Retained the existing research questions, experiment scope and statuses, H-001 evidence level D, and literature limitations. No experiment was executed, new finding created, or recommendation approved.
+- Validation: `pnpm run validate` passed (171 built pages; sitemap skipped without `SITE_URL`). A built-site check resolved 19,549 internal anchor links and fragments across 172 HTML files and verified the requested glossary terms in both locales.
+
+## EXP-001 harness preparation — 2026-12-08
+
+- Expanded the previously unspecified five-pair scope to the six corresponding local routes with researcher approval; both sites returned HTTP 200 for each route. Approved the modern endpoint on port 3100 rather than the originally documented port 3001. Route correspondence does not establish content parity.
+- Added the pair manifest, preliminary structural measurement tool and synthetic tests; installed an isolated local Python environment and browser. Added a project-local Python testing skill. Acquisition, extraction, semantic analysis, comprehension and evaluation remain unimplemented; no experiment was run and no research findings were produced.
+- Documented the proposed harness phases, provenance and scoring contracts, review gates and unresolved decisions in both EXP-001 records; synchronized related bilingual references, READMEs and project map. Existing research IDs, statuses and evidence levels remain unchanged.
+
 ## Active HTML architecture research — 2026-12-08
 
 - Merged [PR #2](https://github.com/raynd/frontend-architecture-for-ai/pull/2), including an expanded README research overview and synchronized English/German research records and indexes.

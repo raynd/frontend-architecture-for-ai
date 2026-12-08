@@ -13,6 +13,8 @@ description: Geplanter Ein-Seiten-Vergleich einer Legacy-Seite von Swiss Life mi
 
 Vorbereitung einer begrenzten, reproduzierbaren Fallstudie: Eine freigegebene bestehende Swiss-Life-Seite (Variante A) wird mit einer modernen Rekonstruktion derselben Seite und desselben Inhalts (Variante B) verglichen. Ziele sind die Messung von Extraktions- und Strukturunterschieden sowie eine lehrbare Fallstudie. Das Design ist neutral und nimmt nicht an, dass Variante B besser abschneidet.
 
+Web Scraping bildet einen Anwendungskontext für den vorgeschlagenen Inhaltsextraktionsvergleich; die Fallstudie bewertet nicht das gesamte Spektrum von Scraper-, Suchmaschinen- oder KI-Agentenabläufen.
+
 Die folgenden Fragen gehören zu EXP-005; ihre Nummerierung ist lokal und nicht mit den projektweiten RQ1–RQ5 gleichzusetzen. Die Fallstudie kann zur späteren Evidenzsynthese beitragen, prüft diese umfassenderen Fragen jedoch nicht direkt. Eine Eins-zu-eins-Zuordnung wird nicht behauptet.
 
 1. **EXP-005-RQ1:** Verringert die moderne Implementierung die DOM-Komplexität einschließlich unnötiger Wrapper?
@@ -27,7 +29,7 @@ Die Fallstudie untersucht in einem analytischen Projektmodell den Pfad von der F
 ## Zugehörige Hypothesen und Experimente
 
 - [H-001 — HTML-Architektur und KI-gestützte Inhaltsverarbeitung](/de/04-hypotheses/h-001/) und [H-002 — DOM-Hierarchie und Inhaltsextraktion](/de/04-hypotheses/h-002/) sind thematisch verwandt. Dieses Experiment isoliert jedoch **keine** der Hypothesen: Variante B verändert mehrere Architekturmerkmale gleichzeitig.
-- [EXP-001 — Legacy- vs. moderne HTML-Architektur](/de/05-experiments/exp-001/) vergleicht ebenfalls zusammengesetzte Architekturvarianten, jedoch über fünf bereitgestellte lokale Seitenpaare und mit einer kontrollierten Verständnisstufe. EXP-005 bleibt eine separate Ein-Seiten-Fallstudie mit eigens freigegebener Live-Quellseite und Rekonstruktion; sie misst nur Extraktion und Struktur. Bei einer Seitenüberschneidung die gemeinsame Quelle dokumentieren und die Fälle nicht als unabhängige Replikationen werten. Keines der Experimente isoliert semantisches HTML oder ein anderes Einzelmerkmal.
+- [EXP-001 — Legacy- vs. moderne HTML-Architektur](/de/05-experiments/exp-001/) vergleicht ebenfalls zusammengesetzte Architekturvarianten, jedoch über sechs bereitgestellte lokale Seitenpaare und mit einer kontrollierten Verständnisstufe. EXP-005 bleibt eine separate Ein-Seiten-Fallstudie mit eigens freigegebener Live-Quellseite und Rekonstruktion; sie misst nur Extraktion und Struktur. Bei einer Seitenüberschneidung die gemeinsame Quelle dokumentieren und die Fälle nicht als unabhängige Replikationen werten. Keines der Experimente isoliert semantisches HTML oder ein anderes Einzelmerkmal.
 - [EXP-004 — Content-Architektur](/de/05-experiments/exp-004/) untersucht Quellstruktur und nachgelagertes Chunking/Retrieval, das diese Fallstudie nicht misst.
 - [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) zeigen aufgabenspezifische gelernte Modelle, die DOM-Kontext oder Baumsignale verwenden; keines testet einen Frontend-Eingriff oder allgemeine Extraktion. Sie motivieren die Messung von Struktur, nicht einen angenommenen Vorteil.
 - Die [Einordnung des Benchmark-Vorschlags](/de/03-notes/technical-notes/#2026-12-03--einordnung-eines-vorgeschlagenen-html-extraktionsbenchmarks) behandelt optionale Messungen und Folgeideen, ohne dieses Protokoll zu ändern.

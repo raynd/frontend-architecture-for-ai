@@ -1,6 +1,6 @@
 ---
 title: EXP-001 — Legacy vs. Modern HTML Architecture
-description: Active, unexecuted five-page-pair comparison of extraction and controlled content comprehension.
+description: Active, unexecuted six-page-pair comparison of extraction and controlled content comprehension.
 ---
 
 {% research-status value="Active" /%}
@@ -17,6 +17,8 @@ Compare legacy and modern HTML architectures using equivalent web content and ev
 
 **Research question:** Does a modern, semantically meaningful and structurally clear HTML architecture improve content extraction quality, reduce irrelevant-content/noise measures, preserve entities and relationships more accurately, and enable better downstream understanding than a legacy HTML architecture?
 
+Web scraping is a practical context for this comparison, not a standalone speed or extraction-library benchmark. The planned harness separates bounded discovery/crawling and fetching, DOM structure, content extraction, entities and attributes, directed relationships, applicable ESG information, and controlled AI comprehension. These are distinct stages or observations; ESG coverage depends on the source, and none has yet been evaluated. The objective is to assess the quality and usability of recovered information, not merely successful HTML delivery.
+
 ## Related hypotheses
 
 - **Primary:** [H-001 — HTML Architecture and AI Content Processing](/en/04-hypotheses/h-001/), Active, evidence level D.
@@ -24,16 +26,16 @@ Compare legacy and modern HTML architectures using equivalent web content and ev
 
 ## Experimental material and design
 
-The researcher has prepared five page/content examples originating from `swisslife.ch`, paired between:
+The researcher supplied six corresponding local page routes originating from `swisslife.ch`, paired between:
 
 - **A — Legacy:** `research_resources/aem-geo-analysis/legacy` (the supplied legacy local site; configured host `http://localhost:3000`).
 - **B — Modern:** `research_resources/aem-geo-analysis/modern` (the AI-assisted reconstruction with a flatter, cleaner HTML architecture; configured host `http://localhost:3001`).
 
 The configured hosts and local resources are experimental inputs, not evidence that a server is running or that any page has been captured or evaluated. The files are researcher-supplied local material; they are not modified by this documentation update.
 
-Pair each of the five legacy examples with its corresponding modern version. **Content identity is not assumed.** Before extraction, verify and document page purpose, language, facts, wording, headings and order, lists, tables, links, metadata, visible/dynamic content and page-specific scope. Create a manually reviewed reference (ground truth) for each pair. If parity is incomplete, record differences and either exclude affected items from a defined primary comparison or score the changed content explicitly; do not silently treat unequal content as an architecture effect.
+The six selected routes are recorded in `experiments/exp-001/pairs.json`; the legacy preparation mapping and modern route list identify corresponding paths. Their presence does not establish content parity. **Content identity is not assumed.** Before extraction, verify and document page purpose, language, facts, wording, headings and order, lists, tables, links, metadata, visible/dynamic content and page-specific scope. Create a manually reviewed reference (ground truth) for each pair. If parity is incomplete, record differences and either exclude affected items from a defined primary comparison or score the changed content explicitly; do not silently treat unequal content as an architecture effect.
 
-**Design and estimand:** A paired, descriptive comparison of the whole supplied legacy versus modern implementation across five page pairs and named local processing systems. The treatment is a **composite architecture change**, not one isolated HTML characteristic. The page pair is the primary content unit; extractor outputs, blocks, entities, questions and repeated runs are nested observations, not independent page replications. Report paired page-level and per-system results; five pairs do not justify broad population claims.
+**Design and estimand:** A paired, descriptive comparison of the whole supplied legacy versus modern implementation across six page pairs and named local processing systems. The treatment is a **composite architecture change**, not one isolated HTML characteristic. The page pair is the primary content unit; extractor outputs, blocks, entities, questions and repeated runs are nested observations, not independent page replications. Report paired page-level and per-system results; six pairs do not justify broad population claims.
 
 Potentially co-varying characteristics include DOM size/depth, generic-container count, semantic elements, wrapper sequences, content grouping, section boundaries, heading hierarchy, text order/placement, duplicated content, navigation/boilerplate, accessibility-related semantics/attributes, and preservation of tables, lists and links. Do not infer the causal contribution of an individual characteristic without a separate controlled contrast.
 
@@ -89,7 +91,43 @@ This tests comprehension of supplied extracted content under controlled conditio
 
 For each page pair, control or record: page pairing; content/fact differences; response HTML and rendered DOM; capture timestamp and response status/headers; visibility and dynamically loaded content; language and page state; metadata and links; extraction inputs and normalization; extractor/model versions and configurations; question set and context budget; evaluation criteria; run order/repetitions; errors, exclusions and protocol deviations.
 
-Use the same capture conditions and processing configuration across A/B wherever feasible. Preserve input/output checksums and intermediate representations. No local host has been started, page request made, content captured, extraction run or data collected as part of this documentation task.
+Use the same capture conditions and processing configuration across A/B wherever feasible. Preserve input/output checksums and intermediate representations.
+
+## Harness implementation plan
+
+This is a **development plan**, not a record of experimental execution. It operationalizes the evaluation dimensions above without changing the paired, composite-architecture estimand. The researcher approved all six routes and the modern port 3100; the original plan used five unspecified pairs and port 3001. Further choices below remain proposals until recorded and approved before comparative runs.
+
+### Current implementation and boundaries
+
+`experiments/exp-001/pairs.json` defines the six pair IDs and shared routes. `dom_metrics.py` describes a saved HTML file with Beautiful Soup's `html.parser`; its synthetic tests do not establish browser-DOM behavior or extraction quality. A local Python environment and Chromium were installed for preparation; exact local versions are recorded in the ignored `research_resources/exp-001/environment.json` and `installed-requirements.txt`. These records are not a portable, version-controlled dependency specification. Other stages below are not implemented or executed.
+
+Keep harness code, schemas, tests and non-sensitive configuration in `experiments/exp-001/`; keep source material, captured pages, annotations, model outputs and run logs in ignored `research_resources/exp-001/`. Do not modify either website implementation, commit source content or send it to an external service. The harness must not start or stop the supplied servers. Confirm availability at run time, allow only the approved local origins and six routes, and use unique run directories without overwriting existing artifacts.
+
+### Development phases and acceptance gates
+
+| Phase                                | Implementation work                                                                                                                                                                                                                                                                                                                                                                                                                   | Gate before advancing                                                                                                                                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 — Run configuration and provenance | Validate pair IDs, URLs, origins, tool configuration and output paths; create a unique run manifest with timestamps, versions, inputs, hashes and stage status. Make missing configuration and failed stages explicit.                                                                                                                                                                                                                | Synthetic tests reject unapproved origins, duplicate IDs and existing run paths; manifests record failures without reporting success.                                                                                                      |
+| 2 — Bounded acquisition              | Implement direct HTTP and on-demand URL retrieval; inspect robots rules, sitemap and internal links within the approved scope. Save requested/final URLs, redirects, status, headers, response bytes and timestamps. Add Playwright capture with fixed browser, viewport, JavaScript, wait condition, consent state and timeout; block external requests and log blocked or failed resources.                                         | Tests cover redirects, errors, robots and scope enforcement. Raw HTTP and rendered DOM remain separate; unavailable pages or discovery resources are reported, not silently skipped.                                                       |
+| 3 — Parity and reference data        | Provide reviewable per-variant source blocks and an annotation format for purpose, language, facts, headings/order, lists, tables, links, metadata and visible/dynamic content. Capture shared versus variant-specific content, missing or inaccessible material, reviewer decisions and provenance.                                                                                                                                  | A human reviews and adjudicates each pair; version and freeze the reference and document comparable subsets and exclusions before study extraction.                                                                                        |
+| 4 — Structure and extraction         | Extend structural measurement for initial HTML and browser DOM, retaining parser/browser differences. Add separately configured Trafilatura, Crawl4AI and readability-lxml adapters; run on identical captured inputs where supported and document deviations, failures and output formats.                                                                                                                                           | Synthetic fixtures cover structure, malformed HTML and adapter failures; an adapter demonstrates its input identity and output provenance. Tool settings are frozen before comparative extraction.                                         |
+| 5 — Semantic and ESG representation  | Define versioned records for blocks, sections, entities, attributes, directed relationships and ESG claims, each linked to a source location when recoverable; label explicit versus inferred statements and unavailable provenance. Propose the 2023 ESRS topic families and ESRS 2 cross-cutting disclosures as a research vocabulary, with `other`, `uncertain` and `not applicable`; keep any GRI mapping separate and versioned. | Human-reviewed annotation and taxonomy rules distinguish not stated, inaccessible and unknown. Tests cover attribution, direction, time, scope, units, qualifications and unsupported claims; no invented values or implicit ESG coverage. |
+| 6 — Comprehension and scoring        | Implement a fixed local-model interface and a versioned question/rubric set; record model, prompt, parameters, context budget, truncation and outputs. Score extraction, semantics, ESG and answers against reviewed reference data with explicit matches and denominators.                                                                                                                                                           | Reviewers approve questions and scoring before comparative runs; one-to-one matching, duplicates, zero denominators, abstention and unsupported claims are tested. No model or reviewer has yet been selected.                             |
+| 7 — Controlled execution and report  | Freeze protocol, configurations, selected primary outcomes and failure/exclusion policy; run the selected conditions for all six pairs and preserve artifacts, errors and deviations. Report paired page-level and per-system results with denominators and limitations.                                                                                                                                                              | The report distinguishes measurements from interpretation, separates failures by stage and makes no causal claim for an individual HTML feature or undisclosed provider behavior.                                                          |
+
+### Artifact and scoring contracts
+
+Each proposed artifact records `run_id`, `pair_id`, variant, requested and final URL, stage, input kind, input/output SHA-256, timestamp, configuration and tool versions. Source-derived items additionally retain page and section/block or source span where available; provenance lost during transformation is marked unavailable rather than reconstructed as fact. A run directory should separate raw responses, rendered DOM, structural measurements, extractor outputs, annotations, semantic records, answers, scores and logs.
+
+For entities, attributes and directed relationships, use separately reported precision, recall and F1 against adjudicated one-to-one matches. Record true/false positives and false negatives, exclusions and unknowns; an undefined denominator is `N/A`, not zero. Score structural associations separately from semantic extraction. ESG records include topic, entity, claim class, metric/value/unit, baseline, target/year, reporting period, scope, evidence and qualifications where stated. A commitment is not an achieved result; absence in the source is not an extraction failure. The [2023 ESRS set](https://knowledgehub.efrag.org/historical-documents/7) is a proposed coding source, not a finding of legal applicability or compliance.
+
+Distinguish source information that is absent, unavailable during acquisition, lost by extraction, misinterpreted by semantic processing, or available but unused by the answer model; record `unknown` when the stage of loss cannot be established. Correct abstention is evaluated against reviewed unanswerable questions, not against missing captures. Report each pair rather than treating nodes, facts, questions or repeated runs as independent pages.
+
+### Verification and unresolved decisions
+
+Test offline with synthetic fixtures first, including scope restrictions, parser edge cases, artifact lineage, adapter failures and scoring. An explicitly labeled non-confirmatory pilot may inform configuration; freeze outcomes, annotation rules and failure handling before the comparative run. Reproduction commands, actual package/browser versions and exact model settings must be recorded with each completed run, not inferred from the preparation environment.
+
+Still needed: approved annotation ownership and review, parity decisions, exact tool settings, primary outcomes and matching rules, model and question set, taxonomy adoption, and data-retention policy. The existing ignored environment snapshot is local to this working copy; a fresh installation needs an approved, reproducible dependency specification before claiming portability. The experiment has no results until the relevant stages are actually executed and reviewed.
 
 ## Candidate tools (not selected)
 
@@ -103,7 +141,7 @@ Capture libraries, parsers, extraction tools, LLMs, RAG orchestration and evalua
 
 ## Analysis and interpretation
 
-After a non-confirmatory feasibility pilot, but before confirmatory comparisons, select and freeze primary outcomes, scoring adapters, annotation rules, analysis unit and missing/failure handling. Report metrics by dimension, page pair, tool, input stage and run, including denominators and uncertainty where estimable. Treat the five pairs as a small comparative case study; repeated outputs do not increase the number of independent pages. Do not create a composite “AI readiness” score.
+After a non-confirmatory feasibility pilot, but before confirmatory comparisons, select and freeze primary outcomes, scoring adapters, annotation rules, analysis unit and missing/failure handling. Report metrics by dimension, page pair, tool, input stage and run, including denominators and uncertainty where estimable. Treat the six pairs as a small comparative case study; repeated outputs do not increase the number of independent pages. Do not create a composite “AI readiness” score.
 
 An observed difference would describe these variants and selected tools. Because architecture characteristics co-vary, the comparison cannot show that semantic HTML alone, shallower DOM, fewer wrappers or any other individual feature caused it. It also cannot establish commercial-provider behavior.
 
@@ -112,15 +150,17 @@ An observed difference would describe these variants and selected tools. Because
 - **H-001:** primary hypothesis for this composite architecture comparison.
 - **H-002:** related structural question, but not separately identified by this experiment.
 - **EXP-004:** separate downstream research on source organization, segmentation/chunking and retrieval. EXP-001 comprehension does not test retrieval; do not conflate their outcomes.
-- **EXP-005:** retain as a separate proposed, single-page Swiss Life case study using a specifically approved live source page and a corresponding modern reconstruction. EXP-005 measures extraction/structure and stops before comprehension, retrieval or generation. EXP-001 uses five supplied local pairs and includes controlled comprehension. Both involve composite architecture contrasts; if source pages overlap, document that dependence rather than treating the experiments as independent replications. Neither isolates a single HTML feature.
+- **EXP-005:** retain as a separate proposed, single-page Swiss Life case study using a specifically approved live source page and a corresponding modern reconstruction. EXP-005 measures extraction/structure and stops before comprehension, retrieval or generation. EXP-001 uses six supplied local pairs and includes controlled comprehension. Both involve composite architecture contrasts; if source pages overlap, document that dependence rather than treating the experiments as independent replications. Neither isolates a single HTML feature.
 
 ## Results, status and limitations
 
-**Active; not yet executed. No experimental results are available, and no conclusions may be drawn.** The five page pairs, content parity, ground-truth annotations, tool versions, model, prompts, metrics and analysis plan remain to be verified or selected. This documentation update does not implement tools or modify source fixtures.
+**Active; not yet executed. No experimental results are available, and no conclusions may be drawn.** Content parity, ground-truth annotations, model, prompts, metrics and analysis plan remain to be verified or selected.
+
+**Preparation update:** The original five-pair plan did not identify its pairs. On 8 December 2026, the researcher approved expanding the scope to all six corresponding local routes; both local sites returned HTTP 200 for each route. The researcher also approved using the modern site on `http://localhost:3100` rather than the originally configured port 3001. A preliminary structural measurement tool and synthetic tests are available in `experiments/exp-001/`; these are not study results. Extraction and comparison require human-reviewed parity and ground truth.
 
 Limitations include:
 
-- Only five page pairs are currently supplied; this is a small comparative case study, not broadly generalizable evidence.
+- Six page pairs form a small comparative case study, not broadly generalizable evidence.
 - Content may differ between the source and AI-assisted reconstruction.
 - The architecture change is composite; individual features are not causally isolated.
 - Different extraction tools may interpret the same HTML differently.

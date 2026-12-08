@@ -13,6 +13,8 @@ Assess source quality and applicability by design-specific criteria; publication
 
 ## Empirical evaluation
 
+In this project, web scraping is a practical umbrella for automated collection and processing of website information. Discovery/crawling, individual fetching, HTML parsing, content extraction and semantic information extraction are distinct activities; a scraper may use only some of them. AI comprehension is a separate downstream evaluation. Search-engine and AI-agent workflows may also include indexing, retrieval and reasoning and need not follow a scraper's sequence. See the [glossary](/en/13-reference/glossary/#web-scraping).
+
 Model the causal path explicitly: frontend treatment → delivered response → rendered DOM → extraction/parsing → segmentation/chunking → retrieval → generated answer → citation. Record which transitions are directly observed. A downstream answer change cannot identify which hidden stage changed.
 
 For causal claims, compare matched content under a predeclared intervention and vary one factor at a time unless a factorial design is justified. Randomize run order and block comparisons by content/query and time where feasible. Treat pages, queries, repeated runs, and annotators as potentially clustered observations; do not count correlated outputs as independent samples. Distinguish controlled, locally observable pipelines from black-box external services. Capture raw outputs, environment metadata, run dates, and tool versions.

@@ -10,11 +10,13 @@ Evidence-based web and content architecture for the AI era.
 
 A local-first, bilingual (English/German) research workspace for investigating how frontend architecture relates to machine readability, content extraction, retrieval, answer quality, and citation behavior in generative search systems.
 
-**Project status:** Started on November 4, 2026. H-001 and EXP-001 are being prepared as the active research focus; other registered hypotheses and experiments are planned. No experiments have been executed, and the hypotheses and architecture guidelines remain provisional. The documentation site is bilingual; this repository uses one English README.
+**Project status:** Started on November 4, 2026. H-001 and EXP-001 are being prepared as the active research focus; other registered hypotheses and experiments are planned. No experiments have been executed, and the hypotheses and architecture guidelines remain provisional. The documentation site is bilingual; this README is primarily English.
 
 ## Motivation and scope
 
 Websites serve people and browsers, but their information can also be encountered by search crawlers, browser agents, parsers, extractors, indexes, retrieval and RAG systems, and AI-powered answer or discovery products. The central question is how website and content architecture decisions influence external systems' ability to discover, access, extract, interpret, structure, retrieve and represent information. The website controls only part of that chain; provider behavior and downstream effects require separate investigation.
+
+Web scraping is one practical context: automated systems obtain and process website information, then may extract content, entities and relationships for downstream AI comprehension. Frontend architecture may affect what those systems can recover and use, not merely whether they can download HTML. Scraping, search-engine processing and AI-agent workflows overlap but are not interchangeable; they may use different acquisition and processing paths.
 
 GEO, AEO, SEO, zero-click search and AI visibility are application domains or possible outcomes, not the entire technical scope. This workspace is intended for frontend and content architects, developers, information architects and researchers evaluating those relationships.
 
@@ -51,7 +53,11 @@ EXP-002–EXP-004 propose controlled contrasts; EXP-001 and EXP-005 compare bund
 
 ## Current research focus
 
-H-001 and EXP-001 investigate whether legacy and modern HTML architectures differ in extraction quality and completeness, signal-to-noise, preservation of entities, attributes and relationships, structural and contextual preservation, and downstream understanding of extracted content. The initial material comprises five paired pages originating from Swiss Life, with a legacy implementation and a modern reconstruction. Content parity must be verified; the experiment has not been executed and has no results.
+H-001 and EXP-001 investigate whether legacy and modern HTML architectures differ in extraction quality and completeness, signal-to-noise, preservation of entities, attributes and relationships, structural and contextual preservation, and downstream understanding of extracted content. The material comprises six paired local pages originating from Swiss Life, with a legacy implementation and a modern reconstruction. Content parity must be verified; the experiment has not been executed and has no results.
+
+The bilingual [EXP-001 record](src/content/docs/en/05-experiments/exp-001.mdoc) / [EXP-001-Dokumentation](src/content/docs/de/05-experiments/exp-001.mdoc) contains the harness development plan and review gates. The [harness README](experiments/exp-001/README.md) describes the preliminary structural tool and its current limitations; study captures and the local Python environment remain Git-ignored.
+
+**Deutsch:** Web Scraping ist ein praktischer Kontext für die automatisierte Beschaffung und Verarbeitung von Website-Informationen. Zugriff, Inhalts- und semantische Informationsextraktion sowie nachgelagertes KI-Verständnis sind zu unterscheiden. EXP-001 vergleicht sechs lokale Legacy-/Moderne-Seitenpaare; Inhaltsparität und Ground Truth müssen noch geprüft werden. Der [Implementierungsplan](src/content/docs/de/05-experiments/exp-001.mdoc) beschreibt Entwicklungsphasen und Freigaben; das [Harness-README](experiments/exp-001/README.md) erläutert das vorläufige Strukturwerkzeug. Das Experiment wurde noch nicht durchgeführt.
 
 ## Run locally
 

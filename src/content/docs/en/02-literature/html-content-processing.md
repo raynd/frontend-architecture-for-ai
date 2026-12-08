@@ -15,6 +15,8 @@ A useful analytical model is:
 
 Actual pipelines may reorder, combine, or omit stages. Retrieval can precede HTML acquisition when a search API supplies candidate URLs, and occur again over processed documents. Browser rendering is an additional possible step, not an automatic consequence of fetching HTML.
 
+Web scraping is a practical context in which some of these operations may be combined; it is not identical to parsing, content extraction, or the post-retrieval processing studied by HtmlRAG. The distinctions below are this project's analytical vocabulary, not evidence that every system follows the same pipeline.
+
 | Operation               | Purpose                                                              | What it does not establish                              |
 | ----------------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
 | HTML parsing            | Interpret markup as a node structure using defined parser rules      | Which content is relevant or visible                    |

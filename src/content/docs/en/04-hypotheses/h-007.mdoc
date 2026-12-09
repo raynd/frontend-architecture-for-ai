@@ -1,0 +1,44 @@
+---
+slug: en/04-hypotheses/h-006
+title: H-007 — Document Structure and Retrieval Quality
+description: Planned hypothesis about document boundaries and retrieval outcomes.
+---
+
+{% research-status value="Planned" /%} {% evidence level="D" /%}
+
+## Hypothesis ID and title
+
+**H-007 — Document structure and retrieval quality**
+
+## Research question
+
+How do document and section boundaries affect retrieval of relevant web content for a query?
+
+## Hypothesis statement
+
+For a fixed corpus and retrieval pipeline, content divided into coherent, query-relevant sections may improve retrieval relevance compared with structures that separate necessary context or combine unrelated topics.
+
+## Theoretical background
+
+Retrieval operates over representations and candidate units defined by the pipeline. Document boundaries and context may affect those units, but outcomes depend on query and implementation.
+
+## Supporting literature and existing evidence
+
+[PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) provides indirect context on representation in a downstream RAG setting. It does not test this frontend structure intervention or establish this hypothesis. No direct supporting evidence has been assessed.
+
+## Expected outcome
+
+The compared boundaries may affect predeclared retrieval metrics and human relevance judgments in the fixed experimental pipeline.
+
+## Alternative explanations and potential counterarguments
+
+Retrieval results may be driven by terms, embeddings, index settings, corpus size, or query design; improvements on one query set may not generalize.
+
+## Validation approach
+
+Define test queries and relevance judgments before testing; compare retrieval with fixed index settings and report per-query results in [EXP-005](/en/05-experiments/exp-004/).
+
+## Related experiments and findings
+
+- Planned: EXP-005.
+- Findings: none recorded.

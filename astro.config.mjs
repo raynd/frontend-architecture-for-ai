@@ -61,6 +61,32 @@ const sectionItems = {
     'meeting-notes',
     'research-journal',
   ],
+  '04-hypotheses': [
+    'index',
+    'h-001',
+    'h-002-semantic-html',
+    'h-002',
+    'h-003',
+    'h-004',
+    'h-005',
+    'h-006',
+  ],
+  '05-experiments': [
+    'index',
+    'analysis-plan',
+    'design',
+    'environments',
+    'exp-001',
+    'exp-002-entity-relationships',
+    'exp-002',
+    'exp-003',
+    'exp-004',
+    'exp-005',
+    'metrics',
+    'reproducibility',
+    'results',
+    'test-cases-data',
+  ],
   '07-guidelines': [
     'index',
     'accessibility',
@@ -93,7 +119,7 @@ const sectionNavigation = ([directory, label, germanLabel]) => ({
             ? { slug: page === 'index' ? directory : `${directory}/${page}` }
             : page,
         ),
-        ...subgroups[directory].map(([subdirectory, label, germanLabel]) => ({
+        ...(subgroups[directory] ?? []).map(([subdirectory, label, germanLabel]) => ({
           label,
           translations: { de: germanLabel },
           items: [{ autogenerate: { directory: `${directory}/${subdirectory}` } }],

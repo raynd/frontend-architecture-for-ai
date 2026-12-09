@@ -67,13 +67,13 @@ Do not treat robots.txt, canonical URLs, sitemaps, and structured data as interc
 
 The transcript's proposed framework is useful as a question map, not a new project name, approved standard, or replacement for the existing research lifecycle.
 
-- **Availability:** [EXP-002](/en/05-experiments/exp-002/) can compare initial and rendered content under declared clients. [Google documents JavaScript rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics); this does not establish rendering support for other providers. Initial HTML availability is a candidate resilience measure, not a guaranteed citation benefit.
-- **Extraction and relationships:** [EXP-001](/en/05-experiments/exp-001/) compares six paired local legacy/modern page examples as a composite architecture contrast; it does not isolate semantic markup or another individual feature. [EXP-005](/en/05-experiments/exp-005/) remains a separate, planned single-page reconstruction case study. DOM structure, accessibility, and measured extraction are distinct outcomes. “More semantic elements” is not a correctness score.
-- **Structured facts and segmentation:** Use [EXP-003](/en/05-experiments/exp-003/) for structured data and [EXP-004](/en/05-experiments/exp-004/) for source structure and downstream retrieval. DOM sections need not become a provider's chunks; embeddings do not imply that wording has a single optimal form.
-- **Content/noise:** The transcript's relevant-content/total-extracted-content ratio coincides with EXP-005's primary content density when units, matching, and relevance definitions agree. It is not independent evidence or a provider ranking metric. Supporting, hidden, legal, or interface content is not automatically noise.
+- **Availability:** [EXP-003](/en/05-experiments/exp-002/) can compare initial and rendered content under declared clients. [Google documents JavaScript rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics); this does not establish rendering support for other providers. Initial HTML availability is a candidate resilience measure, not a guaranteed citation benefit.
+- **Extraction and relationships:** [EXP-001](/en/05-experiments/exp-001/) compares six paired local legacy/modern page examples as a composite architecture contrast; it does not isolate semantic markup or another individual feature. [EXP-006](/en/05-experiments/exp-005/) remains a separate, planned single-page reconstruction case study. DOM structure, accessibility, and measured extraction are distinct outcomes. “More semantic elements” is not a correctness score.
+- **Structured facts and segmentation:** Use [EXP-004](/en/05-experiments/exp-003/) for structured data and [EXP-005](/en/05-experiments/exp-004/) for source structure and downstream retrieval. DOM sections need not become a provider's chunks; embeddings do not imply that wording has a single optimal form.
+- **Content/noise:** The transcript's relevant-content/total-extracted-content ratio coincides with EXP-006's primary content density when units, matching, and relevance definitions agree. It is not independent evidence or a provider ranking metric. Supporting, hidden, legal, or interface content is not automatically noise.
 - **Public visibility:** A future provider comparison needs explicit product, enabled tools, query set, observation window, indexing conditions, permissions, and source-support annotation. A citation alone does not reveal the acquisition path, and absence of a citation does not prove a failed crawl.
 
-No experiment is added, executed, or expanded by this note. The proposed three-arm comparison confounds semantics, depth, and rendering; the current composite design in EXP-001 does not isolate those factors, and EXP-002 separately studies rendering. The transcript's content-rewriting examples also change wording and facts, so they are not content-equivalent experimental fixtures. No GEO/AEO guideline is approved.
+No experiment is added, executed, or expanded by this note. The proposed three-arm comparison confounds semantics, depth, and rendering; the current composite design in EXP-001 does not isolate those factors, and EXP-003 separately studies rendering. The transcript's content-rewriting examples also change wording and facts, so they are not content-equivalent experimental fixtures. No GEO/AEO guideline is approved.
 
 ## Discovery, crawling, indexing, and ranking
 
@@ -121,7 +121,7 @@ Actual use, supported scope, discovery mechanism, and downstream effects need pr
 - Which purpose-specific policy applied, and what remains unknown?
 - Did extraction, retrieval, or citation occur, rather than merely an HTTP visit?
 
-For future observations linked to [EXP-002](/en/05-experiments/exp-002/), record product/function, date, URL, response, agent verification, rendering conditions, permissions, and the exact observed outcome. This does not alter that experiment's proposed status.
+For future observations linked to [EXP-003](/en/05-experiments/exp-002/), record product/function, date, URL, response, agent verification, rendering conditions, permissions, and the exact observed outcome. This does not alter that experiment's proposed status.
 
 ## Further reading
 

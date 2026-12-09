@@ -35,7 +35,7 @@ Einstieg über [Dokumentstruktur](#html-document-structure), [Elementvergleich](
 - **Deutscher Begriff:** Dokumentobjektmodell.
 - **Kurzdefinition:** Dokumentmodell und API, die ein Dokument als Baum aus Knoten darstellen, darunter Elemente, Text und Kommentare.
 - **Erklärung:** Der DOM Tree ist die Knotenhierarchie, nicht die ursprüngliche HTML-Zeichenfolge. Browserskripte können ihn nach dem Parsing verändern; auch Parser außerhalb des Browsers können DOMs erzeugen.
-- **Forschungsrelevanz:** [H-002](/de/04-hypotheses/h-002/) untersucht Hierarchien; festhalten, ob Quell-HTML oder der DOM nach Skriptausführung betrachtet wird.
+- **Forschungsrelevanz:** [H-003](/de/04-hypotheses/h-002/) untersucht Hierarchien; festhalten, ob Quell-HTML oder der DOM nach Skriptausführung betrachtet wird.
 - **Verwandte Begriffe:** [HTML Parsing](#html-parsing), [Content Representation](#content-representation).
 - **Referenzen:** [MDN: DOM](https://developer.mozilla.org/en-US/docs/Glossary/DOM).
 
@@ -46,7 +46,7 @@ Einstieg über [Dokumentstruktur](#html-document-structure), [Elementvergleich](
 - **Erklärung:** Der Rang beschreibt Abschnittsbeziehungen, nicht die Schriftgröße. Er ist nicht mit der DOM-Verschachtelungstiefe gleichzusetzen.
 - **Semantische Bedeutung:** Ränge ordnen Themen und Unterthemen; ein verschachteltes `section` macht aus einem `h1` nicht automatisch ein `h2`.
 - **Barrierefreiheitsrelevanz:** Screenreader können Überschriftenlisten zur Navigation anbieten. Ränge nach der Inhaltshierarchie wählen, nicht nach einer vereinfachten SEO-Formel.
-- **Forschungsrelevanz:** Mögliche Quellstrukturvariable in [EXP-004](/de/05-experiments/exp-004/), kein Nachweis einer späteren Chunk-Grenze.
+- **Forschungsrelevanz:** Mögliche Quellstrukturvariable in [EXP-005](/de/05-experiments/exp-004/), kein Nachweis einer späteren Chunk-Grenze.
 - **Verwandte Begriffe:** [Semantic HTML](#semantic-html), [Structure-Aware Chunking](#structure-aware-chunking).
 - **Referenzen:** [WHATWG: Überschriften](https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements), [WAI-Überschriftenhinweise](https://www.w3.org/WAI/tutorials/page-structure/headings/).
 
@@ -624,7 +624,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Clientseitiges Rendering.
 - **Kurzdefinition:** Erzeugen oder wesentliches Ergänzen von Seiteninhalten durch JavaScript auf dem Client.
 - **Erklärung:** Eine Antwort kann zunächst nur ein Gerüst enthalten; relevante Inhalte erscheinen nach Skriptausführung. CSR und SSR können kombiniert werden.
-- **Forschungsrelevanz:** [EXP-002](/de/05-experiments/exp-002/) trennt die ursprüngliche Antwort vom später gerenderten Inhalt; Crawlerfähigkeiten sind systemspezifisch zu messen.
+- **Forschungsrelevanz:** [EXP-003](/de/05-experiments/exp-002/) trennt die ursprüngliche Antwort vom später gerenderten Inhalt; Crawlerfähigkeiten sind systemspezifisch zu messen.
 - **Verwandte Begriffe:** [SSR](#ssr-server-side-rendering), [Hydration](#hydration).
 - **Referenzen:** [MDN: CSR](https://developer.mozilla.org/en-US/docs/Glossary/CSR).
 
@@ -633,7 +633,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Serverseitiges Rendering.
 - **Kurzdefinition:** In den Rendering-Vergleichen dieses Projekts: Erzeugung von HTML auf dem Server für eine Anfrage vor der Auslieferung.
 - **Erklärung:** Weiter gefasste Verwendungen schließen teilweise Prerendering ein. Hier wird anfragebezogenes SSR von buildbezogenem SSG getrennt; gecachte Antworten sind gesondert zu dokumentieren.
-- **Forschungsrelevanz:** Definiert eine Auslieferungsbedingung in [H-003](/de/04-hypotheses/h-003/), keine Garantie für Indexierung oder Zitierung.
+- **Forschungsrelevanz:** Definiert eine Auslieferungsbedingung in [H-004](/de/04-hypotheses/h-003/), keine Garantie für Indexierung oder Zitierung.
 - **Verwandte Begriffe:** [CSR](#csr-client-side-rendering), [SSG](#ssg-static-site-generation).
 - **Referenzen:** [MDN: SSR](https://developer.mozilla.org/en-US/docs/Glossary/SSR).
 
@@ -642,7 +642,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Statische Seitengenerierung.
 - **Kurzdefinition:** Erzeugen von Seitendateien vor den Anfragen, üblicherweise während eines Builds.
 - **Erklärung:** SSG bezeichnet auch den „Static Site Generator“, also das erzeugende Werkzeug. Statische Auslieferung schließt spätere clientseitige Aktualisierungen nicht aus.
-- **Forschungsrelevanz:** Der Workspace nutzt statische Generierung; [EXP-002](/de/05-experiments/exp-002/) schlägt einen kontrollierten Rendering-Vergleich vor.
+- **Forschungsrelevanz:** Der Workspace nutzt statische Generierung; [EXP-003](/de/05-experiments/exp-002/) schlägt einen kontrollierten Rendering-Vergleich vor.
 - **Verwandte Begriffe:** [SSR](#ssr-server-side-rendering), [Progressive Enhancement](#progressive-enhancement).
 - **Referenzen:** [MDN: SSG](https://developer.mozilla.org/en-US/docs/Glossary/SSG).
 
@@ -873,7 +873,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Strukturierte Daten.
 - **Kurzdefinition:** Daten mit expliziten Feldern, Typen oder Beziehungen; in der Webforschung häufig maschinenlesbare Entitätsbeschreibungen.
 - **Erklärung:** Schema.org stellt ein Vokabular bereit. JSON-LD ist ein Serialisierungsformat für Linked Data, nicht das Vokabular selbst. Strukturierte Daten müssen nicht in JSON-LD vorliegen.
-- **Forschungsrelevanz:** [EXP-003](/de/05-experiments/exp-003/) trennt Formatänderungen von zusätzlichen Fakten. Valides Markup belegt allein keine Antwort- oder Zitiervorteile.
+- **Forschungsrelevanz:** [EXP-004](/de/05-experiments/exp-003/) trennt Formatänderungen von zusätzlichen Fakten. Valides Markup belegt allein keine Antwort- oder Zitiervorteile.
 - **Verwandte Begriffe:** [Semantic HTML](#semantic-html), [Content Representation](#content-representation).
 - **Referenzen:** [Schema.org-Einführung](https://schema.org/docs/gs.html), [W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/).
 
@@ -884,7 +884,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Informationsretrieval; Informationsabruf.
 - **Kurzdefinition:** Finden von Einträgen in einer Sammlung, die für einen Informationsbedarf relevant sind.
 - **Erklärung:** Ein Retriever wählt Kandidaten aus, häufig anhand von Scores. Retrieval erzeugt selbst keine Antwort und garantiert nicht, dass die Auswahl eine solche stützt.
-- **Forschungsrelevanz:** Retrieval in [EXP-004](/de/05-experiments/exp-004/) getrennt von Generierung auswerten.
+- **Forschungsrelevanz:** Retrieval in [EXP-005](/de/05-experiments/exp-004/) getrennt von Generierung auswerten.
 - **Verwandte Begriffe:** [Vector Search](#vector-search), [Reranking](#reranking).
 - **Referenzen:** [Microsoft: Retrieval in RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) (Implementierungskontext).
 
@@ -902,7 +902,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Aufteilung in Dokumentabschnitte.
 - **Kurzdefinition:** Aufteilen von Inhalten in Einheiten zur Verarbeitung, Indexierung, zum Retrieval oder als Modelleingabe.
 - **Erklärung:** Fixed-Size Chunking folgt einer Größenregel, oft in Tokens oder Zeichen. Semantic Chunking nutzt bedeutungsbezogene Grenzen; Implementierungen unterscheiden sich. Beides ist nicht gleichbedeutend mit HTML Cleaning.
-- **Forschungsrelevanz:** Einheit, Größe, Überlappung und Grenzregeln in [EXP-004](/de/05-experiments/exp-004/) festhalten.
+- **Forschungsrelevanz:** Einheit, Größe, Überlappung und Grenzregeln in [EXP-005](/de/05-experiments/exp-004/) festhalten.
 - **Verwandte Begriffe:** [Structure-Aware Chunking](#structure-aware-chunking), [Context Window](#context-window).
 - **Referenzen:** [Microsoft: Chunking-Strategien](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents).
 
@@ -911,7 +911,7 @@ Fünf Beobachtungen getrennt halten:
 - **Deutscher Begriff:** Strukturberücksichtigende Segmentierung.
 - **Kurzdefinition:** Chunking, das Dokumentorganisation wie Überschriften, Abschnitte, Listen oder Tabellen für Grenzen oder erhaltenen Kontext berücksichtigt.
 - **Erklärung:** HTML-Aware Chunking ist eine Variante mit HTML-Struktur. Der Ansatz unterscheidet sich von ausschließlich festen Längen oder embeddingbasierter semantischer Ähnlichkeit.
-- **Forschungsrelevanz:** [H-005](/de/04-hypotheses/h-005/) ist ungetestet; ein Parser kann Struktur bereits vor dem Chunking verwerfen.
+- **Forschungsrelevanz:** [H-006](/de/04-hypotheses/h-005/) ist ungetestet; ein Parser kann Struktur bereits vor dem Chunking verwerfen.
 - **Verwandte Begriffe:** [Heading Hierarchy](#heading-hierarchy), [Chunking](#chunking).
 - **Referenzen:** [Microsoft: inhaltsbezogenes Chunking](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents).
 

@@ -1,25 +1,26 @@
 ---
-title: H-006 — Document Structure and Retrieval Quality
-description: Planned hypothesis about document boundaries and retrieval outcomes.
+slug: en/04-hypotheses/h-005
+title: H-006 — Content Architecture and RAG Chunking
+description: Planned hypothesis about source organization and downstream chunking.
 ---
 
 {% research-status value="Planned" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
-**H-006 — Document structure and retrieval quality**
+**H-006 — Content architecture and RAG chunking**
 
 ## Research question
 
-How do document and section boundaries affect retrieval of relevant web content for a query?
+How does the original frontend content structure influence downstream document segmentation and RAG retrieval?
 
 ## Hypothesis statement
 
-For a fixed corpus and retrieval pipeline, content divided into coherent, query-relevant sections may improve retrieval relevance compared with structures that separate necessary context or combine unrelated topics.
+Well-defined, self-contained sections with explicit heading context may preserve more useful context through a declared parser and chunking pipeline than equivalent content arranged with less explicit boundaries.
 
 ## Theoretical background
 
-Retrieval operates over representations and candidate units defined by the pipeline. Document boundaries and context may affect those units, but outcomes depend on query and implementation.
+A source document may be parsed and split before retrieval. The mapping from web DOM to chunks is pipeline-specific; it must be inspected for the evaluated setup.
 
 ## Supporting literature and existing evidence
 
@@ -27,17 +28,17 @@ Retrieval operates over representations and candidate units defined by the pipel
 
 ## Expected outcome
 
-The compared boundaries may affect predeclared retrieval metrics and human relevance judgments in the fixed experimental pipeline.
+Under a fixed parsing and chunking policy, some structural variants may retain more relevant heading context and improve predeclared retrieval measures.
 
 ## Alternative explanations and potential counterarguments
 
-Retrieval results may be driven by terms, embeddings, index settings, corpus size, or query design; improvements on one query set may not generalize.
+Chunk size, overlap, parser implementation, embeddings, query formulation, and corpus composition may outweigh source structure. A parser may flatten or replace DOM semantics.
 
 ## Validation approach
 
-Define test queries and relevance judgments before testing; compare retrieval with fixed index settings and report per-query results in [EXP-004](/en/05-experiments/exp-004/).
+Capture intermediate parsed documents and chunks; compare equivalent variants with fixed retriever settings in [EXP-005](/en/05-experiments/exp-004/).
 
 ## Related experiments and findings
 
-- Planned: EXP-004.
+- Planned: EXP-005.
 - Findings: none recorded.

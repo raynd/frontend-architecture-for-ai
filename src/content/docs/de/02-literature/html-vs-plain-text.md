@@ -34,7 +34,7 @@ Die Studie belegt **nicht**, dass Crawler HTML bevorzugen, semantisches HTML hö
 
 ## Zu untersuchende Implikationen
 
-Für spätere Arbeiten zu [H-005](/de/04-hypotheses/h-005/), [H-006](/de/04-hypotheses/h-006/) und dem bereits vorgeschlagenen [EXP-004](/de/05-experiments/exp-004/) sind Informationsgleichheit, Konverterverhalten, Parserausgabe, Chunk-Grenzen, Kontextbudget, Retriever, Generator und Provenienz festzuhalten.
+Für spätere Arbeiten zu [H-006](/de/04-hypotheses/h-005/), [H-007](/de/04-hypotheses/h-006/) und dem bereits vorgeschlagenen [EXP-005](/de/05-experiments/exp-004/) sind Informationsgleichheit, Konverterverhalten, Parserausgabe, Chunk-Grenzen, Kontextbudget, Retriever, Generator und Provenienz festzuhalten.
 
 Bei Bedarf sowohl gleiche Tokenbudgets als auch gleichen Informationsumfang vergleichen: HTML-Markup kann die Menge des in ein festes Fenster passenden Quellmaterials reduzieren. Sorgfältig gelabelter Text ist ein stärkerer Vergleich als ungezieltes Entfernen von Tags. Dies sind Bewertungskriterien, kein neu registriertes oder ausgeführtes Experiment.
 

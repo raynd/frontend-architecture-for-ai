@@ -1,69 +1,85 @@
 ---
-title: EXP-002 — Rendering Strategy
-description: Planned comparison of client-side, server-side, and static rendering.
+slug: en/05-experiments/exp-002-entity-relationships
+title: EXP-002 — Semantic HTML, Web Scraping, and Entity Relationship Preservation
+description: Planned controlled study of product–attribute associations and downstream retrieval.
 ---
 
 {% research-status value="Planned" /%}
 
 ## Experiment ID and title
 
-**EXP-002 — Rendering Strategy**
+**EXP-002 — Semantic HTML, Web Scraping, and Entity Relationship Preservation**
 
-## Objective and research question
+**Status:** Planned, not executed. [H-002](/en/04-hypotheses/h-002-semantic-html/) remains untested at evidence level D. No experimental data, results or conclusions are recorded.
 
-Compare initial HTML availability and observed crawler/extraction behavior for CSR, SSR, and SSG implementations with equivalent content. Addresses RQ2 and H-003.
+## Objective and questions
 
-## Related hypothesis
+Investigate whether differences in semantic markup and explicit product boundaries influence product–attribute preservation through acquisition, extraction and a controlled downstream RAG pipeline. This is not a general scraper benchmark or a test of commercial AI search.
 
-H-003 — SSR/SSG vs. CSR content availability.
+1. **Extraction:** Are product identities, names and attribute values recovered?
+2. **Relationships:** Is each name, price, currency and other attribute assigned to the correct product?
+3. **Representation:** Which associations survive source HTML, cleaned HTML, Markdown, plain text and structured records?
+4. **Retrieval:** Does a fixed retriever return the correct product and its associated attributes?
+5. **Answers:** Does a fixed local LLM answer product-specific questions without mixing neighbouring products?
 
-## Background
+## Controlled design
 
-The rendering modes describe when HTML is generated; crawler capabilities and downstream indexing behavior are system-specific. Initial-response inspection and crawler outcomes must be reported separately.
+Use multiple synthetic multi-product fixtures with predeclared, reviewed ground truth. Within each fixture, preserve exactly the same visible facts, wording, product count and text order; include multiple attributes and, where useful, deliberately repeated or similar values. Freeze source bytes and manifest before testing. The independent experimental unit is the **fixture**, with the four variants matched within it; products, attributes, queries, systems and repeated runs are nested observations.
 
-## Independent variables
+| Condition | Element vocabulary                                                         | Product grouping                                      |
+| --------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| A         | Generic elements                                                           | Explicit, consistent product boundary                 |
+| B         | Appropriate semantic elements, e.g. `article`, headings and `dl`/`dt`/`dd` | Same explicit product boundary                        |
+| C         | Generic elements                                                           | Product boundary weakened or removed                  |
+| D         | Appropriate semantic elements                                              | Product boundary weakened or removed                  |
+| E         | Same visible HTML as A                                                     | A plus valid Schema.org Product/Offer structured data |
 
-Rendering strategy: CSR, SSR, SSG.
+Prespecify exactly which nodes, attributes and boundaries change. Maintain matched element counts, nesting and order where feasible; unavoidable changes required by semantic elements must be documented. Verify that weakened variants do not retain equivalent product grouping through alternative wrappers, IDs or machine-readable attributes. The semantic factor compares B−A and D−C; the grouping factor compares A−C and B−D. Report both simple effects and their interaction; pooled effects require a prespecified interaction-aware analysis. These contrasts estimate the specified **bundle of markup changes**, not the isolated effect of one tag; if grouping cannot be weakened without altering another structural signal, disclose the remaining confounding and do not claim independent identification.
 
-## Dependent variables
+E is a separate A-versus-E structured-data extension with identical visible HTML and the same facts, not evidence that semantics alone caused a difference. Fix a valid Product/Offer schema and verify syntax and equivalent information before execution. Use a separate exploratory stress test with frozen product reordering or representation flattening to probe reliance on proximity; do not mix it into confirmatory results.
 
-**Primary candidate:** proportion of predeclared target facts available in the initial response HTML, by variant. **Separate secondary outcomes:** fact availability in the rendered DOM, extraction under JavaScript-enabled/disabled clients, and retrieval only in systems with observable retrieval outcomes. Report crawler fetch/render behavior separately from search indexing or answer use.
+## Stages and candidate tools
 
-## Control variables
+`source HTML → acquisition/fetch → parsing → content extraction → information/relationship extraction → cleaned representation → chunking → indexing → retrieval → LLM answer`
 
-Content and markup parity, URLs and access rules, JavaScript bundle behavior, page visibility, metadata, network and caching, waits/timeouts, crawler identity, test date, and query set.
+This is an analytical sequence, not a mandatory tool implementation. Cleaning or conversion can occur before or within extraction; record the actual sequence and do not label unobservable intermediates as observed. Separate crawling (URL discovery/following), fetching, parsing, content selection, fact/relationship extraction and RAG. Preserve each exposed input and output.
 
-## Experimental setup and test variants
+- [Firecrawl Scrape](https://docs.firecrawl.dev/features/scrape/) documents URL acquisition and outputs including Markdown, cleaned HTML, raw HTML and structured JSON; it can combine rendering and extraction. Its hosted and self-hosted capabilities and access to local fixtures require verification, and hidden steps are not observable. Do not send local or client content to a third party without approval.
+- [Crawlee](https://crawlee.dev/docs/introduction) provides HTTP/browser crawling, request queues and configurable handlers; it can also support user-written extraction. Freeze the language implementation, handlers and configuration; it is not equivalent to a content extractor.
+- [Beautiful Soup 4](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) parses/navigates HTML with a selected parser; it is not a crawler. Record parser/version and tree repair. A declared downstream extractor must make relationship assignments.
 
-Serve equivalent page content via CSR, SSR, and SSG with matched semantic markup, text, URL path structure, metadata, access policy, and client-visible state. Document whether hydration is used and ensure it does not alter content. Capture response headers/body and post-render DOM. Use a controlled local harness for deterministic client tests; test external crawlers only as a distinct observational arm.
+No tool has been selected, installed or run **for EXP-002**. Before confirmatory runs, verify each candidate on synthetic fixtures, document acquisition/output differences and freeze the selected systems. Use identical captured inputs where supported; otherwise acquisition and extractor effects are not independently attributable.
 
-## Test procedure
+## Ground truth and annotation
 
-1. Freeze a target-fact manifest, fixture build, response requirements, primary outcome, and analysis plan.
-2. Verify equivalent visible text, target facts, markup, metadata, response codes, and access conditions.
-3. Capture response headers/body before browser execution, then rendered DOM snapshots at a predeclared wait condition.
-4. Run controlled clients with JavaScript enabled/disabled in randomized, blocked order; record errors and timeouts.
-5. If testing external crawlers, record fetch/render observations and dates; do not infer indexing, ranking, or answer use without direct evidence.
-6. Compare the initial-response, rendered-DOM, extraction, and retrieval stages separately.
+Define a versioned machine-readable manifest per fixture before running tools: fixture and product IDs; canonical names and expected attribute slots; normalized values, units/currency; variant-specific source spans or DOM paths; expected explicit relations and ambiguity. For example, `watch_001 → HAS_NAME → Maverick Quartz`, `watch_001 → HAS_PRICE → 695.00`, `watch_001 → HAS_CURRENCY → EUR` are **illustrative synthetic entries**, not Victorinox facts. Include currency and value together when assessing a price pair.
 
-## Tools and metrics
+Reviewers verify all variants against the manifest and annotate extraction output independently where feasible; record reviewer identity, disagreement and adjudication. Mark absent, ambiguous and inaccessible separately, preserve source support and distinguish explicit relationships from model inferences. Freeze normalization, one-to-one matching and rubric before confirmatory runs; identical values on different products remain distinct slots.
 
-**Tools:** Not selected.
+## Outcomes and analysis
 
-**Primary candidate:** target-fact availability rate in initial HTML (available target facts / all predeclared target facts). **Secondary:** rendered-DOM availability and extraction success. Report failed requests and timeouts in denominators or as explicit missing outcomes according to the predeclared plan.
+**Primary outcome:** gold product–attribute slot association accuracy at the predeclared relationship-extraction output before chunking, separately for the semantic and grouping contrasts: correctly identified product, attribute and normalized value assigned together ÷ all in-scope gold slots. Freeze the input representation and adapter used for this primary stage; conversion may precede extraction. Missing, ambiguous, incorrect and failed outputs count as unsuccessful in the primary denominator; report their causes separately and provide a prespecified successful-run-only sensitivity analysis. Record TP/FP/FN and all denominators.
 
-## Results and interpretation
+Secondary measures, computed per fixture × condition × system before paired comparisons:
 
-Not run. No results recorded.
+| Outcome                         | Definition and treatment                                                                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entity and attribute P/R/F1     | One-to-one predicted/gold entity mentions or attribute-value occurrences: precision TP/(TP+FP), recall TP/(TP+FN), F1 harmonic mean. Score values without requiring attribution separately from associations. |
+| Relationship P/R/F1             | One-to-one `(product ID, attribute, normalized value)` triples; preserve direction and report unsupported predictions and duplicate matches as FP.                                                            |
+| Missing, incorrect, ambiguous   | Each mutually exclusive adjudicated gold slot category ÷ all in-scope gold slots; report failures separately within missing.                                                                                  |
+| Product–price pairing           | Correct product, value **and currency** ÷ in-scope gold price slots; distinguish missing currency from an incorrect value.                                                                                    |
+| Boundary/structure preservation | Gold product boundaries or annotated relations retained ÷ gold boundaries or relations, by representation; report unsupported predicted boundaries separately.                                                |
+| Retrieval                       | For each frozen query, correct product plus required attributes present in top-k retrieved context ÷ answerable gold queries; separately report product-only retrieval and context truncation.                |
+| Answer quality                  | Correct supported product and required attributes ÷ answerable questions; report cross-product and unsupported factual claims ÷ all answer claims, and appropriate abstention ÷ unanswerable questions.       |
 
-## Limitations
+Undefined denominators are `N/A`, not zero. For each frozen system and condition, average repeated-run slot accuracy within each fixture, then give fixtures equal weight; calculate each simple effect from paired within-fixture differences and the interaction from their difference. Do not pool systems as independent fixtures. Report failed and excluded fixtures, missing stages and not-applicable cases explicitly; never treat an inaccessible source as proven absent. Freeze target conditions, primary simple-effect contrasts, confidence/uncertainty approach, multiple-comparison handling and exclusion policy before confirmatory testing. Randomize run order where feasible, record the seed and account for fixture-level clustering; repeated outputs do not increase the number of independent fixtures. A feasibility pilot informs sample size and thresholds; none is asserted here.
 
-Crawler fetch/render access does not prove indexing, ranking, retrieval, or answer use. CSR may render after variable delays; SSR/SSG can still be incomplete or inaccessible. Rendering strategy is entangled with implementation unless markup, content, and transport are checked for parity. External systems can change without notice.
+## Fixed downstream evaluation and reproducibility
 
-## Reproducibility information
+Freeze embedding model/version, chunking policy, index configuration, retrieval settings and top-k, query set, local model/version, prompts, parameters, context budget and scoring rubric across conditions. Apply the same rules rather than forcing identical chunk boundaries; log resulting chunks and truncation. Preserve versioned fixture HTML, manifest, raw fetches, parsed or otherwise exposed representations, cleaned output, extracted records, chunks, indexes/configuration, queries, retrieval results, answers, scores, versions, timestamps, failures, timeouts and deviations. Never invent hidden intermediary data. Validate the synthetic ground truth and adapters before the confirmatory run.
 
-Not yet specified; record build artifact, hosting, response headers/bodies, JavaScript/network settings, wait rule, crawler version, randomized run order, protocol revision, and run date. Use the shared [analysis plan](/en/05-experiments/analysis-plan/).
+## Optional real-world case and limitations
 
-## Related papers and findings
+The [Victorinox product page](https://www.victorinox.com/de-DE/Produkte/Uhren/Business-Uhren/Maverick-Quartz/p/242097/) and [watch category](https://www.victorinox.com/de-DE/Produkte/Uhren/c/TP/) are possible follow-up material, not the sole dataset and not verified observations. Capture requires researcher approval, site terms/access-rule review and a documented bounded protocol; record content changes and keep case observations separate from synthetic causal contrasts. No site data was collected for this record.
 
-No reviewed papers or findings linked.
+Tool/version choices, fixture count, reviewer availability, primary aggregation and local model remain open. Local outcomes cannot establish undisclosed search-engine or AI-assistant pipelines. [EXP-001](/en/05-experiments/exp-001/) studies a composite comparison; [EXP-004](/en/05-experiments/exp-003/) separately studies structured data, and [EXP-005](/en/05-experiments/exp-004/) studies content structure and retrieval.

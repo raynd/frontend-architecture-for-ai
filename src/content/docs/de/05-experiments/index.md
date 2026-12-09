@@ -3,17 +3,18 @@ title: Experimente
 description: Vorgeschlagene Versuchsdesigns, gemeinsame Ressourcen und Ergebnisprotokolle.
 ---
 
-**EXP-001 ist Aktiv** und wird für die Durchführung vorbereitet; es wurde **nicht durchgeführt**. **EXP-002–EXP-005 sind Geplant**. Experimentelle Ergebnisse, Interpretationen und Schlussfolgerungen liegen nicht vor.
+**EXP-001 ist Aktiv** und wird für die Durchführung vorbereitet; es wurde **nicht durchgeführt**. **EXP-002–EXP-006 sind Geplant**. Experimentelle Ergebnisse, Interpretationen und Schlussfolgerungen liegen nicht vor.
 
-| ID      | Titel                                 | Kernvergleich                                                                                                                   | Zugehörige Hypothesen                   | Status  |
-| ------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------- |
-| EXP-001 | Legacy- vs. moderne HTML-Architektur  | Sechs gepaarte lokale Seiten; zusammengesetzte Architektur, Extraktion, Struktur-/Entitätserhalt und kontrolliertes Verständnis | H-001; H-002 verwandt, nicht isoliert   | Aktiv   |
-| EXP-002 | Rendering-Strategie                   | CSR, SSR, SSG                                                                                                                   | H-003                                   | Geplant |
-| EXP-003 | Strukturierte Daten                   | Sichtbares HTML und JSON-LD-Varianten                                                                                           | H-004                                   | Geplant |
-| EXP-004 | Content-Architektur                   | Quellstruktur, anschließend Retrieval mit eingefrorenen nachgelagerten Einstellungen                                            | H-005, H-006                            | Geplant |
-| EXP-005 | Legacy vs. moderne Content-Extraktion | Eine freizugebende Swiss-Life-Seite; zusammengesetzter Vergleich, nur Extraktion und Struktur                                   | H-001, H-002 (verwandt; nicht isoliert) | Geplant |
+| ID                                                          | Titel                                     | Kernvergleich                                                                                                                   | Zugehörige Hypothesen                   | Status  |
+| ----------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------- |
+| EXP-001                                                     | Legacy- vs. moderne HTML-Architektur      | Sechs gepaarte lokale Seiten; zusammengesetzte Architektur, Extraktion, Struktur-/Entitätserhalt und kontrolliertes Verständnis | H-001; H-003 verwandt, nicht isoliert   | Aktiv   |
+| [EXP-002](/de/05-experiments/exp-002-entity-relationships/) | Semantisches HTML und Entitätsbeziehungen | Semantisches Markup × Produktgruppierung; Erweiterung mit strukturierten Daten und nachgelagertes RAG                           | H-002                                   | Geplant |
+| EXP-003                                                     | Rendering-Strategie                       | CSR, SSR, SSG                                                                                                                   | H-004                                   | Geplant |
+| EXP-004                                                     | Strukturierte Daten                       | Sichtbares HTML und JSON-LD-Varianten                                                                                           | H-005                                   | Geplant |
+| EXP-005                                                     | Content-Architektur                       | Quellstruktur, anschließend Retrieval mit eingefrorenen nachgelagerten Einstellungen                                            | H-006, H-007                            | Geplant |
+| EXP-006                                                     | Legacy vs. moderne Content-Extraktion     | Eine freizugebende Swiss-Life-Seite; zusammengesetzter Vergleich, nur Extraktion und Struktur                                   | H-001, H-003 (verwandt; nicht isoliert) | Geplant |
 
-EXP-005 bleibt eine separate gebündelte Architektur-Fallstudie mit einer Seite und ist kein Test nur für semantisches HTML. Quell-URL, moderne Rekonstruktion und Toolchain benötigen noch Freigaben durch Forschende/Client. Es wurden weder Seiteninhalte erfasst noch ein Experiment durchgeführt.
+EXP-006 bleibt eine separate gebündelte Architektur-Fallstudie mit einer Seite und ist kein Test nur für semantisches HTML. Quell-URL, moderne Rekonstruktion und Toolchain benötigen noch Freigaben durch Forschende/Client. Es wurden weder Seiteninhalte erfasst noch ein Experiment durchgeführt.
 
 ## Gemeinsame Design-Dokumente
 

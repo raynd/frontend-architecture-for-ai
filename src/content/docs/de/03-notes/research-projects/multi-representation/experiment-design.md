@@ -3,7 +3,7 @@ title: Experimententwurf zur Mehrfachrepräsentation
 description: Entwurf eines kontrollierten Vergleichs CMS- und HTML-basierter Repräsentationen.
 ---
 
-**Entwurf; nicht präregistriert oder durchgeführt.** Datensatz, Tool, Zugriffserlaubnis, Umgebung und kanonische `EXP-###`-ID stehen nicht fest. Ein späteres formales Protokoll an [EXP-001](/de/05-experiments/exp-001/), [EXP-004](/de/05-experiments/exp-004/) und dem [Analyseplan](/de/05-experiments/analysis-plan/) ausrichten, ohne deren Umfang zu ändern.
+**Entwurf; nicht präregistriert oder durchgeführt.** Datensatz, Tool, Zugriffserlaubnis, Umgebung und kanonische `EXP-###`-ID stehen nicht fest. Ein späteres formales Protokoll an [EXP-001](/de/05-experiments/exp-001/), [EXP-005](/de/05-experiments/exp-004/) und dem [Analyseplan](/de/05-experiments/analysis-plan/) ausrichten, ohne deren Umfang zu ändern.
 
 ## Varianten und identifizierbare Vergleiche
 

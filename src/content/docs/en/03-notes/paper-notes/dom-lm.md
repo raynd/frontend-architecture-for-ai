@@ -56,7 +56,7 @@ These outcomes concern learned models' processing of HTML and DOM structure unde
 
 For claims about a frontend architecture intervention, the evidence is **limited/indirect (Level C)**: the paper compares learned representations and task models, not frontend variants. It does not show that semantic HTML, fewer wrappers, SSR/SSG, or any particular component architecture improves extraction from the web. It establishes no benefit for rankings, GEO/AEO visibility, RAG retrieval, answers, or citations.
 
-This literature can motivate measuring source and rendered DOM structure in [EXP-005](/en/05-experiments/exp-005/), while leaving causal attribution to a suitably controlled experiment. It does not change a hypothesis status, create a project finding, or validate a guideline.
+This literature can motivate measuring source and rendered DOM structure in [EXP-006](/en/05-experiments/exp-005/), while leaving causal attribution to a suitably controlled experiment. It does not change a hypothesis status, create a project finding, or validate a guideline.
 
 ## Claims cited and source locations
 

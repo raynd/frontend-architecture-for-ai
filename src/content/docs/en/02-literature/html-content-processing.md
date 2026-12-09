@@ -49,7 +49,7 @@ Preservation can mean retaining words, section ancestry, list membership, table 
 
 Source HTML, rendered DOM, cleaned HTML, plain text, Markdown, and structured records are not interchangeable. Markdown can represent headings, lists, and links, but a converter chooses what to retain. Structured data can add another representation without proving that a downstream consumer uses it.
 
-For [EXP-001](/en/05-experiments/exp-001/) and [EXP-004](/en/05-experiments/exp-004/), a future evaluation should preserve intermediate artifacts and document parser version, visibility rules, extraction target, retained metadata, tokenization, chunk boundaries, and context limits. This is a measurement proposal, not a completed procedure or new experiment.
+For [EXP-001](/en/05-experiments/exp-001/) and [EXP-005](/en/05-experiments/exp-004/), a future evaluation should preserve intermediate artifacts and document parser version, visibility rules, extraction target, retained metadata, tokenization, chunk boundaries, and context limits. This is a measurement proposal, not a completed procedure or new experiment.
 
 The research question is whether preserved relationships improve declared extraction, retrieval, or answer outcomes under controlled conditions. Availability, extraction, retrieval, answer quality, and citation support must remain separate.
 

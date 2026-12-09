@@ -3,7 +3,7 @@ title: Multi-representation experiment design
 description: Draft controlled comparison of CMS-derived and HTML-derived representations.
 ---
 
-**Draft; not preregistered or run.** No dataset, tool, access permission, execution environment or canonical `EXP-###` has been assigned. Align any future formal protocol with [EXP-001](/en/05-experiments/exp-001/), [EXP-004](/en/05-experiments/exp-004/) and the [analysis plan](/en/05-experiments/analysis-plan/); do not change their scope.
+**Draft; not preregistered or run.** No dataset, tool, access permission, execution environment or canonical `EXP-###` has been assigned. Align any future formal protocol with [EXP-001](/en/05-experiments/exp-001/), [EXP-005](/en/05-experiments/exp-004/) and the [analysis plan](/en/05-experiments/analysis-plan/); do not change their scope.
 
 ## Variants and identifiable contrasts
 

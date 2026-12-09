@@ -20,7 +20,7 @@ Die dokumentweite Hierarchie und lokale Beziehungen zwischen zusammengehörigen 
 
 Die Extraktion beim Web Scraping ist ein Kontext, in dem dieser Kandidat geprüft werden kann. Ob die Struktur einem bestimmten Extractor hilft, relevante Inhalte und Beziehungen zu erhalten, bleibt eine empirische Frage.
 
-DOM-LM und SimpDOM zeigen, dass gelernte Modelle DOM-Baum- oder Kontextinformationen benachbarter Knoten in bestimmten Extraktions- und Fragebeantwortungs-Benchmarks nutzen können ([PAPER-003: DOM-LM](/de/03-notes/paper-notes/dom-lm/), [PAPER-002: SimpDOM](/de/03-notes/paper-notes/simpdom/)). Keine der Studien vergleicht Frontend-Implementierungen oder semantisches mit generischem Markup; GEO-/AEO-Ergebnisse wurden ebenfalls nicht untersucht. Dies ist ein forschungsbasierter Kandidat, keine freigegebene Guideline. EXP-005 kann eine Gesamttransformation der Architektur untersuchen, aber allein keinen beobachteten Effekt einer einzelnen Strukturentscheidung zuordnen.
+DOM-LM und SimpDOM zeigen, dass gelernte Modelle DOM-Baum- oder Kontextinformationen benachbarter Knoten in bestimmten Extraktions- und Fragebeantwortungs-Benchmarks nutzen können ([PAPER-003: DOM-LM](/de/03-notes/paper-notes/dom-lm/), [PAPER-002: SimpDOM](/de/03-notes/paper-notes/simpdom/)). Keine der Studien vergleicht Frontend-Implementierungen oder semantisches mit generischem Markup; GEO-/AEO-Ergebnisse wurden ebenfalls nicht untersucht. Dies ist ein forschungsbasierter Kandidat, keine freigegebene Guideline. EXP-006 kann eine Gesamttransformation der Architektur untersuchen, aber allein keinen beobachteten Effekt einer einzelnen Strukturentscheidung zuordnen.
 
 ### Veranschaulichende Markup-Vergleiche
 

@@ -24,7 +24,7 @@ Develop technology-independent, evidence-based frontend architecture guidelines.
 ## Status at a glance
 
 {% research-card title="Current phase" lead="Foundation and research design" %}
-H-001 and EXP-001 are **Active** and being prepared; H-002–H-006 and EXP-002–EXP-005 are **Planned**. Active does not mean confirmed or executed. No experiment results or project findings have been recorded.
+H-001 and EXP-001 are **Active** and being prepared; H-002–H-007 and EXP-002–EXP-006 are **Planned**. Active does not mean confirmed or executed. No experiment results or project findings have been recorded.
 {% /research-card %}
 
 {% research-card title="Progress" lead="1 of 5 lifecycle stages initialized" %}
@@ -34,7 +34,7 @@ H-001 and EXP-001 are **Active** and being prepared; H-002–H-006 and EXP-002�
 {% research-card title="Next steps" lead="Before data collection" %}
 1. Verify content parity across the six paired local legacy/modern page examples and prepare a reviewed reference set.
 2. Freeze H-001/EXP-001 outcomes, relevance and annotation rules, analysis plan, and feasibility/pilot requirements.
-3. Resolve the overlap and dependencies with the separate single-page EXP-005 case study.
+3. Resolve the overlap and dependencies with the separate single-page EXP-006 case study.
 4. Select tools only after measures, permissions, and reproducibility requirements are specified; no implementation or data collection is part of this documentation stage.
 {% /research-card %}
 
@@ -87,30 +87,36 @@ The initial hypotheses are proposals, not established results.
 ---
 
 - H-002
-- [DOM hierarchy and content extraction](/en/04-hypotheses/h-002/)
+- [Semantic HTML and entity–attribute relationships](/en/04-hypotheses/h-002-semantic-html/)
 - {% research-status value="Planned" /%}
 
 ---
 
 - H-003
-- [Rendering strategy and content availability](/en/04-hypotheses/h-003/)
+- [DOM hierarchy and content extraction](/en/04-hypotheses/h-002/)
 - {% research-status value="Planned" /%}
 
 ---
 
 - H-004
-- [Visible HTML and JSON-LD](/en/04-hypotheses/h-004/)
+- [Rendering strategy and content availability](/en/04-hypotheses/h-003/)
 - {% research-status value="Planned" /%}
 
 ---
 
 - H-005
-- [Content architecture and RAG chunking](/en/04-hypotheses/h-005/)
+- [Visible HTML and JSON-LD](/en/04-hypotheses/h-004/)
 - {% research-status value="Planned" /%}
 
 ---
 
 - H-006
+- [Content architecture and RAG chunking](/en/04-hypotheses/h-005/)
+- {% research-status value="Planned" /%}
+
+---
+
+- H-007
 - [Document structure and retrieval quality](/en/04-hypotheses/h-006/)
 - {% research-status value="Planned" /%}
 {% /table %}
@@ -121,7 +127,7 @@ The initial hypotheses are proposals, not established results.
 
 ## Experiment status
 
-EXP-001 is active as a design only and has not been executed. EXP-002–EXP-005 are planned; no experiment has been executed.
+EXP-001 is active as a design only and has not been executed. EXP-002–EXP-006 are planned; no experiment has been executed.
 
 {% table caption="Registered experiments and their current status" %}
 - ID
@@ -133,35 +139,42 @@ EXP-001 is active as a design only and has not been executed. EXP-002–EXP-005 
 
 - EXP-001
 - [Legacy vs. modern HTML architecture](/en/05-experiments/exp-001/)
-- H-001; H-002 related, not isolated
+- H-001; H-003 related, not isolated
 - {% research-status value="Active" /%}
 
 ---
 
 - EXP-002
-- [Rendering strategy](/en/05-experiments/exp-002/)
-- H-003
+- [Semantic HTML and entity relationships](/en/05-experiments/exp-002-entity-relationships/)
+- H-002
 - {% research-status value="Planned" /%}
 
 ---
 
 - EXP-003
-- [Structured data](/en/05-experiments/exp-003/)
+- [Rendering strategy](/en/05-experiments/exp-002/)
 - H-004
 - {% research-status value="Planned" /%}
 
 ---
 
 - EXP-004
-- [Content architecture](/en/05-experiments/exp-004/)
-- H-005, H-006
+- [Structured data](/en/05-experiments/exp-003/)
+- H-005
 - {% research-status value="Planned" /%}
 
 ---
 
 - EXP-005
+- [Content architecture](/en/05-experiments/exp-004/)
+- H-006, H-007
+- {% research-status value="Planned" /%}
+
+---
+
+- EXP-006
 - [Legacy vs. modern content extraction](/en/05-experiments/exp-005/)
-- H-001, H-002 (related; not isolated)
+- H-001, H-003 (related; not isolated)
 - {% research-status value="Planned" /%}
 {% /table %}
 
@@ -179,7 +192,7 @@ No project findings have been recorded. The [evidence matrix](/en/06-evidence/ma
 
 ## Evidence overview
 
-The [evidence matrix](/en/06-evidence/matrix/) contains two claim-specific C assessments of indirect published evidence. All six hypotheses remain at evidence level D; research status is separate (H-001 Active, H-002–H-006 Planned). No project experiment has been run. Levels are assigned as follows:
+The [evidence matrix](/en/06-evidence/matrix/) contains two claim-specific C assessments of indirect published evidence. All seven hypotheses remain at evidence level D; research status is separate (H-001 Active, H-002–H-007 Planned). No project experiment has been run. Levels are assigned as follows:
 
 {% terms %}
 {% term name="A — Strong evidence" %}Multiple high-quality independent studies or robust empirical evidence.{% /term %}

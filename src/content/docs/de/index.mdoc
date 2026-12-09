@@ -24,7 +24,7 @@ Technologieunabhängige, evidenzbasierte Architektur-Leitlinien entwickeln. Wiss
 ## Forschungsstand auf einen Blick
 
 {% research-card title="Aktuelle Phase" lead="Grundlagen und Forschungsdesign" %}
-H-001 und EXP-001 sind **Aktiv** und werden vorbereitet; H-002–H-006 und EXP-002–EXP-005 sind **Geplant**. Aktiv bedeutet weder bestätigt noch durchgeführt. Es liegen keine experimentellen Ergebnisse oder Projekterkenntnisse vor.
+H-001 und EXP-001 sind **Aktiv** und werden vorbereitet; H-002–H-007 und EXP-002–EXP-006 sind **Geplant**. Aktiv bedeutet weder bestätigt noch durchgeführt. Es liegen keine experimentellen Ergebnisse oder Projekterkenntnisse vor.
 {% /research-card %}
 
 {% research-card title="Forschungsfortschritt" lead="1 von 5 Forschungsphasen begonnen" %}
@@ -34,7 +34,7 @@ H-001 und EXP-001 sind **Aktiv** und werden vorbereitet; H-002–H-006 und EXP-0
 {% research-card title="Nächste Schritte" lead="Vor der Datenerhebung" %}
 1. Inhaltsparität der sechs gepaarten lokalen Legacy-/Moderne-Seitenbeispiele prüfen und eine begutachtete Referenzmenge vorbereiten.
 2. Ergebnisse, Relevanz- und Annotationsregeln, Analyseplan sowie Machbarkeits-/Pilotanforderungen für H-001/EXP-001 festlegen.
-3. Überschneidungen und Abhängigkeiten mit der separaten Ein-Seiten-Fallstudie EXP-005 klären.
+3. Überschneidungen und Abhängigkeiten mit der separaten Ein-Seiten-Fallstudie EXP-006 klären.
 4. Tools erst nach Festlegung von Messungen, Berechtigungen und Reproduzierbarkeitsanforderungen auswählen; Implementierung und Datenerhebung gehören nicht zu dieser Dokumentationsphase.
 {% /research-card %}
 
@@ -87,30 +87,36 @@ Die folgenden Hypothesen sind Vorschläge, keine bestätigten Ergebnisse.
 ---
 
 - H-002
-- [DOM-Hierarchie und Inhaltsextraktion](/de/04-hypotheses/h-002/)
+- [Semantisches HTML und Entitäts-Attribut-Beziehungen](/de/04-hypotheses/h-002-semantic-html/)
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-003
-- [Rendering-Strategie und Verfügbarkeit von Inhalten](/de/04-hypotheses/h-003/)
+- [DOM-Hierarchie und Inhaltsextraktion](/de/04-hypotheses/h-002/)
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-004
-- [Sichtbares HTML und JSON-LD](/de/04-hypotheses/h-004/)
+- [Rendering-Strategie und Verfügbarkeit von Inhalten](/de/04-hypotheses/h-003/)
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-005
-- [Content-Architektur und RAG-Chunking](/de/04-hypotheses/h-005/)
+- [Sichtbares HTML und JSON-LD](/de/04-hypotheses/h-004/)
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - H-006
+- [Content-Architektur und RAG-Chunking](/de/04-hypotheses/h-005/)
+- {% research-status value="Planned" label="Geplant" /%}
+
+---
+
+- H-007
 - [Dokumentstruktur und Retrieval-Qualität](/de/04-hypotheses/h-006/)
 - {% research-status value="Planned" label="Geplant" /%}
 {% /table %}
@@ -121,7 +127,7 @@ Die folgenden Hypothesen sind Vorschläge, keine bestätigten Ergebnisse.
 
 ## Experimentstatus
 
-EXP-001 ist nur als Design aktiv und wurde nicht durchgeführt. EXP-002–EXP-005 sind geplant; kein Experiment wurde durchgeführt.
+EXP-001 ist nur als Design aktiv und wurde nicht durchgeführt. EXP-002–EXP-006 sind geplant; kein Experiment wurde durchgeführt.
 
 {% table caption="Registrierte Experimente und ihr aktueller Status" %}
 - ID
@@ -133,35 +139,42 @@ EXP-001 ist nur als Design aktiv und wurde nicht durchgeführt. EXP-002–EXP-00
 
 - EXP-001
 - [Legacy- vs. moderne HTML-Architektur](/de/05-experiments/exp-001/)
-- H-001; H-002 verwandt, nicht isoliert
+- H-001; H-003 verwandt, nicht isoliert
 - {% research-status value="Active" label="Aktiv" /%}
 
 ---
 
 - EXP-002
-- [Rendering-Strategie](/de/05-experiments/exp-002/)
-- H-003
+- [Semantisches HTML und Entitätsbeziehungen](/de/05-experiments/exp-002-entity-relationships/)
+- H-002
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - EXP-003
-- [Strukturierte Daten](/de/05-experiments/exp-003/)
+- [Rendering-Strategie](/de/05-experiments/exp-002/)
 - H-004
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - EXP-004
-- [Content-Architektur](/de/05-experiments/exp-004/)
-- H-005, H-006
+- [Strukturierte Daten](/de/05-experiments/exp-003/)
+- H-005
 - {% research-status value="Planned" label="Geplant" /%}
 
 ---
 
 - EXP-005
+- [Content-Architektur](/de/05-experiments/exp-004/)
+- H-006, H-007
+- {% research-status value="Planned" label="Geplant" /%}
+
+---
+
+- EXP-006
 - [Inhaltsextraktion: bestehende und moderne Website](/de/05-experiments/exp-005/)
-- H-001, H-002 (verwandt; nicht isoliert)
+- H-001, H-003 (verwandt; nicht isoliert)
 - {% research-status value="Planned" label="Geplant" /%}
 {% /table %}
 
@@ -179,7 +192,7 @@ Es wurden noch keine Projekterkenntnisse dokumentiert. Die [Evidenzmatrix](/de/0
 
 ## Evidenzübersicht
 
-Die [Evidenzmatrix](/de/06-evidence/matrix/) enthält zwei aussagenspezifische C-Bewertungen indirekter veröffentlichter Evidenz. Alle sechs Hypothesen bleiben auf Evidenz-Level D; der Forschungsstatus ist davon getrennt (H-001 Aktiv, H-002–H-006 Geplant). Kein Projektexperiment wurde durchgeführt. Die Level werden wie folgt vergeben:
+Die [Evidenzmatrix](/de/06-evidence/matrix/) enthält zwei aussagenspezifische C-Bewertungen indirekter veröffentlichter Evidenz. Alle sieben Hypothesen bleiben auf Evidenz-Level D; der Forschungsstatus ist davon getrennt (H-001 Aktiv, H-002–H-007 Geplant). Kein Projektexperiment wurde durchgeführt. Die Level werden wie folgt vergeben:
 
 {% terms %}
 {% term name="A — Starke Evidenz" %}Mehrere hochwertige, unabhängige Studien oder robuste empirische Evidenz.{% /term %}

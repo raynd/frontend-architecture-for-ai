@@ -1,25 +1,26 @@
 ---
-title: H-006 — Dokumentstruktur und Retrieval-Qualität
-description: Geplante Hypothese zu Dokumentgrenzen und Retrieval-Ergebnissen.
+slug: de/04-hypotheses/h-005
+title: H-006 — Content-Architektur und RAG-Chunking
+description: Geplante Hypothese zu Quellstruktur und nachgelagertem Chunking.
 ---
 
 {% research-status value="Planned" label="Geplant" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
-**H-006 — Dokumentstruktur und Retrieval-Qualität**
+**H-006 — Content-Architektur und RAG-Chunking**
 
 ## Forschungsfrage
 
-Wie wirken sich Dokument- und Abschnittsgrenzen beim Abruf relevanter Webinhalte zu einer Query aus?
+Wie beeinflusst die ursprüngliche Frontend-Content-Struktur die nachgelagerte Dokumentsegmentierung und das RAG-Retrieval?
 
 ## Hypothese
 
-Bei festem Korpus und Retrieval-Prozess könnten kohärente, für Queries relevante Abschnitte die Retrieval-Relevanz im Vergleich zu Strukturen verbessern, die notwendigen Kontext trennen oder nicht zusammengehörige Themen bündeln.
+Gut abgegrenzte, eigenständige Abschnitte mit explizitem Überschriftenkontext könnten relevanten Kontext in einer festgelegten Parser- und Chunking-Pipeline besser bewahren als gleichwertige Inhalte ohne klare Grenzen.
 
 ## Theoretischer Hintergrund
 
-Retrieval arbeitet auf Repräsentationen und Kandidateneinheiten, die von der Pipeline festgelegt werden. Dokumentgrenzen und Kontext können diese Einheiten beeinflussen; die Ergebnisse hängen jedoch von Query und Implementierung ab.
+Quelldokumente können vor dem Retrieval geparst und aufgeteilt werden. Die Zuordnung von Website-DOM zu Chunks hängt von der jeweiligen Pipeline ab und muss untersucht werden.
 
 ## Literatur und vorhandene Evidenz
 
@@ -27,17 +28,17 @@ Retrieval arbeitet auf Repräsentationen und Kandidateneinheiten, die von der Pi
 
 ## Erwartetes Ergebnis
 
-Die verglichenen Abschnittsgrenzen könnten vorab festgelegte Retrieval-Metriken und menschliche Relevanzurteile in der festgelegten Pipeline beeinflussen.
+Bei fester Parsing- und Chunking-Konfiguration könnten manche Strukturvarianten mehr relevanten Überschriftenkontext bewahren und vorab festgelegte Retrieval-Metriken verbessern.
 
 ## Alternative Erklärungen und Gegenargumente
 
-Retrieval-Ergebnisse könnten vor allem durch Begriffe, Embeddings, Indexeinstellungen, Korpusgröße oder Query-Design bestimmt sein. Ergebnisse für ein Query-Set sind möglicherweise nicht übertragbar.
+Chunk-Größe, Overlap, Parser-Implementierung, Embeddings, Query-Formulierung und Korpuszusammensetzung könnten den Quellstruktur-Effekt überwiegen. Ein Parser kann DOM-Semantik entfernen oder ersetzen.
 
 ## Validierungsansatz
 
-Test-Queries und Relevanzbewertungen vorab festlegen, Retrieval bei festen Indexeinstellungen vergleichen und Einzelergebnisse pro Query in [EXP-004](/de/05-experiments/exp-004/) ausweisen.
+Zwischenstände geparster Dokumente und Chunks sichern und gleichwertige Varianten mit festem Retriever in [EXP-005](/de/05-experiments/exp-004/) vergleichen.
 
 ## Zugehörige Experimente und Erkenntnisse
 
-- Geplant: EXP-004.
+- Geplant: EXP-005.
 - Erkenntnisse: keine erfasst.

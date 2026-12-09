@@ -100,7 +100,7 @@ The paper discloses public/research funding in its acknowledgements and partial 
 
 ## Relevance to frontend architecture research
 
-**Project interpretation, not an original paper finding:** HTML relationships may be useful when downstream processing retains and uses them. This motivates examining intermediate representations in [H-005](/en/04-hypotheses/h-005/), [H-006](/en/04-hypotheses/h-006/), and the existing proposed [EXP-004](/en/05-experiments/exp-004/).
+**Project interpretation, not an original paper finding:** HTML relationships may be useful when downstream processing retains and uses them. This motivates examining intermediate representations in [H-006](/en/04-hypotheses/h-005/), [H-007](/en/04-hypotheses/h-006/), and the existing proposed [EXP-005](/en/05-experiments/exp-004/).
 
 For such frontend claims the transfer is **indirect**; a future claim-specific assessment may justify level C, but no blanket evidence level is assigned to the paper and no hypothesis status is changed.
 

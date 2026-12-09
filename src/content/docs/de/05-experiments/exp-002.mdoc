@@ -1,69 +1,85 @@
 ---
-title: EXP-002 — Rendering-Strategie
-description: Geplanter Vergleich clientseitigen, serverseitigen und statischen Renderings.
+slug: de/05-experiments/exp-002-entity-relationships
+title: EXP-002 — Semantisches HTML, Web Scraping und Erhalt von Entitätsbeziehungen
+description: Geplante kontrollierte Studie zu Produkt-Attribut-Zuordnungen und nachgelagertem Retrieval.
 ---
 
 {% research-status value="Planned" label="Geplant" /%}
 
 ## Experiment-ID und Titel
 
-**EXP-002 — Rendering-Strategie**
+**EXP-002 — Semantisches HTML, Web Scraping und Erhalt von Entitätsbeziehungen**
 
-## Ziel und Forschungsfrage
+**Status:** Geplant, nicht durchgeführt. [H-002](/de/04-hypotheses/h-002-semantic-html/) bleibt auf Evidenz-Level D ungeprüft. Es sind keine experimentellen Daten, Ergebnisse oder Schlussfolgerungen erfasst.
 
-Verfügbarkeit im initialen HTML und beobachtetes Crawler-/Extraktionsverhalten bei inhaltsgleichen CSR-, SSR- und SSG-Implementierungen vergleichen. Bezieht sich auf RQ2 und H-003.
+## Ziel und Fragen
 
-## Zugehörige Hypothese
+Untersucht werden soll, ob Unterschiede in semantischem Markup und expliziten Produktgrenzen den Erhalt von Produkt-Attribut-Beziehungen bei Beschaffung, Extraktion und einer kontrollierten nachgelagerten RAG-Pipeline beeinflussen. Dies ist weder ein allgemeiner Scraper-Benchmark noch ein Test kommerzieller KI-Suche.
 
-H-003 — SSR/SSG und Verfügbarkeit von CSR-Inhalten.
+1. **Extraktion:** Werden Produktidentitäten, Namen und Attributwerte gefunden?
+2. **Beziehungen:** Werden Name, Preis, Währung und weitere Attribute jeweils dem richtigen Produkt zugeordnet?
+3. **Repräsentation:** Welche Zuordnungen überstehen Quell-HTML, bereinigtes HTML, Markdown, Klartext und strukturierte Datensätze?
+4. **Retrieval:** Liefert ein festgelegtes Retrieval das richtige Produkt mit zugehörigen Attributen?
+5. **Antworten:** Beantwortet ein festgelegtes lokales LLM produktspezifische Fragen, ohne Attribute benachbarter Produkte zu vermischen?
 
-## Hintergrund
+## Kontrolliertes Design
 
-Rendering-Modi beschreiben den Zeitpunkt der HTML-Erzeugung; Crawler-Fähigkeiten und nachgelagerte Indexierung sind systemspezifisch. Prüfung der initialen Antwort und Crawler-Ergebnisse getrennt berichten.
+Mehrere synthetische Fixtures mit mehreren Produkten und vorab definierter, geprüfter Ground Truth verwenden. Innerhalb jedes Fixtures müssen sichtbare Fakten, Wortlaut, Produktzahl und Textreihenfolge exakt gleich bleiben; mehrere Attribute sowie gegebenenfalls bewusst ähnliche oder wiederholte Werte vorsehen. Quelldateien und Manifest vor dem Test einfrieren. Die unabhängige Versuchseinheit ist das **Fixture**; seine vier Varianten sind gepaart, Produkte, Attribute, Abfragen, Systeme und Wiederholungsläufe sind verschachtelte Beobachtungen.
 
-## Unabhängige Variable
+| Bedingung | Elementvokabular                                                                  | Produktgruppierung                             |
+| --------- | --------------------------------------------------------------------------------- | ---------------------------------------------- |
+| A         | Generische Elemente                                                               | Explizite, konsistente Produktgrenze           |
+| B         | Geeignete semantische Elemente, z. B. `article`, Überschriften und `dl`/`dt`/`dd` | Gleiche explizite Produktgrenze                |
+| C         | Generische Elemente                                                               | Produktgrenze abgeschwächt oder entfernt       |
+| D         | Geeignete semantische Elemente                                                    | Produktgrenze abgeschwächt oder entfernt       |
+| E         | Gleiches sichtbares HTML wie A                                                    | A plus gültige Schema.org-Product-/Offer-Daten |
 
-Rendering-Strategie: CSR, SSR und SSG.
+Vorab genau festlegen, welche Knoten, Attribute und Grenzen geändert werden. Elementzahl, Verschachtelung und Reihenfolge soweit möglich angleichen; unvermeidbare Änderungen durch semantische Elemente dokumentieren. Prüfen, dass abgeschwächte Varianten nicht durch andere Wrapper, IDs oder maschinenlesbare Attribute eine gleichwertige Produktgruppierung behalten. Der Semantikfaktor vergleicht B−A und D−C; der Gruppierungsfaktor A−C und B−D. Beide einfachen Effekte und ihre Wechselwirkung berichten; gepoolte Effekte erfordern eine vorab festgelegte Analyse mit Wechselwirkung. Die Kontraste schätzen das definierte **Bündel an Markup-Änderungen**, nicht den isolierten Effekt eines einzelnen Tags. Lässt sich Gruppierung nicht ohne Änderung eines weiteren strukturellen Signals abschwächen, verbleibende Vermischung offenlegen und keine unabhängige Identifikation behaupten.
 
-## Abhängige Variablen
+E ist eine separate Erweiterung A gegenüber E mit identischem sichtbarem HTML und denselben Fakten, kein Beleg für einen Effekt der Semantik allein. Gültiges Product-/Offer-Schema festlegen und Syntax sowie Informationsgleichheit vor der Durchführung prüfen. Ein gesonderter explorativer Stresstest mit eingefrorener Produktumordnung oder abgeflachter Repräsentation kann die Abhängigkeit von Textnähe untersuchen; nicht mit konfirmatorischen Ergebnissen vermischen.
 
-**Primärer Kandidat:** Anteil vorab festgelegter Zielfakten, die im initialen Antwort-HTML je Variante verfügbar sind. **Getrennte sekundäre Ergebnisse:** Verfügbarkeit im gerenderten DOM, Extraktion bei aktiviertem/deaktiviertem JavaScript sowie Retrieval nur bei beobachtbaren Ergebnissen. Crawler-Fetch/Rendering getrennt von Suchindexierung oder Antwortnutzung berichten.
+## Stufen und mögliche Werkzeuge
 
-## Kontrollvariablen
+`Quell-HTML → Beschaffung/Abruf → Parsing → Inhaltsextraktion → Informations-/Beziehungsextraktion → bereinigte Repräsentation → Chunking → Indexierung → Retrieval → LLM-Antwort`
 
-Inhalts- und Markup-Parität, URLs und Zugriff, JavaScript-Bundle-Verhalten, Seitensichtbarkeit, Metadaten, Netzwerk und Cache, Wartezeiten, Crawler-Identität, Testdatum und Query-Set.
+Dies ist eine analytische Abfolge, keine zwingende Implementierung. Bereinigung oder Umwandlung kann vor oder innerhalb der Extraktion erfolgen; tatsächliche Reihenfolge dokumentieren und nicht beobachtbare Zwischenstufen nicht als beobachtet ausgeben. Crawling (URL-Entdeckung/-Verfolgung), Abruf, Parsing, Inhaltsauswahl, Fakten-/Beziehungsextraktion und RAG unterscheiden. Alle zugänglichen Ein- und Ausgaben erhalten.
 
-## Versuchsaufbau und Varianten
+- [Firecrawl Scrape](https://docs.firecrawl.dev/features/scrape/) dokumentiert URL-Beschaffung und Ausgaben einschließlich Markdown, bereinigtem HTML, rohem HTML und strukturiertem JSON; Rendering und Extraktion können kombiniert sein. Fähigkeiten von gehosteten und selbst gehosteten Varianten sowie Zugriff auf lokale Fixtures müssen geprüft werden; verborgene Schritte sind nicht beobachtbar. Lokale oder Kundeninhalte nicht ohne Freigabe an Dritte senden.
+- [Crawlee](https://crawlee.dev/docs/introduction) bietet HTTP-/Browser-Crawling, Request-Queues und konfigurierbare Handler und unterstützt auch selbst implementierte Extraktion. Sprachimplementierung, Handler und Konfiguration einfrieren; es ist nicht gleichbedeutend mit einem Inhaltsextraktor.
+- [Beautiful Soup 4](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) parst und navigiert HTML mit einem gewählten Parser; es ist kein Crawler. Parser/Version und Baumkorrekturen erfassen. Ein definierter nachgelagerter Extraktor muss Beziehungen zuordnen.
 
-Äquivalente Seiteninhalte als CSR, SSR und SSG mit angeglichenem semantischem Markup, Text, URL-Pfadstruktur, Metadaten, Zugriffsrichtlinien und clientseitigem Zustand bereitstellen. Hydration dokumentieren und sicherstellen, dass Inhalte unverändert bleiben. Antwort-Header/-Body und gerendertes DOM erfassen. Für deterministische Client-Tests ein kontrolliertes lokales Setup nutzen; externe Crawler nur als eigenständigen Beobachtungsarm testen.
+Für **EXP-002** wurde kein Werkzeug ausgewählt, installiert oder ausgeführt. Vor konfirmatorischen Läufen Kandidaten an synthetischen Fixtures prüfen, Unterschiede in Beschaffung/Ausgabe dokumentieren und gewählte Systeme einfrieren. Wo unterstützt identische erfasste Eingaben verwenden; andernfalls sind Beschaffungs- und Extraktoreffekte nicht unabhängig zuzuordnen.
 
-## Ablauf
+## Ground Truth und Annotation
 
-1. Manifest der Zielfakten, Fixture-Build, Antwortanforderungen, primären Endpunkt und Analyseplan einfrieren.
-2. Sichtbaren Text, Zielfakten, Markup, Metadaten, Antwortcodes und Zugriffsbedingungen auf Äquivalenz prüfen.
-3. Antwort-Header/-Body vor Browserausführung erfassen, anschließend gerenderte DOM-Snapshots unter vorab festgelegter Wartebedingung speichern.
-4. Kontrollierte Clients mit aktiviertem/deaktiviertem JavaScript in randomisierter, geblockter Reihenfolge ausführen; Fehler und Timeouts protokollieren.
-5. Bei Tests externer Crawler Fetch-/Rendering-Beobachtungen und Daten dokumentieren; ohne direkte Evidenz keine Indexierung, Rankings oder Antwortnutzung ableiten.
-6. Initialantwort, gerendertes DOM, Extraktion und Retrieval getrennt vergleichen.
+Vor Werkzeugläufen ein versioniertes maschinenlesbares Manifest je Fixture definieren: Fixture- und Produkt-IDs; kanonische Namen und erwartete Attribut-Slots; normalisierte Werte, Einheiten/Währung; variantenspezifische Quellstellen oder DOM-Pfade; erwartete explizite Beziehungen und Mehrdeutigkeit. `watch_001 → HAS_NAME → Maverick Quartz`, `watch_001 → HAS_PRICE → 695.00`, `watch_001 → HAS_CURRENCY → EUR` sind etwa **illustrative synthetische Einträge**, keine Victorinox-Fakten. Für die Preiszuordnung Wert und Währung gemeinsam bewerten.
 
-## Tools und Metriken
+Prüfende gleichen alle Varianten mit dem Manifest ab und annotieren Ausgaben soweit möglich unabhängig; Identität, Meinungsverschiedenheiten und Einigung dokumentieren. Fehlend, mehrdeutig und nicht zugänglich getrennt markieren, Quellbelege erhalten und explizite Beziehungen von Modellinferenzen unterscheiden. Normalisierung, Eins-zu-eins-Zuordnung und Bewertungsschema vor konfirmatorischen Läufen einfrieren; gleiche Werte verschiedener Produkte bleiben getrennte Slots.
 
-**Tools:** Noch nicht ausgewählt.
+## Endpunkte und Auswertung
 
-**Primärer Kandidat:** Verfügbarkeitsrate der Zielfakten im initialen HTML (verfügbare Zielfakten / alle vorab festgelegten Zielfakten). **Sekundär:** Verfügbarkeit im gerenderten DOM und Extraktionserfolg. Fehlgeschlagene Anfragen und Timeouts je nach vorab festgelegtem Plan im Nenner berücksichtigen oder als explizit fehlende Ergebnisse ausweisen.
+**Primärer Endpunkt:** Zuordnungsgenauigkeit der Produkt-Attribut-Slots der Referenz an der vorab definierten Ausgabe der Beziehungsextraktion vor dem Chunking, getrennt für Semantik- und Gruppierungskontraste: gemeinsam korrekt identifiziertes Produkt, Attribut und zugeordneter normalisierter Wert ÷ alle relevanten Referenz-Slots. Eingaberepräsentation und Adapter dieser primären Stufe einfrieren; die Umwandlung kann der Extraktion vorausgehen. Fehlende, mehrdeutige, falsche und ausgefallene Ausgaben zählen im primären Nenner als nicht erfolgreich; Ursachen separat berichten und eine vorab definierte Sensitivitätsanalyse nur erfolgreicher Läufe ergänzen. TP/FP/FN und sämtliche Nenner dokumentieren.
 
-## Ergebnisse und Interpretation
+Sekundäre Maße, je Fixture × Bedingung × System vor gepaarten Vergleichen berechnet:
 
-Nicht durchgeführt. Keine Ergebnisse dokumentiert.
+| Endpunkt                                   | Definition und Behandlung                                                                                                                                                                                                        |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entitäts- und Attribut-Präzision/Recall/F1 | Eins-zu-eins zugeordnete vorhergesagte und Referenz-Entitätsnennungen bzw. Attributwertvorkommen: Präzision TP/(TP+FP), Recall TP/(TP+FN), F1 als harmonisches Mittel. Werte getrennt von Zuordnungen bewerten.                  |
+| Beziehungs-Präzision/Recall/F1             | Eins-zu-eins-Zuordnung von `(Produkt-ID, Attribut, normalisierter Wert)`-Tripeln; Richtung erhalten, unbelegte Vorhersagen und doppelte Zuordnungen als FP berichten.                                                            |
+| Fehlend, falsch, mehrdeutig                | Jede gegenseitig ausschließende, abschließend bewertete Referenz-Slot-Kategorie ÷ alle relevanten Referenz-Slots; Ausfälle innerhalb fehlender Werte separat berichten.                                                          |
+| Produkt-Preis-Zuordnung                    | Korrektes Produkt, Wert **und Währung** ÷ relevante Referenz-Preis-Slots; fehlende Währung von falschem Wert unterscheiden.                                                                                                      |
+| Grenz-/Strukturerhalt                      | Erhaltene Referenz-Produktgrenzen oder annotierte Beziehungen ÷ Referenzgrenzen bzw. -beziehungen, je Repräsentation; unbelegte vorhergesagte Grenzen separat berichten.                                                         |
+| Retrieval                                  | Je eingefrorener Abfrage: richtiges Produkt und erforderliche Attribute im Top-k-Kontext ÷ beantwortbare Referenzabfragen; reines Produkt-Retrieval und Kontextabschneidung separat berichten.                                   |
+| Antwortqualität                            | Korrektes belegtes Produkt und erforderliche Attribute ÷ beantwortbare Fragen; produktübergreifende und unbelegte Faktenbehauptungen ÷ alle Antwortbehauptungen sowie angemessene Enthaltung ÷ unbeantwortbare Fragen berichten. |
 
-## Einschränkungen
+Undefinierte Nenner sind `N/A`, nicht null. Für jedes eingefrorene System und jede Bedingung zunächst die Slot-Genauigkeit wiederholter Läufe innerhalb jedes Fixtures mitteln und anschließend Fixtures gleich gewichten; jeden einfachen Effekt aus gepaarten Differenzen innerhalb der Fixtures, die Wechselwirkung aus deren Differenz berechnen. Systeme nicht als unabhängige Fixtures zusammenfassen. Fehlgeschlagene und ausgeschlossene Fixtures, fehlende Stufen und nicht anwendbare Fälle explizit berichten; eine unzugängliche Quelle nie als nachweislich fehlend behandeln. Zielbedingungen, primäre einfache Kontraste, Konfidenz-/Unsicherheitsverfahren, Umgang mit Mehrfachvergleichen und Ausschlussregeln vor konfirmatorischen Tests einfrieren. Laufreihenfolge soweit möglich randomisieren, Seed protokollieren und Fixture-Cluster berücksichtigen; wiederholte Ausgaben erhöhen nicht die Zahl unabhängiger Fixtures. Ein Machbarkeitspilot informiert Stichprobengröße und Schwellenwerte; hier werden keine behauptet.
 
-Crawler-Fetch-/Rendering-Zugriff beweist weder Indexierung, Ranking, Retrieval noch Antwortnutzung. CSR kann mit variabler Verzögerung rendern; SSR/SSG können ebenfalls unvollständig oder nicht zugänglich sein. Rendering-Strategie ist mit Implementierung verknüpft, wenn Markup, Inhalt und Transport nicht auf Parität geprüft werden. Externe Systeme können sich unangekündigt ändern.
+## Festes nachgelagertes Verfahren und Reproduzierbarkeit
 
-## Reproduzierbarkeit
+Embedding-Modell/Version, Chunking-Regel, Indexkonfiguration, Retrieval-Einstellungen und Top-k, Abfragemenge, lokales Modell/Version, Prompts, Parameter, Kontextbudget und Bewertungsschema über Bedingungen einfrieren. Dieselben Regeln anwenden statt identische Chunk-Grenzen zu erzwingen; entstehende Chunks und Abschneidungen protokollieren. Versionierte Fixture-HTML-Dateien, Manifest, Rohabrufe, geparste oder anderweitig zugängliche Repräsentationen, bereinigte Ausgaben, extrahierte Datensätze, Chunks, Indizes/Konfiguration, Abfragen, Retrieval-Ergebnisse, Antworten, Bewertungen, Versionen, Zeitpunkte, Fehler, Timeouts und Abweichungen erhalten. Keine verborgenen Zwischendaten erfinden. Synthetische Ground Truth und Adapter vor dem konfirmatorischen Lauf prüfen.
 
-Noch nicht spezifiziert. Build-Artefakt, Hosting, Antwort-Header/-Bodies, JavaScript-/Netzwerkeinstellungen, Wartebedingung, Crawler-Version, randomisierte Laufreihenfolge, Protokollrevision und Datum dokumentieren. Den gemeinsamen [Analyseplan](/de/05-experiments/analysis-plan/) verwenden.
+## Optionale reale Fallstudie und Grenzen
 
-## Zugehörige Paper und Erkenntnisse
+Die [Victorinox-Produktseite](https://www.victorinox.com/de-DE/Produkte/Uhren/Business-Uhren/Maverick-Quartz/p/242097/) und [Uhrenkategorie](https://www.victorinox.com/de-DE/Produkte/Uhren/c/TP/) sind mögliches Folgematerial, nicht der einzige Datensatz und keine verifizierten Beobachtungen. Erfassung benötigt Forschungsfreigabe, Prüfung von Nutzungsbedingungen/Zugriffsregeln und ein dokumentiertes begrenztes Protokoll; Inhaltsänderungen dokumentieren und Fallbeobachtungen von synthetischen Kausalkontrasten trennen. Für diesen Eintrag wurden keine Seitendaten erhoben.
 
-Keine geprüften Paper oder Erkenntnisse verknüpft.
+Werkzeug-/Versionswahl, Fixture-Zahl, Verfügbarkeit der Prüfenden, primäre Aggregation und lokales Modell sind offen. Lokale Ergebnisse können keine undokumentierten Pipelines von Suchmaschinen oder KI-Assistenten belegen. [EXP-001](/de/05-experiments/exp-001/) untersucht einen zusammengesetzten Vergleich; [EXP-004](/de/05-experiments/exp-003/) untersucht separat strukturierte Daten und [EXP-005](/de/05-experiments/exp-004/) Inhaltsstruktur und Retrieval.

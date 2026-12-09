@@ -47,9 +47,9 @@ Dies sind von der Autorenschaft berichtete Ergebnisse für das getestete Modell,
 
 **Projektinterpretation:** SimpDOM zeigt beispielhaft, wie ein gelerntes Extraktionsmodell DOM-Nachbarschaft, Tag-/Pfad- und Positionsmerkmale für eine definierte Informationsextraktionsaufgabe verwendet. Die Studie stützt die Messung struktureller Beziehungen als mögliche Erklärungsvariablen, nicht die Empfehlung, den DOM zu minimieren oder semantische Elemente für KI-Systeme hinzuzufügen.
 
-Für Aussagen über Frontend-Architektur ist dies **begrenzte/indirekte Evidenz (Level C)**: Gemessen wird eine Modellrepräsentation, keine kontrollierte Änderung des Website-Frontends. Die Studie belegt weder besseres Suchranking, Retrieval, generierte Antworten, KI-Sichtbarkeit noch Zitierungen. Status von H-001 und H-002 bleibt unverändert; es entsteht kein Projekt-Finding und keine validierte Guideline.
+Für Aussagen über Frontend-Architektur ist dies **begrenzte/indirekte Evidenz (Level C)**: Gemessen wird eine Modellrepräsentation, keine kontrollierte Änderung des Website-Frontends. Die Studie belegt weder besseres Suchranking, Retrieval, generierte Antworten, KI-Sichtbarkeit noch Zitierungen. Status von H-001 und H-003 bleibt unverändert; es entsteht kein Projekt-Finding und keine validierte Guideline.
 
-Die Quelle kann [EXP-005](/de/05-experiments/exp-005/) informieren, indem sie die getrennte Messung von Baumbeziehungen und Extraktorausgaben motiviert. Der gebündelte A/B-Vergleich bleibt dabei von einem Kausaltest einzelner Markup-Merkmale getrennt.
+Die Quelle kann [EXP-006](/de/05-experiments/exp-005/) informieren, indem sie die getrennte Messung von Baumbeziehungen und Extraktorausgaben motiviert. Der gebündelte A/B-Vergleich bleibt dabei von einem Kausaltest einzelner Markup-Merkmale getrennt.
 
 ## Belegte Aussagen und Fundstellen
 
@@ -64,4 +64,4 @@ Die Quelle kann [EXP-005](/de/05-experiments/exp-005/) informieren, indem sie di
 1. Nutzt ein allgemeiner Extraktor dieselben DOM-Beziehungen wie ein trainierter Knotenklassifikator?
 2. Welche einzelnen Signale (Text, Nachbarknoten, Tag/Pfad, Position) sind in einer kontrollierten Ablation bei identischem Seiteninhalt relevant?
 3. Bleiben die Ergebnisse bei aktuellen, gerenderten Seiten und mehrsprachigen oder nicht templatebasierten Inhalten bestehen?
-4. Kann EXP-005 frontendbezogene Unterschiede messen, ohne gebündelte Änderungen einem einzelnen Merkmal zuzuschreiben?
+4. Kann EXP-006 frontendbezogene Unterschiede messen, ohne gebündelte Änderungen einem einzelnen Merkmal zuzuschreiben?

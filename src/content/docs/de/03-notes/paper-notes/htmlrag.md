@@ -100,7 +100,7 @@ Das Paper nennt öffentliche beziehungsweise Forschungsförderung in der Danksag
 
 ## Relevanz für Frontend-Architekturforschung
 
-**Projektinterpretation, kein ursprünglicher Paperbefund:** HTML-Beziehungen könnten nützlich sein, wenn nachgelagerte Verarbeitung sie bewahrt und nutzt. Dies motiviert die Untersuchung von Zwischenrepräsentationen zu [H-005](/de/04-hypotheses/h-005/), [H-006](/de/04-hypotheses/h-006/) und dem bereits vorgeschlagenen [EXP-004](/de/05-experiments/exp-004/).
+**Projektinterpretation, kein ursprünglicher Paperbefund:** HTML-Beziehungen könnten nützlich sein, wenn nachgelagerte Verarbeitung sie bewahrt und nutzt. Dies motiviert die Untersuchung von Zwischenrepräsentationen zu [H-006](/de/04-hypotheses/h-005/), [H-007](/de/04-hypotheses/h-006/) und dem bereits vorgeschlagenen [EXP-005](/de/05-experiments/exp-004/).
 
 Für solche Frontend-Aussagen ist die Übertragung **indirekt**; eine spätere aussagenspezifische Bewertung könnte Level C rechtfertigen. Dem Paper wird kein pauschales Evidenz-Level zugewiesen, und kein Hypothesenstatus ändert sich.
 

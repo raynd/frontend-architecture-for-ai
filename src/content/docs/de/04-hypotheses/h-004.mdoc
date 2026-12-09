@@ -1,25 +1,26 @@
 ---
-title: H-004 — JSON-LD und sichtbares HTML
-description: Geplante Hypothese zum Zusatznutzen strukturierter Daten gegenüber sichtbaren Inhalten.
+slug: de/04-hypotheses/h-003
+title: H-004 — Rendering-Strategie
+description: Geplante Hypothese zum Vergleich von Client- und Server-Rendering.
 ---
 
 {% research-status value="Planned" label="Geplant" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
-**H-004 — JSON-LD und semantisches HTML**
+**H-004 — SSR/SSG und Verfügbarkeit von CSR-Inhalten**
 
 ## Forschungsfrage
 
-Verbessern strukturierte Daten die Antwortqualität und das Verständnis von Entitäten, wenn dieselben Informationen bereits im sichtbaren HTML enthalten sind?
+Wie beeinflussen CSR, SSR und SSG die Verfügbarkeit relevanter Inhalte für Crawler und Retrieval-Systeme?
 
 ## Hypothese
 
-Konsistentes JSON-LD zusätzlich zu gleichwertigen sichtbaren Inhalten könnte bei manchen getesteten Systemen die Extraktion von Entitäten oder das Erkennen von Beziehungen verbessern.
+Wenn äquivalente Inhalte bereits in der initialen HTML-Antwort enthalten sind, könnten SSR und SSG diese für Clients ohne JavaScript-Ausführung zuverlässiger verfügbar machen als eine CSR-Variante, die JavaScript benötigt.
 
 ## Theoretischer Hintergrund
 
-Strukturierte Daten codieren Eigenschaften und Beziehungen explizit. Valides Markup, Unterstützung durch Verbraucher und Auswirkungen auf nachgelagerte Antworten sind voneinander getrennte Annahmen.
+Rendering-Strategien unterscheiden sich darin, wann HTML erzeugt wird. Das tatsächliche Crawler-Verhalten hängt von Client, Ausführungsrichtlinien, Timing und Indexierungsprozess ab.
 
 ## Literatur und vorhandene Evidenz
 
@@ -27,15 +28,15 @@ Noch nicht ausgewertet; Quellen und Evidenz sind nicht verknüpft.
 
 ## Erwartetes Ergebnis
 
-Die Variante HTML plus JSON-LD könnte gegenüber HTML allein messbare Unterschiede bei der Entitäts- oder Beziehungsextraktion zeigen; Auswirkungen auf Antwortqualität und Zitierungen sind unbekannt.
+HTML der ersten Antwort und kontrollierte Extraktion ohne JavaScript sollten die Varianten unterscheiden; Crawler- und Retrieval-Ergebnisse sind noch zu untersuchen.
 
 ## Alternative Erklärungen und Gegenargumente
 
-Systeme könnten JSON-LD ignorieren, sichtbaren Text bevorzugen oder externe Quellen nutzen. Inkonsistentes Markup, Duplikate oder mehrdeutige Entitäten könnten Ergebnisse beeinflussen.
+Manche Crawler führen JavaScript aus; SSR/SSG-Seiten können dennoch durch Zugriff, Fehler oder Timing scheitern. Hydration, Caching, Netzwerkverhalten und Inhaltparität sind mögliche Störfaktoren.
 
 ## Validierungsansatz
 
-Parität und Validität prüfen und die Varianten „nur sichtbares HTML“, „sichtbares HTML plus JSON-LD“ sowie „zusätzliche Beziehungen“ in [EXP-003](/de/05-experiments/exp-003/) vergleichen.
+Inhaltsparität sicherstellen, Antwort-HTML und gerendertes Ergebnis prüfen, Crawler-Konfiguration dokumentieren und [EXP-003](/de/05-experiments/exp-002/) verwenden.
 
 ## Zugehörige Experimente und Erkenntnisse
 

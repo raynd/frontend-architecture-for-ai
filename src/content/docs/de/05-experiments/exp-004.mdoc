@@ -1,59 +1,57 @@
 ---
-title: EXP-004 — Content-Architektur
-description: Geplanter Vergleich von Abschnittsgrenzen, Chunking und Retrieval.
+slug: de/05-experiments/exp-003
+title: EXP-004 — Strukturierte Daten
+description: Geplanter Vergleich sichtbarer Inhalte mit JSON-LD-Entitätsinformationen.
 ---
 
 {% research-status value="Planned" label="Geplant" /%}
 
 ## Experiment-ID und Titel
 
-**EXP-004 — Content-Architektur**
+**EXP-004 — Strukturierte Daten**
 
 ## Ziel und Forschungsfrage
 
-Untersuchen, wie die Organisation von Quellinhalten Parsing, Segmentierung, Chunk-Kontext und Retrieval in einer festgelegten Pipeline beeinflusst. Bezieht sich auf RQ4 sowie H-005 und H-006.
+Prüfen, ob konsistente strukturierte Daten die Extraktion von Entitäten, Antwortgenauigkeit oder Zitierverhalten verändern, wenn die entsprechenden Fakten bereits sichtbar sind. Bezieht sich auf RQ3 und H-005.
 
-## Zugehörige Hypothesen
+## Zugehörige Hypothese
 
-- H-005 — Content-Architektur und RAG-Chunking
-- H-006 — Dokumentstruktur und Retrieval-Qualität
+H-005 — JSON-LD und sichtbares HTML.
 
 ## Hintergrund
 
-Nachgelagerte Parser können die Quellstruktur verändern. Dieses Experiment muss Zwischenrepräsentationen untersuchen und darf Ergebnisse ohne weitere Evidenz nicht über die festgelegte Pipeline hinaus verallgemeinern.
+Strukturierte Daten können Eigenschaften und Beziehungen von Entitäten explizit ausdrücken. Syntaxvalidität, Verarbeitung durch Systeme und Auswirkungen auf Antworten sind unterschiedliche Ergebnisse.
 
 ## Unabhängige Variablen
 
-**Primärer Faktor:** vor dem Pilotversuch festgelegte Dokumentstruktur (z. B. explizite Abschnittsgrenzen und Erhalt des Überschriftenkontexts vs. eine inhaltsgleiche flachere Struktur). Chunk-Größe, Overlap, Embedding oder Retriever im primären Quellstrukturvergleich nicht variieren.
-
-**Getrennter Faktor/Erweiterung:** Chunking-Strategie kann nach Messung des Parser-Effekts in einer separaten faktoriellen oder Folgestudie getestet werden.
+**Primärer Formatvergleich:** A: nur sichtbares HTML; B: identisches sichtbares HTML plus JSON-LD, das ausschließlich dieselben Fakten codiert. **Getrennter Vergleich des Informationsgehalts:** C: sichtbares HTML plus JSON-LD mit zusätzlichen, ausdrücklich definierten Entitätsbeziehungen. A vs. B schätzt Format-/Verfügbarkeitsunterschiede; B vs. C verändert den Informationsgehalt und ist kein Beleg für einen JSON-LD-Formateffekt.
 
 ## Abhängige Variablen
 
-Integrität geparster Inhalte, Erhalt von Überschriftenkontext, Segmentierungs-/Chunk-Merkmale, Retrieval-Relevanz sowie gegebenenfalls Antwort- und Zitierergebnisse.
+Entitäts-/Eigenschaftsextraktion, Erkennung von Beziehungen, Antwortkorrektheit und Zitierbelegkraft; jeweils anhand vorab definierter Kriterien.
 
 ## Kontrollvariablen
 
-Quellfakten und Formulierungen, Korpusgröße, Parser, Chunking-Konfiguration, Embeddings, Index/Retriever, Query-Set, relevante Einheiten und Einstellungen der Generierung.
+Sichtbarer Text, Entitätskennungen und Bezeichnungen, Seitenstruktur, Quell-URL, Query-Set, System-/Tool-Konfiguration, Schema-Vokabular und -Validität sowie Testdatum.
 
 ## Versuchsaufbau und Varianten
 
-Zwei verknüpfte, aber getrennte Untersuchungsstränge durchführen: (1) Parser-/Segmentierungsstrang, der Quellstrukturen vergleicht und alle Zwischenrepräsentationen archiviert; (2) kontrollierter Retrieval-Strang, der entstehende Chunks mit einer eingefrorenen Chunking-/Embedding-/Retrieval-Konfiguration indexiert. Gleichwertige Inhalte mit vorab definierten Strukturen erstellen. Eine spätere faktorielle Erweiterung kann Quellstruktur mit Chunking-Strategie kombinieren, muss aber separat geplant und analysiert werden.
+Abgestimmte Fixtures anhand eines definierten Entitätsdatensatzes erstellen. Alle Fakten im primären A/B-Vergleich müssen äquivalent, sichtbar und konsistent codiert sein. JSON-LD mit sichtbaren Inhalten abgleichen. Nur in C enthaltene Beziehungen, deren unabhängige Verifizierung und den separaten Eingriff in den Informationsgehalt dokumentieren.
 
 ## Ablauf
 
-1. Quellstruktur-Varianten, Testkorpus, Queries, Gold-Labels der Relevanz, primären Endpunkt und Analyseplan definieren.
-2. Faktenparität vor dem Parsing prüfen; jede Variante parsen und Quelle, extrahierten Text, Grenzen und Chunks archivieren.
-3. Parser-/Segmentierungsergebnisse vor dem Aufbau eines Retrieval-Index bewerten.
-4. Chunks mit eingefrorenen nachgelagerten Einstellungen indexieren; Laufreihenfolge randomisieren und Indexkonfiguration sowie Query-Protokolle sichern.
-5. Retrieval anhand der eingefrorenen Relevanz-Labels bewerten und Fehler nach Query und Chunk-Kontext untersuchen.
-6. Parsing/Segmentierung und Retrieval als getrennte Ergebnisse berichten. Eine Retrieval-Differenz nicht der Quellstruktur zuschreiben, wenn Zwischenrepräsentation oder Indexkonfiguration nicht bekannt ist.
+1. Ground Truth zu Entitäten/Fakten, Query-Set, A/B-Formatvergleich, C-Informationsvergleich, primären Endpunkt und Analyseplan einfrieren.
+2. HTML- und JSON-LD-Syntax, Kennungen und Konsistenz validieren; externe Vokabulare und Validator-Versionen dokumentieren.
+3. Parität sichtbarer Inhalte bestätigen und erwartete Entitätsfakten/-beziehungen vor dem Test annotieren.
+4. Laufreihenfolge randomisieren und A/B als bestätigenden Vergleich ausführen. B/C separat durchführen und als Vergleich zusätzlicher Informationen kennzeichnen.
+5. Exakte Extraktionsergebnisse, Antworten und aussagenbezogene Zitate erfassen; mit demselben eingefrorenen Raster bewerten.
+6. Extraktion, Antworten und Zitierungen getrennt nach Entität, Query, System und Laufdatum berichten.
 
 ## Tools und Metriken
 
 **Tools:** Noch nicht ausgewählt.
 
-**Primärer Kandidat:** Erhalt von Überschriften/Kontext oder Vollständigkeit der Zielfakten in geparster/Chunk-Repräsentation. **Retrieval sekundär:** vorab ausgewähltes Recall@k oder nDCG anhand eingefrorener Relevanz-Labels. Nach Pilotierung eine primäre Metrik pro Strang auswählen; Antwort- und Zitiermetriken benötigen eine separat vorab geplante Generierungsstufe.
+**Primärer Kandidat:** F1 der Entitäts-/Eigenschaftsextraktion für A/B; nach Pilotierung auswählen und vor bestätigendem Test festschreiben. **Sekundär:** Genauigkeit von Beziehungen, Korrektheit/Vollständigkeit der Antworten und aussagenbezogener Zitierbeleg. B/C als separaten Vergleich analysieren und nicht mit dem Formateffekt zusammenfassen.
 
 ## Ergebnisse und Interpretation
 
@@ -61,12 +59,12 @@ Nicht durchgeführt. Keine Ergebnisse dokumentiert.
 
 ## Einschränkungen
 
-Ergebnisse hängen von Parser, Chunker, Korpus, Query-Set, Embedding-/Retrieval-Konfiguration und Bewertungsurteilen ab. Eine lokale RAG-Pipeline entspricht keinem undurchsichtigen kommerziellen System. Werden Chunking und Quellstruktur gleichzeitig geändert, lassen sich Effekte ohne faktorielles oder anderweitig identifiziertes Design nicht trennen.
+Systemunterstützung kann unbekannt sein; valides Markup belegt keine Verarbeitung. Zusätzliche Beziehungen in C verändern den Informationsgehalt, nicht nur das Format. Indexierungsverzögerungen, externes Wissen, Entitätspopularität und Cache-Zustand können Antworten beeinflussen. Kontrollierte Extraktions-Pipeline getrennt von externen Systembeobachtungen behandeln.
 
 ## Reproduzierbarkeit
 
-Noch nicht spezifiziert. Quellvarianten, Parser-/Chunker-/Retriever-Versionen und Einstellungen, Korpus-/Query-Versionen, Laufreihenfolge, Protokollrevision, Skripte und Rohdaten einfrieren. Den gemeinsamen [Analyseplan](/de/05-experiments/analysis-plan/) verwenden.
+Noch nicht spezifiziert. Schema-/Kontextversion, Validator, Datenherkunft, Tool-/Systemversionen, Randomisierung, Protokollrevision, Laufdatum und Rohdaten dokumentieren. Den gemeinsamen [Analyseplan](/de/05-experiments/analysis-plan/) verwenden.
 
 ## Zugehörige Paper und Erkenntnisse
 
-[PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) liefert indirekten Kontext zur nachgelagerten Repräsentation, untersucht aber nicht den Frontend-Eingriff von EXP-004. Projekterkenntnisse sind nicht dokumentiert.
+Keine geprüften Paper oder Erkenntnisse verknüpft.

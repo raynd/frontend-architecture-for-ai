@@ -13,4 +13,4 @@ Schema.org, JSON-LD, Entitätsbeziehungen, strukturierte Metadaten und Konsisten
 - Bieten strukturierte Daten einen messbaren Zusatznutzen, wenn äquivalente sichtbare Inhalte vorhanden sind?
 - Wie werden Abweichungen, veraltete Werte und nicht belegte Beziehungen behandelt?
 
-Es ist keine GEO-/AEO-Empfehlung freigegeben. Siehe [EXP-003](/de/05-experiments/exp-003/).
+Es ist keine GEO-/AEO-Empfehlung freigegeben. Siehe [EXP-004](/de/05-experiments/exp-003/).

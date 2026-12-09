@@ -1,25 +1,26 @@
 ---
-title: H-004 — JSON-LD and Visible HTML
-description: Planned hypothesis about structured data beyond equivalent visible content.
+slug: en/04-hypotheses/h-003
+title: H-004 — Rendering Strategy
+description: Planned hypothesis comparing client and server rendering.
 ---
 
 {% research-status value="Planned" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
-**H-004 — JSON-LD vs. visible semantic HTML**
+**H-004 — SSR/SSG vs. CSR content availability**
 
 ## Research question
 
-Does structured data improve answer quality and entity understanding when the same information is already available in visible HTML content?
+How do CSR, SSR, and SSG affect meaningful content availability to crawlers and retrieval systems?
 
 ## Hypothesis statement
 
-Adding consistent JSON-LD to equivalent visible content may improve entity extraction or relationship identification in some evaluated systems.
+When equivalent content is present in the initial HTML response, SSR and SSG may make that content available to clients that do not execute page JavaScript more consistently than a CSR variant that requires JavaScript execution.
 
 ## Theoretical background
 
-Structured data encodes explicit properties and relationships. Valid markup, consumer support, and downstream answer impact are separate propositions.
+Rendering strategies differ in when HTML content is produced. Actual crawler behavior depends on the client, execution policy, timing, and indexing pipeline.
 
 ## Supporting literature and existing evidence
 
@@ -27,15 +28,15 @@ Not yet assessed; no evidence or source records are linked.
 
 ## Expected outcome
 
-The HTML-plus-JSON-LD variant may produce measurable differences in entity or relationship extraction versus HTML alone; effect on answer quality and citations is unknown.
+The initial-response HTML and controlled no-JavaScript extraction measures are expected to distinguish variants; crawler and retrieval outcomes remain to be tested.
 
 ## Alternative explanations and potential counterarguments
 
-Systems may ignore JSON-LD, rely on visible text, or use external sources. Results may reflect inconsistent markup, duplicates, or entity ambiguity.
+Some crawlers execute JavaScript; SSR/SSG pages can still fail due to access, errors, or timing. Hydration, caching, network behavior, and content parity can confound results.
 
 ## Validation approach
 
-Verify parity and validity, compare visible-only, visible-plus-JSON-LD, and relationship variants under [EXP-003](/en/05-experiments/exp-003/).
+Use content parity checks, inspect response HTML and rendered output, record crawler/tool configurations, and follow [EXP-003](/en/05-experiments/exp-002/).
 
 ## Related experiments and findings
 

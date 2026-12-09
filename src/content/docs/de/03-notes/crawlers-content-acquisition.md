@@ -67,13 +67,13 @@ robots.txt, Canonical-URLs, Sitemaps und strukturierte Daten nicht als austausch
 
 Das vorgeschlagene Framework eignet sich als Fragenkarte, nicht als neuer Projektname, freigegebener Standard oder Ersatz des bestehenden Forschungslebenszyklus.
 
-- **Verfügbarkeit:** [EXP-002](/de/05-experiments/exp-002/) kann initiale und gerenderte Inhalte unter definierten Clients vergleichen. [Google dokumentiert JavaScript-Rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics); dies belegt keine Rendering-Unterstützung anderer Anbieter. Initiale HTML-Verfügbarkeit ist ein Kandidat für Robustheit, kein garantierter Zitationsvorteil.
-- **Extraktion und Beziehungen:** [EXP-001](/de/05-experiments/exp-001/) vergleicht sechs gepaarte lokale Legacy-/Moderne-Seitenbeispiele als zusammengesetzten Architekturkontrast; semantisches Markup oder ein anderes Einzelmerkmal wird nicht isoliert. [EXP-005](/de/05-experiments/exp-005/) bleibt eine separate geplante Ein-Seiten-Fallstudie mit Rekonstruktion. DOM-Struktur, Barrierefreiheit und gemessene Extraktion sind unterschiedliche Ergebnisse. „Mehr semantische Elemente“ ist kein Korrektheitsscore.
-- **Strukturierte Fakten und Segmentierung:** [EXP-003](/de/05-experiments/exp-003/) für strukturierte Daten und [EXP-004](/de/05-experiments/exp-004/) für Quellstruktur und nachgelagertes Retrieval nutzen. DOM-Abschnitte müssen nicht zu Anbieter-Chunks werden; Embeddings implizieren keine einzig optimale Formulierung.
-- **Content/Noise:** Der vorgeschlagene Anteil relevanter Inhalte an allen extrahierten Inhalten entspricht bei gleichen Einheiten, Zuordnungen und Relevanzdefinitionen der primären Content Density von EXP-005. Er ist weder unabhängige Evidenz noch Anbieterranking-Metrik. Ergänzende, versteckte, rechtliche oder Oberflächeninhalte sind nicht automatisch Noise.
+- **Verfügbarkeit:** [EXP-003](/de/05-experiments/exp-002/) kann initiale und gerenderte Inhalte unter definierten Clients vergleichen. [Google dokumentiert JavaScript-Rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics); dies belegt keine Rendering-Unterstützung anderer Anbieter. Initiale HTML-Verfügbarkeit ist ein Kandidat für Robustheit, kein garantierter Zitationsvorteil.
+- **Extraktion und Beziehungen:** [EXP-001](/de/05-experiments/exp-001/) vergleicht sechs gepaarte lokale Legacy-/Moderne-Seitenbeispiele als zusammengesetzten Architekturkontrast; semantisches Markup oder ein anderes Einzelmerkmal wird nicht isoliert. [EXP-006](/de/05-experiments/exp-005/) bleibt eine separate geplante Ein-Seiten-Fallstudie mit Rekonstruktion. DOM-Struktur, Barrierefreiheit und gemessene Extraktion sind unterschiedliche Ergebnisse. „Mehr semantische Elemente“ ist kein Korrektheitsscore.
+- **Strukturierte Fakten und Segmentierung:** [EXP-004](/de/05-experiments/exp-003/) für strukturierte Daten und [EXP-005](/de/05-experiments/exp-004/) für Quellstruktur und nachgelagertes Retrieval nutzen. DOM-Abschnitte müssen nicht zu Anbieter-Chunks werden; Embeddings implizieren keine einzig optimale Formulierung.
+- **Content/Noise:** Der vorgeschlagene Anteil relevanter Inhalte an allen extrahierten Inhalten entspricht bei gleichen Einheiten, Zuordnungen und Relevanzdefinitionen der primären Content Density von EXP-006. Er ist weder unabhängige Evidenz noch Anbieterranking-Metrik. Ergänzende, versteckte, rechtliche oder Oberflächeninhalte sind nicht automatisch Noise.
 - **Öffentliche Sichtbarkeit:** Ein späterer Anbietervergleich benötigt explizite Produkte, aktivierte Tools, Abfragesätze, Beobachtungszeitraum, Indexierungsbedingungen, Berechtigungen und Annotation der Quellenstützung. Eine Zitierung allein verrät keinen Beschaffungsweg; ihr Fehlen belegt keinen fehlgeschlagenen Crawl.
 
-Diese Notiz ergänzt, startet oder erweitert kein Experiment. Der vorgeschlagene Drei-Varianten-Vergleich vermischt Semantik, Tiefe und Rendering; das aktuelle zusammengesetzte Design von EXP-001 isoliert diese Faktoren nicht, EXP-002 untersucht Rendering separat. Auch die Beispiele mit umgeschriebenen Inhalten verändern Wortlaut und Fakten und sind somit keine inhaltsgleichen experimentellen Fixtures. Keine GEO-/AEO-Guideline wird freigegeben.
+Diese Notiz ergänzt, startet oder erweitert kein Experiment. Der vorgeschlagene Drei-Varianten-Vergleich vermischt Semantik, Tiefe und Rendering; das aktuelle zusammengesetzte Design von EXP-001 isoliert diese Faktoren nicht, EXP-003 untersucht Rendering separat. Auch die Beispiele mit umgeschriebenen Inhalten verändern Wortlaut und Fakten und sind somit keine inhaltsgleichen experimentellen Fixtures. Keine GEO-/AEO-Guideline wird freigegeben.
 
 ## Discovery, Crawling, Indexierung und Ranking
 
@@ -121,7 +121,7 @@ Tatsächliche Nutzung, unterstützter Umfang, Entdeckungsmechanismus und nachgel
 - Welche zweckspezifische Regel galt, und was bleibt unbekannt?
 - Erfolgten Extraktion, Retrieval oder Zitierung statt lediglich eines HTTP-Besuchs?
 
-Für spätere Beobachtungen zu [EXP-002](/de/05-experiments/exp-002/) Produkt/Funktion, Datum, URL, Antwort, Agentverifikation, Rendering-Bedingungen, Berechtigungen und genaues Ergebnis erfassen. Der vorgeschlagene Experimentstatus bleibt unverändert.
+Für spätere Beobachtungen zu [EXP-003](/de/05-experiments/exp-002/) Produkt/Funktion, Datum, URL, Antwort, Agentverifikation, Rendering-Bedingungen, Berechtigungen und genaues Ergebnis erfassen. Der vorgeschlagene Experimentstatus bleibt unverändert.
 
 ## Vertiefung
 

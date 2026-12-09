@@ -1,41 +1,42 @@
 ---
-title: H-005 — Content Architecture and RAG Chunking
-description: Planned hypothesis about source organization and downstream chunking.
+slug: en/04-hypotheses/h-004
+title: H-005 — JSON-LD and Visible HTML
+description: Planned hypothesis about structured data beyond equivalent visible content.
 ---
 
 {% research-status value="Planned" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
-**H-005 — Content architecture and RAG chunking**
+**H-005 — JSON-LD vs. visible semantic HTML**
 
 ## Research question
 
-How does the original frontend content structure influence downstream document segmentation and RAG retrieval?
+Does structured data improve answer quality and entity understanding when the same information is already available in visible HTML content?
 
 ## Hypothesis statement
 
-Well-defined, self-contained sections with explicit heading context may preserve more useful context through a declared parser and chunking pipeline than equivalent content arranged with less explicit boundaries.
+Adding consistent JSON-LD to equivalent visible content may improve entity extraction or relationship identification in some evaluated systems.
 
 ## Theoretical background
 
-A source document may be parsed and split before retrieval. The mapping from web DOM to chunks is pipeline-specific; it must be inspected for the evaluated setup.
+Structured data encodes explicit properties and relationships. Valid markup, consumer support, and downstream answer impact are separate propositions.
 
 ## Supporting literature and existing evidence
 
-[PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) provides indirect context on representation in a downstream RAG setting. It does not test this frontend structure intervention or establish this hypothesis. No direct supporting evidence has been assessed.
+Not yet assessed; no evidence or source records are linked.
 
 ## Expected outcome
 
-Under a fixed parsing and chunking policy, some structural variants may retain more relevant heading context and improve predeclared retrieval measures.
+The HTML-plus-JSON-LD variant may produce measurable differences in entity or relationship extraction versus HTML alone; effect on answer quality and citations is unknown.
 
 ## Alternative explanations and potential counterarguments
 
-Chunk size, overlap, parser implementation, embeddings, query formulation, and corpus composition may outweigh source structure. A parser may flatten or replace DOM semantics.
+Systems may ignore JSON-LD, rely on visible text, or use external sources. Results may reflect inconsistent markup, duplicates, or entity ambiguity.
 
 ## Validation approach
 
-Capture intermediate parsed documents and chunks; compare equivalent variants with fixed retriever settings in [EXP-004](/en/05-experiments/exp-004/).
+Verify parity and validity, compare visible-only, visible-plus-JSON-LD, and relationship variants under [EXP-004](/en/05-experiments/exp-003/).
 
 ## Related experiments and findings
 

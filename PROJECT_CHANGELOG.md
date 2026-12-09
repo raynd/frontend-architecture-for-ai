@@ -6,6 +6,22 @@ Summary of changes since project initialization.
 
 ---
 
+## Canonical research filenames — 2026-12-09
+
+- Renamed bilingual hypothesis and experiment files to their current short canonical IDs. Explicit localized frontmatter slugs preserve the previously approved routes and their original subjects; source-file links and the project map now point to the renamed files. Numbered website routes may still differ from the IDs and filenames.
+
+## Archive removal and research navigation ordering — 2026-12-09
+
+- Removed the historical `docs/architecture/` audit and migration map at the researcher's request. Earlier entries below describe their status at the time, not their current availability.
+- Listed hypotheses and experiments explicitly in the localized Starlight navigation so canonical IDs appear in order while existing routes and shared experiment pages remain unchanged.
+
+## Semantic relationship study and stable-route ID migration — 2026-12-09
+
+- Added bilingual planned H-002 and EXP-002 for a controlled synthetic study of semantic markup, product boundaries, structured data and entity–attribute preservation, with separate downstream retrieval and answer evaluation. H-002 remains evidence level D; no experiment was executed, no site content captured and no findings recorded.
+- Current canonical IDs changed while the original bilingual files and routes retained their subjects: H-002→H-003, H-003→H-004, H-004→H-005, H-005→H-006, H-006→H-007; EXP-002→EXP-003, EXP-003→EXP-004, EXP-004→EXP-005, EXP-005→EXP-006. H-001 and EXP-001 remain unchanged. The new records use descriptive routes. Updated current cross-references, indexes, dashboards, README and project map. Historical entries below and the architecture audit retain their original IDs.
+- Old numbered URLs still identify their original subjects under their new IDs; they cannot also resolve to the new subjects. No redirect or deployment origin was added. Actual hosting behavior remains unverified. Confirmatory sample size, tooling, analysis details, annotation and any optional real-world capture require researcher approval.
+- Validation: `pnpm run validate` passed, with the expected missing-`SITE_URL` sitemap warning. A generated-site check resolved 20,381 internal links/fragments, matched 87 routes per locale and retained heading IDs on 22 previously generated hypothesis/experiment pages. Hosting behavior was not tested.
+
 ## Web scraping terminology — 2026-12-08
 
 - Introduced web scraping as a practical acquisition and processing context in the bilingual research introduction, methodology, H-001, EXP-001, acquisition and literature notes, and provisional semantic-structure guideline. Added aligned glossary entries distinguishing scraping, fetching, information extraction, semantic extraction and AI comprehension from crawling, parsing and content extraction.

@@ -1,59 +1,57 @@
 ---
-title: EXP-004 — Content Architecture
-description: Planned comparison of section boundaries, chunking, and retrieval.
+slug: en/05-experiments/exp-003
+title: EXP-004 — Structured Data
+description: Planned comparison of visible content and JSON-LD entity information.
 ---
 
 {% research-status value="Planned" /%}
 
 ## Experiment ID and title
 
-**EXP-004 — Content Architecture**
+**EXP-004 — Structured Data**
 
 ## Objective and research question
 
-Compare how source content organization affects parsing, segmentation, chunk context, and retrieval in a declared pipeline. Addresses RQ4 and hypotheses H-005 and H-006.
+Test whether consistent structured data changes entity extraction, answer accuracy, or citation behavior when the corresponding facts are already visible. Addresses RQ3 and H-005.
 
-## Related hypotheses
+## Related hypothesis
 
-- H-005 — Content architecture and RAG chunking
-- H-006 — Document structure and retrieval quality
+H-005 — JSON-LD vs. visible semantic HTML.
 
 ## Background
 
-Downstream parsers may transform or discard source structure. This experiment must observe intermediate representations and cannot generalize beyond its declared pipeline without further evidence.
+Structured data can encode explicit entity properties and relationships. Syntax validity, consumer processing, and answer effects are distinct outcomes.
 
 ## Independent variables
 
-**Primary factor:** source document structure, defined before the pilot (e.g. explicit section boundaries and heading-context preservation vs. a matched flatter structure). Do not vary chunk size, overlap, embedding, or retriever in the primary source-structure contrast.
-
-**Separate factor/extension:** chunking policy can be tested in a separate factorial or follow-up study after the parser effect is measured.
+**Primary format contrast:** A: visible HTML only; B: identical visible HTML plus JSON-LD encoding only the same facts. **Separate information-content contrast:** C: visible HTML plus JSON-LD encoding additional, explicitly defined entity relationships. A vs. B estimates format/availability differences; B vs. C changes information content and is not evidence for a JSON-LD format effect.
 
 ## Dependent variables
 
-Parsed content integrity, heading-context preservation, segmentation/chunk characteristics, retrieval relevance, and answer/citation outcomes if measured.
+Entity/property extraction, relationship identification, answer correctness, and citation support, measured separately with predeclared criteria.
 
 ## Control variables
 
-Source facts and wording, corpus size, parser, chunking configuration, embeddings, index/retriever, query set, relevant-unit judgments, and generation settings.
+Visible text, entity identifiers and wording, page structure, source URL, query set, system/tool configuration, schema vocabulary and validity, and test date.
 
 ## Experimental setup and test variants
 
-Run two linked but distinct tracks: (1) a parser/segmentation track that compares source structures and archives every intermediate representation; (2) a controlled retrieval track that indexes the resulting chunks with one frozen chunking/embedding/retrieval configuration. Create equivalent content with predeclared structures. A later factorial extension may cross source structure with chunking policy, but must be separately powered and analyzed.
+Build matched fixtures from a defined entity dataset. Ensure all facts in the primary A/B contrast are equivalent, visible, and encoded consistently. Validate JSON-LD against visible content. Document relationships included only in C, how their truth is independently verified, and treat this as a separate information-content intervention.
 
 ## Test procedure
 
-1. Define source-structure variants, test corpus, queries, gold relevance labels, primary outcome, and analysis plan.
-2. Verify fact parity before parsing; parse each variant and archive source, extracted text, boundaries, and chunks.
-3. Score parser/segmentation outcomes before building a retrieval index.
-4. Index chunks using frozen downstream settings; randomize run order and retain index configuration and query logs.
-5. Score retrieval against the frozen relevance labels and inspect failures by query and chunk context.
-6. Report parsing/segmentation and retrieval as distinct outcomes. Do not attribute a retrieval difference to source structure if the intermediate representation or index configuration is unavailable.
+1. Freeze entity/fact ground truth, query set, A/B format contrast, C information-content contrast, primary outcome, and analysis plan.
+2. Validate HTML and JSON-LD syntax, identifiers, and consistency; document external vocabularies and validation versions.
+3. Confirm visible-content parity and annotate expected entity facts and relations before testing.
+4. Randomize run order and execute A/B as the confirmatory contrast. Run B/C separately and label it as the additional-information comparison.
+5. Collect exact extraction outputs, answers, and claim-linked citations; score against the same frozen rubric.
+6. Report extraction, answer, and citation results separately by entity, query, system, and run date.
 
 ## Tools and metrics
 
 **Tools:** Not selected.
 
-**Primary candidate:** heading/context preservation or target-fact completeness in the parsed/chunk representation. **Retrieval secondary:** preselected Recall@k or nDCG against frozen relevance labels. Choose one primary metric per track after a pilot; answer and citation metrics require a separately preregistered generation stage.
+**Primary candidate:** entity/property extraction F1 for the A/B contrast, selected after pilot and frozen before confirmation. **Secondary:** relationship accuracy, answer correctness/completeness, and claim-level citation support. Analyze B/C as a separate contrast; do not combine it with the format estimate.
 
 ## Results and interpretation
 
@@ -61,12 +59,12 @@ Not run. No results recorded.
 
 ## Limitations
 
-Results depend on parser, chunker, corpus, query set, embedding/retrieval setup, and evaluation judgments. A local RAG pipeline is not equivalent to an undisclosed commercial system. If chunking is changed together with source structure, the effects cannot be separated without a factorial or otherwise identified design.
+System support may be unknown; valid markup does not demonstrate consumption. Additional relationships in C alter information quantity, not merely format. Search/index delays, external knowledge, entity popularity, and cache state may confound answer outcomes. Treat the controlled extraction pipeline separately from external-system observations.
 
 ## Reproducibility information
 
-Not yet specified. Freeze source variants, parser/chunker/retriever versions and settings, corpus/query versions, run order, protocol revision, run scripts, and raw outputs. Use the shared [analysis plan](/en/05-experiments/analysis-plan/).
+Not yet specified. Record schema/context version, validator, data provenance, tool/system versions, randomization, protocol revision, run date, and raw outputs. Use the shared [analysis plan](/en/05-experiments/analysis-plan/).
 
 ## Related papers and findings
 
-[PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) is indirect context on downstream representation, not a test of EXP-004's frontend intervention. No project findings are recorded.
+No reviewed papers or findings linked.

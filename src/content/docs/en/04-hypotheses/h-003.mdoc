@@ -1,43 +1,44 @@
 ---
-title: H-003 — Rendering Strategy
-description: Planned hypothesis comparing client and server rendering.
+slug: en/04-hypotheses/h-002
+title: H-003 — DOM Hierarchy and Content Extraction
+description: Planned hypothesis about hierarchy, boundaries, and extraction.
 ---
 
 {% research-status value="Planned" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
-**H-003 — SSR/SSG vs. CSR content availability**
+**H-003 — DOM hierarchy and content extraction**
 
 ## Research question
 
-How do CSR, SSR, and SSG affect meaningful content availability to crawlers and retrieval systems?
+How does DOM hierarchy affect document segmentation and extraction of content relationships?
 
 ## Hypothesis statement
 
-When equivalent content is present in the initial HTML response, SSR and SSG may make that content available to clients that do not execute page JavaScript more consistently than a CSR variant that requires JavaScript execution.
+For equivalent text, a DOM with clear, consistent section and heading containment may support more accurate association of content with its section than a hierarchy with ambiguous or excessively nested boundaries.
 
 ## Theoretical background
 
-Rendering strategies differ in when HTML content is produced. Actual crawler behavior depends on the client, execution policy, timing, and indexing pipeline.
+DOM parent-child relationships and heading placement are inspectable structure. Their downstream use varies by parser and must be measured rather than assumed.
 
 ## Supporting literature and existing evidence
 
-Not yet assessed; no evidence or source records are linked.
+Adjacent empirical context: [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) report that learned models can exploit DOM neighborhood, markup, or tree-position signals for specific benchmark tasks. They do not test a frontend hierarchy intervention or general-purpose extraction. This is indirect, not confirmatory evidence; H-003 remains Planned at level D.
 
 ## Expected outcome
 
-The initial-response HTML and controlled no-JavaScript extraction measures are expected to distinguish variants; crawler and retrieval outcomes remain to be tested.
+In the tested parsers, explicitly bounded sections may yield fewer section-assignment errors than the selected comparison structures.
 
 ## Alternative explanations and potential counterarguments
 
-Some crawlers execute JavaScript; SSR/SSG pages can still fail due to access, errors, or timing. Hydration, caching, network behavior, and content parity can confound results.
+Text order, heading wording, parser heuristics, chunking policy, or model behavior may dominate the effect. “Clear” hierarchy requires an operational definition.
 
 ## Validation approach
 
-Use content parity checks, inspect response HTML and rendered output, record crawler/tool configurations, and follow [EXP-002](/en/05-experiments/exp-002/).
+H-003 remains a distinct, Planned hypothesis. [EXP-001](/en/05-experiments/exp-001/) records hierarchy and section-association outcomes within a composite architecture comparison, but cannot independently identify a hierarchy effect. A future controlled contrast must operationalize hierarchy variants and annotation criteria while holding content constant; [EXP-005](/en/05-experiments/exp-004/) separately concerns segmentation and retrieval.
 
 ## Related experiments and findings
 
-- Planned: EXP-002.
+- Planned: EXP-005. EXP-001 is active for H-001; its structural outcomes are related but do not independently validate H-003.
 - Findings: none recorded.

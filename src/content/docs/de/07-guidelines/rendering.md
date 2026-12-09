@@ -13,4 +13,4 @@ SSR, SSG, CSR, initiales HTML, Hydration, JavaScript-Abhängigkeit und Crawler-Z
 - Ruft ein festgelegter Client die relevanten Inhalte ab oder rendert sie?
 - Welche Zielkonflikte gibt es bei Aktualität, Komplexität, Kosten und Benutzererlebnis?
 
-In diesem Bereich ist keine Guideline freigegeben. Vorgeschlagene Empfehlungen mit [EXP-002](/de/05-experiments/exp-002/) abgleichen und Erkenntnisse vor der Priorisierung dokumentieren.
+In diesem Bereich ist keine Guideline freigegeben. Vorgeschlagene Empfehlungen mit [EXP-003](/de/05-experiments/exp-002/) abgleichen und Erkenntnisse vor der Priorisierung dokumentieren.

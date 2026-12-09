@@ -34,7 +34,7 @@ The study does **not** establish that crawlers prefer HTML, semantic HTML receiv
 
 ## Implications to investigate
 
-For future work linked to [H-005](/en/04-hypotheses/h-005/), [H-006](/en/04-hypotheses/h-006/), and the already proposed [EXP-004](/en/05-experiments/exp-004/), record content parity, converter behavior, parser output, chunk boundaries, context budget, retriever, generator, and provenance.
+For future work linked to [H-006](/en/04-hypotheses/h-005/), [H-007](/en/04-hypotheses/h-006/), and the already proposed [EXP-005](/en/05-experiments/exp-004/), record content parity, converter behavior, parser output, chunk boundaries, context budget, retriever, generator, and provenance.
 
 Compare both equal-token-budget and equal-information conditions when appropriate: HTML markup can reduce how much source material fits into a fixed window. A carefully labeled text representation is a stronger comparator than indiscriminate tag stripping. These are appraisal considerations, not a newly registered or executed experiment.
 

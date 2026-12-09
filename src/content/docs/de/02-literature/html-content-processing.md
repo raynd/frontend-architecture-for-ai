@@ -49,7 +49,7 @@ Erhalt kann Wörter, Abschnittszugehörigkeit, Listenmitgliedschaft, Tabellenzuo
 
 Quell-HTML, gerenderter DOM, bereinigtes HTML, Plain Text, Markdown und strukturierte Datensätze sind nicht austauschbar. Markdown kann Überschriften, Listen und Links darstellen; der Konverter entscheidet jedoch, was erhalten bleibt. Strukturierte Daten können eine weitere Repräsentation ergänzen, ohne deren Nutzung durch nachgelagerte Systeme zu belegen.
 
-Für [EXP-001](/de/05-experiments/exp-001/) und [EXP-004](/de/05-experiments/exp-004/) sollte eine spätere Auswertung Zwischenartefakte sichern und Parserversion, Sichtbarkeitsregeln, Extraktionsziel, erhaltene Metadaten, Tokenisierung, Chunk-Grenzen und Kontextlimits dokumentieren. Dies ist ein Messvorschlag, kein durchgeführtes Verfahren oder neues Experiment.
+Für [EXP-001](/de/05-experiments/exp-001/) und [EXP-005](/de/05-experiments/exp-004/) sollte eine spätere Auswertung Zwischenartefakte sichern und Parserversion, Sichtbarkeitsregeln, Extraktionsziel, erhaltene Metadaten, Tokenisierung, Chunk-Grenzen und Kontextlimits dokumentieren. Dies ist ein Messvorschlag, kein durchgeführtes Verfahren oder neues Experiment.
 
 Die Forschungsfrage lautet, ob erhaltene Beziehungen definierte Extraktions-, Retrieval- oder Antwortergebnisse unter kontrollierten Bedingungen verbessern. Verfügbarkeit, Extraktion, Retrieval, Antwortqualität und Quellenstützung bleiben getrennt.
 

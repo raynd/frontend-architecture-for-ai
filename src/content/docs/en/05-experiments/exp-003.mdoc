@@ -1,56 +1,57 @@
 ---
-title: EXP-003 — Structured Data
-description: Planned comparison of visible content and JSON-LD entity information.
+slug: en/05-experiments/exp-002
+title: EXP-003 — Rendering Strategy
+description: Planned comparison of client-side, server-side, and static rendering.
 ---
 
 {% research-status value="Planned" /%}
 
 ## Experiment ID and title
 
-**EXP-003 — Structured Data**
+**EXP-003 — Rendering Strategy**
 
 ## Objective and research question
 
-Test whether consistent structured data changes entity extraction, answer accuracy, or citation behavior when the corresponding facts are already visible. Addresses RQ3 and H-004.
+Compare initial HTML availability and observed crawler/extraction behavior for CSR, SSR, and SSG implementations with equivalent content. Addresses RQ2 and H-004.
 
 ## Related hypothesis
 
-H-004 — JSON-LD vs. visible semantic HTML.
+H-004 — SSR/SSG vs. CSR content availability.
 
 ## Background
 
-Structured data can encode explicit entity properties and relationships. Syntax validity, consumer processing, and answer effects are distinct outcomes.
+The rendering modes describe when HTML is generated; crawler capabilities and downstream indexing behavior are system-specific. Initial-response inspection and crawler outcomes must be reported separately.
 
 ## Independent variables
 
-**Primary format contrast:** A: visible HTML only; B: identical visible HTML plus JSON-LD encoding only the same facts. **Separate information-content contrast:** C: visible HTML plus JSON-LD encoding additional, explicitly defined entity relationships. A vs. B estimates format/availability differences; B vs. C changes information content and is not evidence for a JSON-LD format effect.
+Rendering strategy: CSR, SSR, SSG.
 
 ## Dependent variables
 
-Entity/property extraction, relationship identification, answer correctness, and citation support, measured separately with predeclared criteria.
+**Primary candidate:** proportion of predeclared target facts available in the initial response HTML, by variant. **Separate secondary outcomes:** fact availability in the rendered DOM, extraction under JavaScript-enabled/disabled clients, and retrieval only in systems with observable retrieval outcomes. Report crawler fetch/render behavior separately from search indexing or answer use.
 
 ## Control variables
 
-Visible text, entity identifiers and wording, page structure, source URL, query set, system/tool configuration, schema vocabulary and validity, and test date.
+Content and markup parity, URLs and access rules, JavaScript bundle behavior, page visibility, metadata, network and caching, waits/timeouts, crawler identity, test date, and query set.
 
 ## Experimental setup and test variants
 
-Build matched fixtures from a defined entity dataset. Ensure all facts in the primary A/B contrast are equivalent, visible, and encoded consistently. Validate JSON-LD against visible content. Document relationships included only in C, how their truth is independently verified, and treat this as a separate information-content intervention.
+Serve equivalent page content via CSR, SSR, and SSG with matched semantic markup, text, URL path structure, metadata, access policy, and client-visible state. Document whether hydration is used and ensure it does not alter content. Capture response headers/body and post-render DOM. Use a controlled local harness for deterministic client tests; test external crawlers only as a distinct observational arm.
 
 ## Test procedure
 
-1. Freeze entity/fact ground truth, query set, A/B format contrast, C information-content contrast, primary outcome, and analysis plan.
-2. Validate HTML and JSON-LD syntax, identifiers, and consistency; document external vocabularies and validation versions.
-3. Confirm visible-content parity and annotate expected entity facts and relations before testing.
-4. Randomize run order and execute A/B as the confirmatory contrast. Run B/C separately and label it as the additional-information comparison.
-5. Collect exact extraction outputs, answers, and claim-linked citations; score against the same frozen rubric.
-6. Report extraction, answer, and citation results separately by entity, query, system, and run date.
+1. Freeze a target-fact manifest, fixture build, response requirements, primary outcome, and analysis plan.
+2. Verify equivalent visible text, target facts, markup, metadata, response codes, and access conditions.
+3. Capture response headers/body before browser execution, then rendered DOM snapshots at a predeclared wait condition.
+4. Run controlled clients with JavaScript enabled/disabled in randomized, blocked order; record errors and timeouts.
+5. If testing external crawlers, record fetch/render observations and dates; do not infer indexing, ranking, or answer use without direct evidence.
+6. Compare the initial-response, rendered-DOM, extraction, and retrieval stages separately.
 
 ## Tools and metrics
 
 **Tools:** Not selected.
 
-**Primary candidate:** entity/property extraction F1 for the A/B contrast, selected after pilot and frozen before confirmation. **Secondary:** relationship accuracy, answer correctness/completeness, and claim-level citation support. Analyze B/C as a separate contrast; do not combine it with the format estimate.
+**Primary candidate:** target-fact availability rate in initial HTML (available target facts / all predeclared target facts). **Secondary:** rendered-DOM availability and extraction success. Report failed requests and timeouts in denominators or as explicit missing outcomes according to the predeclared plan.
 
 ## Results and interpretation
 
@@ -58,11 +59,11 @@ Not run. No results recorded.
 
 ## Limitations
 
-System support may be unknown; valid markup does not demonstrate consumption. Additional relationships in C alter information quantity, not merely format. Search/index delays, external knowledge, entity popularity, and cache state may confound answer outcomes. Treat the controlled extraction pipeline separately from external-system observations.
+Crawler fetch/render access does not prove indexing, ranking, retrieval, or answer use. CSR may render after variable delays; SSR/SSG can still be incomplete or inaccessible. Rendering strategy is entangled with implementation unless markup, content, and transport are checked for parity. External systems can change without notice.
 
 ## Reproducibility information
 
-Not yet specified. Record schema/context version, validator, data provenance, tool/system versions, randomization, protocol revision, run date, and raw outputs. Use the shared [analysis plan](/en/05-experiments/analysis-plan/).
+Not yet specified; record build artifact, hosting, response headers/bodies, JavaScript/network settings, wait rule, crawler version, randomized run order, protocol revision, and run date. Use the shared [analysis plan](/en/05-experiments/analysis-plan/).
 
 ## Related papers and findings
 

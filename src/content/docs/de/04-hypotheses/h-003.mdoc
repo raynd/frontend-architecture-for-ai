@@ -1,43 +1,44 @@
 ---
-title: H-003 — Rendering-Strategie
-description: Geplante Hypothese zum Vergleich von Client- und Server-Rendering.
+slug: de/04-hypotheses/h-002
+title: H-003 — DOM-Hierarchie und Inhaltsextraktion
+description: Geplante Hypothese zu Hierarchie, Grenzen und Inhaltsextraktion.
 ---
 
 {% research-status value="Planned" label="Geplant" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
-**H-003 — SSR/SSG und Verfügbarkeit von CSR-Inhalten**
+**H-003 — DOM-Hierarchie und Inhaltsextraktion**
 
 ## Forschungsfrage
 
-Wie beeinflussen CSR, SSR und SSG die Verfügbarkeit relevanter Inhalte für Crawler und Retrieval-Systeme?
+Wie wirkt sich die DOM-Hierarchie auf Dokumentsegmentierung und Extraktion von Inhaltsbeziehungen aus?
 
 ## Hypothese
 
-Wenn äquivalente Inhalte bereits in der initialen HTML-Antwort enthalten sind, könnten SSR und SSG diese für Clients ohne JavaScript-Ausführung zuverlässiger verfügbar machen als eine CSR-Variante, die JavaScript benötigt.
+Bei identischem Text kann ein DOM mit klaren, konsistenten Abschnitten und Überschriften die Zuordnung von Inhalten zu ihren Abschnitten besser unterstützen als Strukturen mit mehrdeutigen oder übermäßig verschachtelten Grenzen.
 
 ## Theoretischer Hintergrund
 
-Rendering-Strategien unterscheiden sich darin, wann HTML erzeugt wird. Das tatsächliche Crawler-Verhalten hängt von Client, Ausführungsrichtlinien, Timing und Indexierungsprozess ab.
+DOM-Eltern-Kind-Beziehungen und Überschriftenpositionen bilden sichtbare Strukturen ab. Ihre nachgelagerte Nutzung hängt vom Parser ab und ist zu messen, nicht vorauszusetzen.
 
 ## Literatur und vorhandene Evidenz
 
-Noch nicht ausgewertet; Quellen und Evidenz sind nicht verknüpft.
+Indirekter empirischer Kontext: [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) berichten, dass gelernte Modelle DOM-Nachbarschaft, Markup oder Baumpositionssignale für bestimmte Benchmark-Aufgaben nutzen können. Sie testen weder einen Eingriff in die Frontend-Hierarchie noch allgemeine Extraktion. Dies ist indirekte, keine bestätigende Evidenz; H-003 bleibt Geplant auf Level D.
 
 ## Erwartetes Ergebnis
 
-HTML der ersten Antwort und kontrollierte Extraktion ohne JavaScript sollten die Varianten unterscheiden; Crawler- und Retrieval-Ergebnisse sind noch zu untersuchen.
+Bei getesteten Parsern könnten explizit abgegrenzte Abschnitte weniger Zuordnungsfehler verursachen als die festgelegten Vergleichsstrukturen.
 
 ## Alternative Erklärungen und Gegenargumente
 
-Manche Crawler führen JavaScript aus; SSR/SSG-Seiten können dennoch durch Zugriff, Fehler oder Timing scheitern. Hydration, Caching, Netzwerkverhalten und Inhaltparität sind mögliche Störfaktoren.
+Textreihenfolge, Überschriftenwortlaut, Parser-Heuristiken, Chunking-Regeln oder Modellverhalten könnten den Effekt dominieren. „Klare“ Hierarchie muss operationalisiert werden.
 
 ## Validierungsansatz
 
-Inhaltsparität sicherstellen, Antwort-HTML und gerendertes Ergebnis prüfen, Crawler-Konfiguration dokumentieren und [EXP-002](/de/05-experiments/exp-002/) verwenden.
+H-003 bleibt eine eigenständige, Geplante Hypothese. [EXP-001](/de/05-experiments/exp-001/) erfasst Hierarchie- und Abschnittszuordnungen innerhalb eines zusammengesetzten Architekturvergleichs, kann den Hierarchieeffekt aber nicht unabhängig bestimmen. Ein künftiger kontrollierter Vergleich muss Hierarchievarianten und Annotationskriterien bei konstantem Inhalt operationalisieren; [EXP-005](/de/05-experiments/exp-004/) betrifft separat Segmentierung und Retrieval.
 
 ## Zugehörige Experimente und Erkenntnisse
 
-- Geplant: EXP-002.
+- Geplant: EXP-005. EXP-001 ist für H-001 aktiv; seine strukturellen Ergebnisse sind verwandt, validieren H-003 jedoch nicht unabhängig.
 - Erkenntnisse: keine erfasst.

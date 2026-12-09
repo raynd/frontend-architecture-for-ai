@@ -28,28 +28,32 @@ The goal is evidence-based frontend and content architecture guidance, not a col
 
 ## Research hypotheses
 
-| ID                                                    | Research area                               | Status  |
-| ----------------------------------------------------- | ------------------------------------------- | ------- |
-| [H-001](src/content/docs/en/04-hypotheses/h-001.mdoc) | HTML architecture and AI content processing | Active  |
-| [H-002](src/content/docs/en/04-hypotheses/h-002.mdoc) | DOM hierarchy and content extraction        | Planned |
-| [H-003](src/content/docs/en/04-hypotheses/h-003.mdoc) | Rendering strategy and content availability | Planned |
-| [H-004](src/content/docs/en/04-hypotheses/h-004.mdoc) | JSON-LD and equivalent visible HTML         | Planned |
-| [H-005](src/content/docs/en/04-hypotheses/h-005.mdoc) | Content architecture and RAG chunking       | Planned |
-| [H-006](src/content/docs/en/04-hypotheses/h-006.mdoc) | Document structure and retrieval quality    | Planned |
+| ID                                                    | Research area                                    | Status  |
+| ----------------------------------------------------- | ------------------------------------------------ | ------- |
+| [H-001](src/content/docs/en/04-hypotheses/h-001.mdoc) | HTML architecture and AI content processing      | Active  |
+| [H-002](src/content/docs/en/04-hypotheses/h-002.mdoc) | Semantic HTML and entity–attribute relationships | Planned |
+| [H-003](src/content/docs/en/04-hypotheses/h-003.mdoc) | DOM hierarchy and content extraction             | Planned |
+| [H-004](src/content/docs/en/04-hypotheses/h-004.mdoc) | Rendering strategy and content availability      | Planned |
+| [H-005](src/content/docs/en/04-hypotheses/h-005.mdoc) | JSON-LD and equivalent visible HTML              | Planned |
+| [H-006](src/content/docs/en/04-hypotheses/h-006.mdoc) | Content architecture and RAG chunking            | Planned |
+| [H-007](src/content/docs/en/04-hypotheses/h-007.mdoc) | Document structure and retrieval quality         | Planned |
 
 See the [hypotheses index](src/content/docs/en/04-hypotheses/index.md). Active means preparation, not confirmation; H-001 remains evidence level D.
 
 ## Experiments
 
-| ID                                                         | Experiment                    | Main objective                                               | Status  |
-| ---------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------ | ------- |
-| [EXP-001](src/content/docs/en/05-experiments/exp-001.mdoc) | Legacy vs. modern HTML        | Compare composite architectures and content processing       | Active  |
-| [EXP-002](src/content/docs/en/05-experiments/exp-002.mdoc) | Rendering strategy            | Compare CSR, SSR and SSG content availability                | Planned |
-| [EXP-003](src/content/docs/en/05-experiments/exp-003.mdoc) | Structured data               | Compare equivalent visible HTML with and without JSON-LD     | Planned |
-| [EXP-004](src/content/docs/en/05-experiments/exp-004.mdoc) | Content architecture          | Compare source structures, chunk context and retrieval       | Planned |
-| [EXP-005](src/content/docs/en/05-experiments/exp-005.mdoc) | Content extraction case study | Compare extraction and structure in one Swiss Life page pair | Planned |
+| ID                                                         | Experiment                             | Main objective                                                            | Status  |
+| ---------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------- | ------- |
+| [EXP-001](src/content/docs/en/05-experiments/exp-001.mdoc) | Legacy vs. modern HTML                 | Compare composite architectures and content processing                    | Active  |
+| [EXP-002](src/content/docs/en/05-experiments/exp-002.mdoc) | Semantic HTML and entity relationships | Test markup and grouping with synthetic products; evaluate downstream RAG | Planned |
+| [EXP-003](src/content/docs/en/05-experiments/exp-003.mdoc) | Rendering strategy                     | Compare CSR, SSR and SSG content availability                             | Planned |
+| [EXP-004](src/content/docs/en/05-experiments/exp-004.mdoc) | Structured data                        | Compare equivalent visible HTML with and without JSON-LD                  | Planned |
+| [EXP-005](src/content/docs/en/05-experiments/exp-005.mdoc) | Content architecture                   | Compare source structures, chunk context and retrieval                    | Planned |
+| [EXP-006](src/content/docs/en/05-experiments/exp-006.mdoc) | Content extraction case study          | Compare extraction and structure in one Swiss Life page pair              | Planned |
 
-EXP-002–EXP-004 propose controlled contrasts; EXP-001 and EXP-005 compare bundled architecture changes, not isolated features. See the [experiments index](src/content/docs/en/05-experiments/index.md), [experimental design](src/content/docs/en/05-experiments/design.md), [methodology](src/content/docs/en/01-foundation/methodology.md) and [metrics](src/content/docs/en/05-experiments/metrics.md).
+EXP-003–EXP-005 propose controlled contrasts; EXP-001 and EXP-006 compare bundled architecture changes, not isolated features. See the [experiments index](src/content/docs/en/05-experiments/index.md), [experimental design](src/content/docs/en/05-experiments/design.md), [methodology](src/content/docs/en/01-foundation/methodology.md) and [metrics](src/content/docs/en/05-experiments/metrics.md).
+
+Research filenames match their canonical IDs. Existing numbered record URLs retain their original subjects, so their route numbers may differ from their filenames and IDs; explicit frontmatter slugs preserve those URLs. The new H-002 and EXP-002 retain descriptive routes. See the [project map](PROJECT_MAP.md) for the crosswalk.
 
 ## Current research focus
 
@@ -135,7 +139,7 @@ Knowledge has three domains: AI search and information systems; website and cont
 
 Pages share the same filenames under `src/content/docs/en/` and `src/content/docs/de/`. This gives Starlight page-level translation pairing and English fallback with a visible untranslated notice if a translation is not yet available. Keep research IDs, statuses, and evidence classifications identical across locales; translate only their displayed labels. The literature register contains three targeted source appraisals, and the evidence matrix contains two claim-specific C assessments of indirect evidence. No project findings or experiment results have been recorded; the active and planned research remains provisional.
 
-Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP-001`–`EXP-005`) are preserved; use these prefixes for new research objects:
+Object IDs are shared across languages. Existing IDs (`H-001`–`H-007` and `EXP-001`–`EXP-006`) are preserved; use these prefixes for new research objects:
 
 | Prefix      | Meaning                              |
 | ----------- | ------------------------------------ |
@@ -149,7 +153,7 @@ Object IDs are shared across languages. Existing IDs (`H-001`–`H-006` and `EXP
 
 Markdoc has one shared configuration; its status and evidence schemas are language-independent, while localized labels are supplied by each content file.
 
-The [project map](PROJECT_MAP.md) describes the current implementation; the [changelog](PROJECT_CHANGELOG.md) records its history. The [architecture audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) are historical snapshots, not current research sources.
+The [project map](PROJECT_MAP.md) describes the current implementation; the [changelog](PROJECT_CHANGELOG.md) records its history.
 
 ## Adding localized content
 
@@ -158,7 +162,7 @@ The [project map](PROJECT_MAP.md) describes the current implementation; the [cha
 3. For Markdoc research records, use the shared tags and schemas. Keep canonical values such as `value="Proposed"` and `level="D"`; pass a translated `label` for German display.
 4. Run `pnpm run check` and `pnpm run build`.
 
-The Starlight sidebar uses localized page titles and translated group labels. Knowledge pages and direct pages in sections 03 and 07 are listed in `astro.config.mjs`; add their new page slugs explicitly. Other sections and subgroup contents are autogenerated.
+The Starlight sidebar uses localized page titles and translated group labels. Knowledge pages and direct pages in sections 03, 04, 05 and 07 are listed in `astro.config.mjs`; add their new page slugs explicitly. Other sections and subgroup contents are autogenerated. Hypotheses and experiments follow canonical ID order, which can differ from legacy route order.
 
 ## Frontend agent skill
 

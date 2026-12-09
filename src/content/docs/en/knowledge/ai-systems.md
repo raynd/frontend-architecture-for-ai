@@ -21,6 +21,6 @@ To investigate transformations and outcomes separately, continue to [acquisition
 
 ## Research connections and next topics
 
-[PAPER-001: HtmlRAG](/en/03-notes/paper-notes/htmlrag/) appraises one HTML representation approach, not a provider pipeline. [H-005](/en/04-hypotheses/h-005/) and [H-006](/en/04-hypotheses/h-006/) motivate proposed [EXP-004](/en/05-experiments/exp-004/); the [evidence matrix](/en/06-evidence/matrix/) records assessed claims, and [research gaps](/en/06-evidence/gaps/) distinguish unanswered questions. No guideline follows automatically from these connections; consult the [guidelines policy](/en/07-guidelines/).
+[PAPER-001: HtmlRAG](/en/03-notes/paper-notes/htmlrag/) appraises one HTML representation approach, not a provider pipeline. [H-006](/en/04-hypotheses/h-005/) and [H-007](/en/04-hypotheses/h-006/) motivate proposed [EXP-005](/en/05-experiments/exp-004/); the [evidence matrix](/en/06-evidence/matrix/) records assessed claims, and [research gaps](/en/06-evidence/gaps/) distinguish unanswered questions. No guideline follows automatically from these connections; consult the [guidelines policy](/en/07-guidelines/).
 
 Possible future topics include search and answer-system architectures, query understanding, inference, retrieval and RAG, grounding and citations, and product-specific comparisons. Develop separate pages only when source material supports a useful synthesis.

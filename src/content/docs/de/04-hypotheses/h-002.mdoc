@@ -1,43 +1,41 @@
 ---
-title: H-002 — DOM-Hierarchie und Inhaltsextraktion
-description: Geplante Hypothese zu Hierarchie, Grenzen und Inhaltsextraktion.
+slug: de/04-hypotheses/h-002-semantic-html
+title: H-002 — Semantisches HTML und Erhalt von Entitäts-Attribut-Beziehungen
+description: Geplante Hypothese zu Produktgrenzen, semantischer Repräsentation und Extraktion.
 ---
 
 {% research-status value="Planned" label="Geplant" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
-**H-002 — DOM-Hierarchie und Inhaltsextraktion**
+**H-002 — Semantisches HTML und Erhalt von Entitäts-Attribut-Beziehungen**
+
+**Status:** Geplant; ungeprüft. **Evidenz-Level:** D. Es ist keine Projekterkenntnis erfasst.
 
 ## Forschungsfrage
 
-Wie wirkt sich die DOM-Hierarchie auf Dokumentsegmentierung und Extraktion von Inhaltsbeziehungen aus?
+Wie beeinflussen semantisches Markup und explizite Produktgrenzen bei gleichwertigen Produktinformationen die Extraktion und den Erhalt von Produkt-Attribut-Zuordnungen?
 
 ## Hypothese
 
-Bei identischem Text kann ein DOM mit klaren, konsistenten Abschnitten und Überschriften die Zuordnung von Inhalten zu ihren Abschnitten besser unterstützen als Strukturen mit mehrdeutigen oder übermäßig verschachtelten Grenzen.
+Bei gleichwertigen Seiteninhalten führen Repräsentationen, die explizite Produktgrenzen und sinnvolle semantische oder maschinenlesbare Beziehungen erhalten, beim Web Scraping und der Inhaltsextraktion zu genaueren Entitäts-Attribut-Zuordnungen als Repräsentationen, in denen diese Beziehungen abgeschwächt oder entfernt werden.
 
-## Theoretischer Hintergrund
+Dies ist eine gerichtete Hypothese, kein Ergebnis. Die Extraktion aller Produktnamen und Preise belegt nicht, dass jeder Preis dem richtigen Produkt zugeordnet ist. Semantische Elemente, Gruppierung und strukturierte Daten sind getrennte Faktoren; keiner garantiert korrekte Extraktion oder nachgelagerte Antworten.
 
-DOM-Eltern-Kind-Beziehungen und Überschriftenpositionen bilden sichtbare Strukturen ab. Ihre nachgelagerte Nutzung hängt vom Parser ab und ist zu messen, nicht vorauszusetzen.
+## Umfang und Mechanismen
+
+Die kontrollierte synthetische Studie in [EXP-002](/de/05-experiments/exp-002-entity-relationships/) vergleicht semantisches mit generischem Markup sowie erhaltene mit abgeschwächten Grenzen in einem 2×2-Design. Eine separate Erweiterung mit strukturierten Daten vergleicht identisches sichtbares HTML mit und ohne Product-/Offer-Daten. Parser, Extraktoren und Repräsentationsumwandlungen können Zuordnungen erhalten, verwerfen oder ableiten; dies hängt von der definierten Pipeline ab.
+
+Korrektes Retrieval und korrekte Antworten sind nachgelagerte sekundäre Ergebnisse, kein Beweis für korrekte Extraktion oder das Verhalten kommerzieller Anbieter. Reales Material ist eine optionale, separat freizugebende Beobachtungsfallstudie, kein gleichwertiger kontrollierter Kontrast.
 
 ## Literatur und vorhandene Evidenz
 
-Indirekter empirischer Kontext: [PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) berichten, dass gelernte Modelle DOM-Nachbarschaft, Markup oder Baumpositionssignale für bestimmte Benchmark-Aufgaben nutzen können. Sie testen weder einen Eingriff in die Frontend-Hierarchie noch allgemeine Extraktion. Dies ist indirekte, keine bestätigende Evidenz; H-002 bleibt Geplant auf Level D.
+[PAPER-002 — SimpDOM](/de/03-notes/paper-notes/simpdom/) und [PAPER-003 — DOM-LM](/de/03-notes/paper-notes/dom-lm/) liefern indirekten Kontext zur gelernten Nutzung von DOM-Struktur in bestimmten Aufgaben. Keine der Studien belegt, dass semantisches Markup oder Produktgrenzen den vorgeschlagenen Vergleich verbessern. Es gibt kein direktes Experiment, kein Ergebnis und keine Evidenzaufwertung.
 
-## Erwartetes Ergebnis
+## Erwartetes Ergebnis und Alternativen
 
-Bei getesteten Parsern könnten explizit abgegrenzte Abschnitte weniger Zuordnungsfehler verursachen als die festgelegten Vergleichsstrukturen.
+Der erwartete primäre Endpunkt ist ein höherer Anteil korrekt zugeordneter Produkt-Attribut-Slots der Referenz in definierten Kontrasten, sofern die Hypothese zutrifft. Stattdessen könnten Textreihenfolge, Nähe, wiederholte Attribute, Parserkorrektur, Bereinigung, schemaabhängige Regeln, Chunking oder Modellverhalten Ergebnisse erklären; eine Wechselwirkung kann einen einzigen gepoolten Effekt irreführend machen.
 
-## Alternative Erklärungen und Gegenargumente
+## Validierung und verwandte Datensätze
 
-Textreihenfolge, Überschriftenwortlaut, Parser-Heuristiken, Chunking-Regeln oder Modellverhalten könnten den Effekt dominieren. „Klare“ Hierarchie muss operationalisiert werden.
-
-## Validierungsansatz
-
-H-002 bleibt eine eigenständige, Geplante Hypothese. [EXP-001](/de/05-experiments/exp-001/) erfasst Hierarchie- und Abschnittszuordnungen innerhalb eines zusammengesetzten Architekturvergleichs, kann den Hierarchieeffekt aber nicht unabhängig bestimmen. Ein künftiger kontrollierter Vergleich muss Hierarchievarianten und Annotationskriterien bei konstantem Inhalt operationalisieren; [EXP-004](/de/05-experiments/exp-004/) betrifft separat Segmentierung und Retrieval.
-
-## Zugehörige Experimente und Erkenntnisse
-
-- Geplant: EXP-004. EXP-001 ist für H-001 aktiv; seine strukturellen Ergebnisse sind verwandt, validieren H-002 jedoch nicht unabhängig.
-- Erkenntnisse: keine erfasst.
+[EXP-002](/de/05-experiments/exp-002-entity-relationships/) definiert kontrollierte Fixtures, eine menschlich geprüfte Ground Truth und stufenbezogene Evaluation. [H-003](/de/04-hypotheses/h-002/) behandelt DOM-Hierarchie allgemeiner; [EXP-005](/de/05-experiments/exp-004/) untersucht separat Quellstruktur und Retrieval. Keines davon validiert H-002 unabhängig. Es sind keine Erkenntnisse erfasst.

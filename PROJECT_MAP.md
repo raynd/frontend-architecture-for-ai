@@ -2,10 +2,10 @@
 
 Technical overview of the current implementation, for architecture review and knowledge sharing.
 
-- **Inspected:** architecture and documentation reviewed 2026-12-03; research status and repository metadata checked 2026-12-08.
-- **Scope:** initial architecture inspection, updated after technical stabilization, EXP-005, targeted paper appraisals and the knowledge-navigation refactoring. Changes are recorded in `PROJECT_CHANGELOG.md`; historical test results below retain their original scope.
+- **Inspected:** architecture and documentation reviewed 2026-12-03; research records and IDs updated 2026-12-09.
+- **Scope:** initial architecture inspection, updated after technical stabilization, EXP-006, targeted paper appraisals and the knowledge-navigation refactoring. Changes are recorded in `PROJECT_CHANGELOG.md`; historical test results below retain their original scope.
 - **Toolchain:** Node.js 24.21.0; pnpm 11.25.0 is the selected package manager.
-- **Historical architecture records:** the [repository audit](docs/architecture/REPOSITORY_AUDIT.md) and [migration map](docs/architecture/CONTENT_MIGRATION_MAP.md) capture the pre-refactoring baseline; current research gaps are maintained in the bilingual documentation.
+- **Historical context:** the changelog records the pre-refactoring audit and migration; current research gaps are maintained in the bilingual documentation.
 
 > **Summary.** This is a **static documentation site**. All content lives as Markdown/Markdoc files in the repository, Astro + Starlight compile it to plain HTML/CSS/JS at build time, and any static file host can serve the `dist/` folder. There is **no backend server, no database, no API and no CMS**.
 
@@ -21,8 +21,8 @@ The current navigation separates **Knowledge** (AI systems, website architecture
 
 | Path                    | Purpose                                                                                              | Versioned         |
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------- |
-| `src/content/docs/en/`  | English documentation pages (85 files), the default locale                                           | yes               |
-| `src/content/docs/de/`  | German documentation pages (85 files), mirroring `en/` path by path                                  | yes               |
+| `src/content/docs/en/`  | English documentation pages (87 files), the default locale                                           | yes               |
+| `src/content/docs/de/`  | German documentation pages (87 files), mirroring `en/` path by path                                  | yes               |
 | `src/pages/404.astro`   | Custom static 404 page using Starlight's shared page layout                                          | yes               |
 | `src/content/i18n/`     | Project-specific UI strings (`en.json`, `de.json`)                                                   | yes               |
 | `src/content.config.ts` | Content collection definitions (`docs`, `i18n`)                                                      | yes               |
@@ -51,14 +51,14 @@ The current navigation separates **Knowledge** (AI systems, website architecture
 
 ### 1.3 Starlight configuration
 
-| Setting         | Value                                                                                                                                                                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`         | Localized: EN “Frontend Architecture for AI”, DE “Frontend-Architektur für KI”                                                                                                                                                                                                             |
-| `description`   | “Evidence-based web and content architecture for the AI era.”; one English fallback meta description                                                                                                                                                                                       |
-| `defaultLocale` | `en`                                                                                                                                                                                                                                                                                       |
-| `locales`       | `en` (English), `de` (Deutsch). Both are prefixed, so URLs are `/en/…` and `/de/…`.                                                                                                                                                                                                        |
-| `customCss`     | `layers.css`, `custom.css`, `components/{badge,dashboard,data-table,research-card,toggletip}.css`, in that order                                                                                                                                                                           |
-| `sidebar`       | Dashboard, Knowledge, Research workspace (sections 01–06), Guidelines and Reference. Knowledge and sections 03 and 07 explicitly list page slugs and localized subgroups; Journal/Templates contents and other sections are autogenerated. Page titles remain localized through Starlight. |
+| Setting         | Value                                                                                                                                                                                                                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`         | Localized: EN “Frontend Architecture for AI”, DE “Frontend-Architektur für KI”                                                                                                                                                                                                                                                                                     |
+| `description`   | “Evidence-based web and content architecture for the AI era.”; one English fallback meta description                                                                                                                                                                                                                                                               |
+| `defaultLocale` | `en`                                                                                                                                                                                                                                                                                                                                                               |
+| `locales`       | `en` (English), `de` (Deutsch). Both are prefixed, so URLs are `/en/…` and `/de/…`.                                                                                                                                                                                                                                                                                |
+| `customCss`     | `layers.css`, `custom.css`, `components/{badge,dashboard,data-table,research-card,toggletip}.css`, in that order                                                                                                                                                                                                                                                   |
+| `sidebar`       | Dashboard, Knowledge, Research workspace (sections 01–06), Guidelines and Reference. Knowledge and sections 03, 04, 05 and 07 explicitly list page slugs; Journal/Templates contents and other sections are autogenerated. Hypothesis and experiment records follow canonical ID order despite legacy route names. Page titles remain localized through Starlight. |
 
 Starlight features in use without extra configuration:
 
@@ -148,9 +148,9 @@ src/content/docs/{en,de}/
 │   ├── research-projects/      multi-representation project: eight paired research notes
 │   ├── research-journal/       dated entries (YYYY-MM-DD.md)
 │   └── templates/              journal entry template
-├── 04-hypotheses/              index + h-001 … h-006 (.mdoc)
+├── 04-hypotheses/              index + seven hypothesis records (.mdoc; legacy routes retained)
 ├── 05-experiments/             design, test cases/data, environments, metrics, analysis plan,
-│                               results, reproducibility, exp-001 … exp-005 (.mdoc)
+│                               results, reproducibility and six experiment records (.mdoc)
 ├── 06-evidence/                key findings, evidence matrix, gaps, contradictions,
 │                               limitations, conclusions
 ├── 07-guidelines/              nine guideline categories
@@ -162,12 +162,12 @@ src/content/docs/{en,de}/
 
 |                         | Count |
 | ----------------------- | ----- |
-| Pages per locale        | 85    |
-| Total source pages      | 170   |
+| Pages per locale        | 87    |
+| Total source pages      | 174   |
 | Markdown (`.md`) files  | 144   |
-| Markdoc (`.mdoc`) files | 26    |
+| Markdoc (`.mdoc`) files | 30    |
 
-The Markdoc files are 2 dashboards, 12 hypotheses, 10 experiments and 2 templates.
+The Markdoc files are 2 dashboards, 14 hypotheses, 12 experiments and 2 templates.
 
 **Glossary / Quick Knowledge**
 
@@ -188,9 +188,11 @@ The paper note records primary-source methods, dataset/metric definitions, selec
 These IDs are identical in both locales:
 
 - Active in preparation: `H-001` and `EXP-001`; the experiment has not been executed.
-- Planned: `H-002`–`H-006` and `EXP-002`–`EXP-005`. `EXP-005` is a one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results).
+- Planned: `H-002`–`H-007` and `EXP-002`–`EXP-006`. `H-002` and `EXP-002` concern semantic markup and product–attribute relationships; `EXP-006` is a one-page Swiss Life legacy-versus-modern content-extraction case study (paired EN/DE records; no capture or results).
 - Registered literature sources: `PAPER-001` — HtmlRAG, `PAPER-002` — SimpDOM and `PAPER-003` — DOM-LM (same IDs in both locales)
 - Formats for new records: `PAPER-###`, `H-###`, `EXP-###`, `FIND-###` and `FE-###`
+
+**2026-12-09 ID crosswalk and routes.** H-001 and EXP-001 are unchanged. Former H-002→H-003, H-003→H-004, H-004→H-005, H-005→H-006, H-006→H-007; former EXP-002→EXP-003, EXP-003→EXP-004, EXP-004→EXP-005, EXP-005→EXP-006. Filenames now match current canonical IDs in both locales. Explicit localized frontmatter `slug` values preserve the original numbered routes and their subjects. The new H-002 uses `04-hypotheses/h-002-semantic-html/`; new EXP-002 uses `05-experiments/exp-002-entity-relationships/`. Route numbers are therefore not necessarily canonical IDs or filenames. Historical records use their original numbering; interpret past IDs in their original date's context. Legacy URLs continue to identify the original topics, not the new IDs; no redirect can make an old ID-only URL simultaneously identify both topics.
 
 ### 1.6 Components
 
@@ -440,7 +442,7 @@ flowchart TB
 
 ### 3.3 Route inventory
 
-The inventory below lists the original 154 documentation routes (77 per locale). The additional 16 routes are listed immediately below; all 170 routes have paired relative paths.
+The inventory below lists the original 154 documentation routes (77 per locale). The additional 16 project routes are listed immediately below; the four new research routes are listed after the inventory. All 174 routes have paired relative paths.
 
 The multi-representation project adds `/en/03-notes/research-projects/multi-representation/` and its `/de/` counterpart, plus these seven paired child routes: `technical-background/`, `ai-provider-content-access/`, `aem-implementation/`, `experiment-design/`, `hypotheses-and-evidence/`, `architecture-recommendations/`, and `sources/`. Their source files are the corresponding `index.md` and `.md` files under each locale's `03-notes/research-projects/multi-representation/` directory.
 
@@ -493,20 +495,20 @@ The multi-representation project adds `/en/03-notes/research-projects/multi-repr
 | `/en/03-notes/technical-notes/`              | en       | Technical Notes                                               | `src/content/docs/en/03-notes/technical-notes.md`              | Markdown page               |
 | `/en/03-notes/templates/journal-entry/`      | en       | Research Journal Entry Template                               | `src/content/docs/en/03-notes/templates/journal-entry.md`      | Template (Markdown)         |
 | `/en/04-hypotheses/h-001/`                   | en       | H-001 — HTML Architecture and AI Content Processing           | `src/content/docs/en/04-hypotheses/h-001.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-002/`                   | en       | H-002 — DOM Hierarchy and Content Extraction                  | `src/content/docs/en/04-hypotheses/h-002.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-003/`                   | en       | H-003 — Rendering Strategy                                    | `src/content/docs/en/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-004/`                   | en       | H-004 — JSON-LD and Visible HTML                              | `src/content/docs/en/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-005/`                   | en       | H-005 — Content Architecture and RAG Chunking                 | `src/content/docs/en/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
-| `/en/04-hypotheses/h-006/`                   | en       | H-006 — Document Structure and Retrieval Quality              | `src/content/docs/en/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-002/`                   | en       | H-003 — DOM Hierarchy and Content Extraction                  | `src/content/docs/en/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-003/`                   | en       | H-004 — Rendering Strategy                                    | `src/content/docs/en/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-004/`                   | en       | H-005 — JSON-LD and Visible HTML                              | `src/content/docs/en/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-005/`                   | en       | H-006 — Content Architecture and RAG Chunking                 | `src/content/docs/en/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
+| `/en/04-hypotheses/h-006/`                   | en       | H-007 — Document Structure and Retrieval Quality              | `src/content/docs/en/04-hypotheses/h-007.mdoc`                 | Hypothesis record (Markdoc) |
 | `/en/04-hypotheses/`                         | en       | Hypotheses                                                    | `src/content/docs/en/04-hypotheses/index.md`                   | Section overview (Markdown) |
 | `/en/05-experiments/analysis-plan/`          | en       | Experiment Analysis Plan                                      | `src/content/docs/en/05-experiments/analysis-plan.md`          | Markdown page               |
 | `/en/05-experiments/design/`                 | en       | Experimental Design                                           | `src/content/docs/en/05-experiments/design.md`                 | Markdown page               |
 | `/en/05-experiments/environments/`           | en       | Test Environments                                             | `src/content/docs/en/05-experiments/environments.md`           | Markdown page               |
 | `/en/05-experiments/exp-001/`                | en       | EXP-001 — Legacy vs. Modern HTML Architecture                 | `src/content/docs/en/05-experiments/exp-001.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-002/`                | en       | EXP-002 — Rendering Strategy                                  | `src/content/docs/en/05-experiments/exp-002.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-003/`                | en       | EXP-003 — Structured Data                                     | `src/content/docs/en/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-004/`                | en       | EXP-004 — Content Architecture                                | `src/content/docs/en/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
-| `/en/05-experiments/exp-005/`                | en       | EXP-005 — Content Extraction Case Study                       | `src/content/docs/en/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-002/`                | en       | EXP-003 — Rendering Strategy                                  | `src/content/docs/en/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-003/`                | en       | EXP-004 — Structured Data                                     | `src/content/docs/en/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-004/`                | en       | EXP-005 — Content Architecture                                | `src/content/docs/en/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
+| `/en/05-experiments/exp-005/`                | en       | EXP-006 — Content Extraction Case Study                       | `src/content/docs/en/05-experiments/exp-006.mdoc`              | Experiment record (Markdoc) |
 | `/en/05-experiments/`                        | en       | Experiments                                                   | `src/content/docs/en/05-experiments/index.md`                  | Section overview (Markdown) |
 | `/en/05-experiments/metrics/`                | en       | Metrics & Evaluation                                          | `src/content/docs/en/05-experiments/metrics.md`                | Markdown page               |
 | `/en/05-experiments/reproducibility/`        | en       | Reproducibility                                               | `src/content/docs/en/05-experiments/reproducibility.md`        | Markdown page               |
@@ -570,20 +572,20 @@ The multi-representation project adds `/en/03-notes/research-projects/multi-repr
 | `/de/03-notes/technical-notes/`              | de       | Technische Notizen                                            | `src/content/docs/de/03-notes/technical-notes.md`              | Markdown page               |
 | `/de/03-notes/templates/journal-entry/`      | de       | Vorlage für Tagebucheinträge                                  | `src/content/docs/de/03-notes/templates/journal-entry.md`      | Template (Markdown)         |
 | `/de/04-hypotheses/h-001/`                   | de       | H-001 — HTML-Architektur und KI-gestützte Inhaltsverarbeitung | `src/content/docs/de/04-hypotheses/h-001.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-002/`                   | de       | H-002 — DOM-Hierarchie und Inhaltsextraktion                  | `src/content/docs/de/04-hypotheses/h-002.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-003/`                   | de       | H-003 — Rendering-Strategie                                   | `src/content/docs/de/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-004/`                   | de       | H-004 — JSON-LD und sichtbares HTML                           | `src/content/docs/de/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-005/`                   | de       | H-005 — Content-Architektur und RAG-Chunking                  | `src/content/docs/de/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
-| `/de/04-hypotheses/h-006/`                   | de       | H-006 — Dokumentstruktur und Retrieval-Qualität               | `src/content/docs/de/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-002/`                   | de       | H-003 — DOM-Hierarchie und Inhaltsextraktion                  | `src/content/docs/de/04-hypotheses/h-003.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-003/`                   | de       | H-004 — Rendering-Strategie                                   | `src/content/docs/de/04-hypotheses/h-004.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-004/`                   | de       | H-005 — JSON-LD und sichtbares HTML                           | `src/content/docs/de/04-hypotheses/h-005.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-005/`                   | de       | H-006 — Content-Architektur und RAG-Chunking                  | `src/content/docs/de/04-hypotheses/h-006.mdoc`                 | Hypothesis record (Markdoc) |
+| `/de/04-hypotheses/h-006/`                   | de       | H-007 — Dokumentstruktur und Retrieval-Qualität               | `src/content/docs/de/04-hypotheses/h-007.mdoc`                 | Hypothesis record (Markdoc) |
 | `/de/04-hypotheses/`                         | de       | Hypothesen                                                    | `src/content/docs/de/04-hypotheses/index.md`                   | Section overview (Markdown) |
 | `/de/05-experiments/analysis-plan/`          | de       | Analyseplan für Experimente                                   | `src/content/docs/de/05-experiments/analysis-plan.md`          | Markdown page               |
 | `/de/05-experiments/design/`                 | de       | Versuchsdesign                                                | `src/content/docs/de/05-experiments/design.md`                 | Markdown page               |
 | `/de/05-experiments/environments/`           | de       | Testumgebungen                                                | `src/content/docs/de/05-experiments/environments.md`           | Markdown page               |
 | `/de/05-experiments/exp-001/`                | de       | EXP-001 — Legacy- vs. moderne HTML-Architektur                | `src/content/docs/de/05-experiments/exp-001.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-002/`                | de       | EXP-002 — Rendering-Strategie                                 | `src/content/docs/de/05-experiments/exp-002.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-003/`                | de       | EXP-003 — Strukturierte Daten                                 | `src/content/docs/de/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-004/`                | de       | EXP-004 — Content-Architektur                                 | `src/content/docs/de/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
-| `/de/05-experiments/exp-005/`                | de       | EXP-005 — Content-Extraktion                                  | `src/content/docs/de/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-002/`                | de       | EXP-003 — Rendering-Strategie                                 | `src/content/docs/de/05-experiments/exp-003.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-003/`                | de       | EXP-004 — Strukturierte Daten                                 | `src/content/docs/de/05-experiments/exp-004.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-004/`                | de       | EXP-005 — Content-Architektur                                 | `src/content/docs/de/05-experiments/exp-005.mdoc`              | Experiment record (Markdoc) |
+| `/de/05-experiments/exp-005/`                | de       | EXP-006 — Content-Extraktion                                  | `src/content/docs/de/05-experiments/exp-006.mdoc`              | Experiment record (Markdoc) |
 | `/de/05-experiments/`                        | de       | Experimente                                                   | `src/content/docs/de/05-experiments/index.md`                  | Section overview (Markdown) |
 | `/de/05-experiments/metrics/`                | de       | Metriken und Evaluation                                       | `src/content/docs/de/05-experiments/metrics.md`                | Markdown page               |
 | `/de/05-experiments/reproducibility/`        | de       | Reproduzierbarkeit                                            | `src/content/docs/de/05-experiments/reproducibility.md`        | Markdown page               |
@@ -613,6 +615,15 @@ The multi-representation project adds `/en/03-notes/research-projects/multi-repr
 | `/de/knowledge/website-architecture/`        | de       | Website- und Inhaltsarchitektur                               | `src/content/docs/de/knowledge/website-architecture.md`        | Markdown page               |
 | `/de/knowledge/processing-and-evaluation/`   | de       | Beschaffung, Verarbeitung und Evaluation                      | `src/content/docs/de/knowledge/processing-and-evaluation.md`   | Markdown page               |
 | `/de/`                                       | de       | Frontend-Architektur für KI                                   | `src/content/docs/de/index.mdoc`                               | Dashboard (Markdoc)         |
+
+**Additional research routes**
+
+| Route                                              | Current ID | Source                                            |
+| -------------------------------------------------- | ---------- | ------------------------------------------------- |
+| `/en/04-hypotheses/h-002-semantic-html/`           | H-002      | `src/content/docs/en/04-hypotheses/h-002.mdoc`    |
+| `/de/04-hypotheses/h-002-semantic-html/`           | H-002      | `src/content/docs/de/04-hypotheses/h-002.mdoc`    |
+| `/en/05-experiments/exp-002-entity-relationships/` | EXP-002    | `src/content/docs/en/05-experiments/exp-002.mdoc` |
+| `/de/05-experiments/exp-002-entity-relationships/` | EXP-002    | `src/content/docs/de/05-experiments/exp-002.mdoc` |
 
 ---
 
@@ -679,7 +690,7 @@ The site itself is a usable **test subject** for the research questions because 
 
 ## 7. How to extend
 
-- **New English page:** add `src/content/docs/en/<section>/<slug>.md` (or `.mdoc`) with `title`/`description` frontmatter. Add Knowledge pages and direct pages in sections 03 and 07 to the appropriate explicit sidebar items in `astro.config.mjs`. Other sections and Journal/Templates contents remain autogenerated.
+- **New English page:** add `src/content/docs/en/<section>/<slug>.md` (or `.mdoc`) with `title`/`description` frontmatter. Add Knowledge pages and direct pages in sections 03, 04, 05 and 07 to the appropriate explicit sidebar items in `astro.config.mjs`; order research records by canonical ID. Other sections and Journal/Templates contents remain autogenerated.
 - **German translation:** add the same relative path under `src/content/docs/de/`. Keep IDs, `value`/`level` attributes and links (with `/de/` prefixes) aligned.
 - **Markdoc research object:** use `{% research-status value="…" label="…" /%}` and `{% evidence level="…" label="…" /%}` with canonical values. New tags belong in `markdoc.config.mjs` with attribute schemas.
 - **Validate:** run `pnpm run check && pnpm run build`.

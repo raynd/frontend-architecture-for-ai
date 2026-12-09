@@ -1,41 +1,42 @@
 ---
-title: H-005 — Content-Architektur und RAG-Chunking
-description: Geplante Hypothese zu Quellstruktur und nachgelagertem Chunking.
+slug: de/04-hypotheses/h-004
+title: H-005 — JSON-LD und sichtbares HTML
+description: Geplante Hypothese zum Zusatznutzen strukturierter Daten gegenüber sichtbaren Inhalten.
 ---
 
 {% research-status value="Planned" label="Geplant" /%} {% evidence level="D" label="Evidenz-Level D" /%}
 
 ## Hypothesen-ID und Titel
 
-**H-005 — Content-Architektur und RAG-Chunking**
+**H-005 — JSON-LD und semantisches HTML**
 
 ## Forschungsfrage
 
-Wie beeinflusst die ursprüngliche Frontend-Content-Struktur die nachgelagerte Dokumentsegmentierung und das RAG-Retrieval?
+Verbessern strukturierte Daten die Antwortqualität und das Verständnis von Entitäten, wenn dieselben Informationen bereits im sichtbaren HTML enthalten sind?
 
 ## Hypothese
 
-Gut abgegrenzte, eigenständige Abschnitte mit explizitem Überschriftenkontext könnten relevanten Kontext in einer festgelegten Parser- und Chunking-Pipeline besser bewahren als gleichwertige Inhalte ohne klare Grenzen.
+Konsistentes JSON-LD zusätzlich zu gleichwertigen sichtbaren Inhalten könnte bei manchen getesteten Systemen die Extraktion von Entitäten oder das Erkennen von Beziehungen verbessern.
 
 ## Theoretischer Hintergrund
 
-Quelldokumente können vor dem Retrieval geparst und aufgeteilt werden. Die Zuordnung von Website-DOM zu Chunks hängt von der jeweiligen Pipeline ab und muss untersucht werden.
+Strukturierte Daten codieren Eigenschaften und Beziehungen explizit. Valides Markup, Unterstützung durch Verbraucher und Auswirkungen auf nachgelagerte Antworten sind voneinander getrennte Annahmen.
 
 ## Literatur und vorhandene Evidenz
 
-[PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) liefert indirekten Kontext zur Repräsentation in einem nachgelagerten RAG-Setting. Die Studie untersucht diesen Eingriff in die Frontend-Struktur nicht und bestätigt die Hypothese nicht. Direkte stützende Evidenz wurde nicht bewertet.
+Noch nicht ausgewertet; Quellen und Evidenz sind nicht verknüpft.
 
 ## Erwartetes Ergebnis
 
-Bei fester Parsing- und Chunking-Konfiguration könnten manche Strukturvarianten mehr relevanten Überschriftenkontext bewahren und vorab festgelegte Retrieval-Metriken verbessern.
+Die Variante HTML plus JSON-LD könnte gegenüber HTML allein messbare Unterschiede bei der Entitäts- oder Beziehungsextraktion zeigen; Auswirkungen auf Antwortqualität und Zitierungen sind unbekannt.
 
 ## Alternative Erklärungen und Gegenargumente
 
-Chunk-Größe, Overlap, Parser-Implementierung, Embeddings, Query-Formulierung und Korpuszusammensetzung könnten den Quellstruktur-Effekt überwiegen. Ein Parser kann DOM-Semantik entfernen oder ersetzen.
+Systeme könnten JSON-LD ignorieren, sichtbaren Text bevorzugen oder externe Quellen nutzen. Inkonsistentes Markup, Duplikate oder mehrdeutige Entitäten könnten Ergebnisse beeinflussen.
 
 ## Validierungsansatz
 
-Zwischenstände geparster Dokumente und Chunks sichern und gleichwertige Varianten mit festem Retriever in [EXP-004](/de/05-experiments/exp-004/) vergleichen.
+Parität und Validität prüfen und die Varianten „nur sichtbares HTML“, „sichtbares HTML plus JSON-LD“ sowie „zusätzliche Beziehungen“ in [EXP-004](/de/05-experiments/exp-003/) vergleichen.
 
 ## Zugehörige Experimente und Erkenntnisse
 

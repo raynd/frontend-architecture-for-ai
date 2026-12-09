@@ -1,43 +1,41 @@
 ---
-title: H-002 — DOM Hierarchy and Content Extraction
-description: Planned hypothesis about hierarchy, boundaries, and extraction.
+slug: en/04-hypotheses/h-002-semantic-html
+title: H-002 — Semantic HTML and Entity–Attribute Relationship Preservation
+description: Planned hypothesis about product boundaries, semantic representation and extraction.
 ---
 
 {% research-status value="Planned" /%} {% evidence level="D" /%}
 
 ## Hypothesis ID and title
 
-**H-002 — DOM hierarchy and content extraction**
+**H-002 — Semantic HTML and Entity–Attribute Relationship Preservation**
+
+**Status:** Planned; untested. **Evidence level:** D. No project finding is recorded.
 
 ## Research question
 
-How does DOM hierarchy affect document segmentation and extraction of content relationships?
+For equivalent product information, how do semantic markup and explicit product boundaries affect extraction and preservation of product–attribute associations?
 
 ## Hypothesis statement
 
-For equivalent text, a DOM with clear, consistent section and heading containment may support more accurate association of content with its section than a hierarchy with ambiguous or excessively nested boundaries.
+For equivalent page content, representations that preserve explicit product boundaries and meaningful semantic or machine-readable relationships will produce more accurate entity-to-attribute associations during web scraping and content extraction than representations in which those relationships are weakened or removed.
 
-## Theoretical background
+This is a directional hypothesis, not a finding. Extracting every product name and price does not establish that each price belongs to the correct product. Semantic elements, grouping and structured data are separate factors; none guarantees correct extraction or downstream answers.
 
-DOM parent-child relationships and heading placement are inspectable structure. Their downstream use varies by parser and must be measured rather than assumed.
+## Scope and mechanisms
+
+The controlled synthetic study in [EXP-002](/en/05-experiments/exp-002-entity-relationships/) compares semantic versus generic markup and preserved versus weakened boundaries as a 2 × 2 design. A separate structured-data extension compares identical visible HTML with and without Product/Offer data. Parsers, extractors and representation conversion may retain, discard or infer associations; these effects depend on the declared pipeline.
+
+Correct retrieval and answers are downstream secondary outcomes, not proof of extraction correctness or of commercial-provider behavior. Real-world material is an optional, separately approved observational case, not an equivalent controlled contrast.
 
 ## Supporting literature and existing evidence
 
-Adjacent empirical context: [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) report that learned models can exploit DOM neighborhood, markup, or tree-position signals for specific benchmark tasks. They do not test a frontend hierarchy intervention or general-purpose extraction. This is indirect, not confirmatory evidence; H-002 remains Planned at level D.
+[PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) offer indirect context on learned uses of DOM structure in specified tasks. Neither establishes that semantic markup or product boundaries improve this proposed comparison. No direct experiment, result or evidence upgrade exists.
 
-## Expected outcome
+## Expected outcome and alternatives
 
-In the tested parsers, explicitly bounded sections may yield fewer section-assignment errors than the selected comparison structures.
+The primary expected outcome is a higher proportion of correctly associated gold product–attribute slots in declared contrasts, if the hypothesis holds. Text order, proximity, attribute repetition, parser repair, cleaning, schema-aware rules, chunking or model behavior could instead explain outcomes; an interaction may make a single pooled effect misleading.
 
-## Alternative explanations and potential counterarguments
+## Validation and related records
 
-Text order, heading wording, parser heuristics, chunking policy, or model behavior may dominate the effect. “Clear” hierarchy requires an operational definition.
-
-## Validation approach
-
-H-002 remains a distinct, Planned hypothesis. [EXP-001](/en/05-experiments/exp-001/) records hierarchy and section-association outcomes within a composite architecture comparison, but cannot independently identify a hierarchy effect. A future controlled contrast must operationalize hierarchy variants and annotation criteria while holding content constant; [EXP-004](/en/05-experiments/exp-004/) separately concerns segmentation and retrieval.
-
-## Related experiments and findings
-
-- Planned: EXP-004. EXP-001 is active for H-001; its structural outcomes are related but do not independently validate H-002.
-- Findings: none recorded.
+[EXP-002](/en/05-experiments/exp-002-entity-relationships/) defines controlled fixtures, a human-reviewed ground truth and stage-specific evaluation. [H-003](/en/04-hypotheses/h-002/) concerns DOM hierarchy more broadly; [EXP-005](/en/05-experiments/exp-004/) separately studies source structure and retrieval. Neither is an independent validation of H-002. No findings are recorded.

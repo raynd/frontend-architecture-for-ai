@@ -35,7 +35,7 @@ Start with [document structure](#html-document-structure), [element comparison](
 - **German term:** Dokumentobjektmodell.
 - **Quick definition:** A document model and API representing a document as a tree of nodes, including elements, text, and comments.
 - **Explanation:** A DOM tree is the node hierarchy, not the original HTML string. Browser scripts can change it after parsing; parsers outside browsers can also construct DOMs.
-- **Research relevance:** [H-002](/en/04-hypotheses/h-002/) concerns hierarchy; record whether an experiment inspects source HTML or the DOM after script execution.
+- **Research relevance:** [H-003](/en/04-hypotheses/h-002/) concerns hierarchy; record whether an experiment inspects source HTML or the DOM after script execution.
 - **Related terms:** [HTML Parsing](#html-parsing), [Content Representation](#content-representation).
 - **References:** [MDN: DOM](https://developer.mozilla.org/en-US/docs/Glossary/DOM).
 
@@ -46,7 +46,7 @@ Start with [document structure](#html-document-structure), [element comparison](
 - **Explanation:** Heading rank describes section relationships, not font size. It is not identical to DOM nesting depth.
 - **Semantic meaning:** Ranks organize topics and subtopics; a nested `section` does not automatically make an `h1` an `h2`.
 - **Accessibility relevance:** Screen readers can navigate heading lists. Choose ranks for the content hierarchy, not a simplistic SEO formula.
-- **Research relevance:** A potential source-structure variable in [EXP-004](/en/05-experiments/exp-004/), not proof of a downstream chunk boundary.
+- **Research relevance:** A potential source-structure variable in [EXP-005](/en/05-experiments/exp-004/), not proof of a downstream chunk boundary.
 - **Related terms:** [Semantic HTML](#semantic-html), [Structure-Aware Chunking](#structure-aware-chunking).
 - **References:** [WHATWG headings](https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements), [WAI heading guidance](https://www.w3.org/WAI/tutorials/page-structure/headings/).
 
@@ -624,7 +624,7 @@ Keep five observations separate:
 - **German term:** Clientseitiges Rendering.
 - **Quick definition:** Generating or substantially populating page content using JavaScript on the client.
 - **Explanation:** A response may contain a shell while meaningful content appears only after scripts run. CSR and SSR can coexist.
-- **Research relevance:** [EXP-002](/en/05-experiments/exp-002/) separates initial-response content from later rendered content; crawler capabilities must be measured per system.
+- **Research relevance:** [EXP-003](/en/05-experiments/exp-002/) separates initial-response content from later rendered content; crawler capabilities must be measured per system.
 - **Related terms:** [SSR](#ssr-server-side-rendering), [Hydration](#hydration).
 - **References:** [MDN: CSR](https://developer.mozilla.org/en-US/docs/Glossary/CSR).
 
@@ -633,7 +633,7 @@ Keep five observations separate:
 - **German term:** Serverseitiges Rendering.
 - **Quick definition:** In this project's rendering comparisons, generating HTML on the server for a request before delivery to the client.
 - **Explanation:** Broader usage sometimes includes prerendering. Here, request-time SSR is distinguished from build-time SSG; cached responses need separate documentation.
-- **Research relevance:** Defines a delivery condition in [H-003](/en/04-hypotheses/h-003/), not a guarantee of indexing or citation.
+- **Research relevance:** Defines a delivery condition in [H-004](/en/04-hypotheses/h-003/), not a guarantee of indexing or citation.
 - **Related terms:** [CSR](#csr-client-side-rendering), [SSG](#ssg-static-site-generation).
 - **References:** [MDN: SSR](https://developer.mozilla.org/en-US/docs/Glossary/SSR).
 
@@ -642,7 +642,7 @@ Keep five observations separate:
 - **German term:** Statische Seitengenerierung.
 - **Quick definition:** Generating page files ahead of requests, commonly during a build.
 - **Explanation:** SSG also abbreviates “static site generator,” the tool performing generation. Static delivery does not prohibit later client-side updates.
-- **Research relevance:** The workspace uses static generation; [EXP-002](/en/05-experiments/exp-002/) proposes a controlled rendering comparison.
+- **Research relevance:** The workspace uses static generation; [EXP-003](/en/05-experiments/exp-002/) proposes a controlled rendering comparison.
 - **Related terms:** [SSR](#ssr-server-side-rendering), [Progressive Enhancement](#progressive-enhancement).
 - **References:** [MDN: SSG](https://developer.mozilla.org/en-US/docs/Glossary/SSG).
 
@@ -873,7 +873,7 @@ Keep five observations separate:
 - **German term:** Strukturierte Daten.
 - **Quick definition:** Data organized using explicit fields, types, or relationships; in web research, often machine-readable descriptions of entities.
 - **Explanation:** Schema.org supplies a vocabulary. JSON-LD is a Linked Data serialization format; it is not the vocabulary itself. Structured data need not be JSON-LD.
-- **Research relevance:** [EXP-003](/en/05-experiments/exp-003/) separates format changes from adding facts. Valid markup alone does not establish answer or citation benefits.
+- **Research relevance:** [EXP-004](/en/05-experiments/exp-003/) separates format changes from adding facts. Valid markup alone does not establish answer or citation benefits.
 - **Related terms:** [Semantic HTML](#semantic-html), [Content Representation](#content-representation).
 - **References:** [Schema.org introduction](https://schema.org/docs/gs.html), [W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/).
 
@@ -884,7 +884,7 @@ Keep five observations separate:
 - **German term:** Informationsretrieval; Informationsabruf.
 - **Quick definition:** Finding items relevant to an information need within a collection.
 - **Explanation:** A retriever selects candidates, often with scores. Retrieval does not itself generate an answer or guarantee that selected material supports one.
-- **Research relevance:** Evaluate retrieval separately from generation in [EXP-004](/en/05-experiments/exp-004/).
+- **Research relevance:** Evaluate retrieval separately from generation in [EXP-005](/en/05-experiments/exp-004/).
 - **Related terms:** [Vector Search](#vector-search), [Reranking](#reranking).
 - **References:** [Microsoft: retrieval in RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) (implementation context).
 
@@ -902,7 +902,7 @@ Keep five observations separate:
 - **German term:** Aufteilung in Dokumentabschnitte.
 - **Quick definition:** Dividing content into units for processing, indexing, retrieval, or model input.
 - **Explanation:** Fixed-size chunking uses a size rule, often tokens or characters. Semantic chunking uses meaning-related boundaries; implementations vary. Neither is synonymous with HTML cleaning.
-- **Research relevance:** Record unit, size, overlap, and boundary rules in [EXP-004](/en/05-experiments/exp-004/).
+- **Research relevance:** Record unit, size, overlap, and boundary rules in [EXP-005](/en/05-experiments/exp-004/).
 - **Related terms:** [Structure-Aware Chunking](#structure-aware-chunking), [Context Window](#context-window).
 - **References:** [Microsoft: chunking strategies](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents).
 
@@ -911,7 +911,7 @@ Keep five observations separate:
 - **German term:** Strukturberücksichtigende Segmentierung.
 - **Quick definition:** Chunking that uses document organization, such as headings, sections, lists, or tables, to guide boundaries or retained context.
 - **Explanation:** HTML-aware chunking is a specific variant using HTML structure. It differs from relying only on fixed length or embedding-based semantic similarity.
-- **Research relevance:** [H-005](/en/04-hypotheses/h-005/) remains untested; a parser may discard structure before chunking begins.
+- **Research relevance:** [H-006](/en/04-hypotheses/h-005/) remains untested; a parser may discard structure before chunking begins.
 - **Related terms:** [Heading Hierarchy](#heading-hierarchy), [Chunking](#chunking).
 - **References:** [Microsoft: content-based chunking](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents).
 

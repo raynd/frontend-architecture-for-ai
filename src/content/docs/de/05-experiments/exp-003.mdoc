@@ -1,56 +1,57 @@
 ---
-title: EXP-003 — Strukturierte Daten
-description: Geplanter Vergleich sichtbarer Inhalte mit JSON-LD-Entitätsinformationen.
+slug: de/05-experiments/exp-002
+title: EXP-003 — Rendering-Strategie
+description: Geplanter Vergleich clientseitigen, serverseitigen und statischen Renderings.
 ---
 
 {% research-status value="Planned" label="Geplant" /%}
 
 ## Experiment-ID und Titel
 
-**EXP-003 — Strukturierte Daten**
+**EXP-003 — Rendering-Strategie**
 
 ## Ziel und Forschungsfrage
 
-Prüfen, ob konsistente strukturierte Daten die Extraktion von Entitäten, Antwortgenauigkeit oder Zitierverhalten verändern, wenn die entsprechenden Fakten bereits sichtbar sind. Bezieht sich auf RQ3 und H-004.
+Verfügbarkeit im initialen HTML und beobachtetes Crawler-/Extraktionsverhalten bei inhaltsgleichen CSR-, SSR- und SSG-Implementierungen vergleichen. Bezieht sich auf RQ2 und H-004.
 
 ## Zugehörige Hypothese
 
-H-004 — JSON-LD und sichtbares HTML.
+H-004 — SSR/SSG und Verfügbarkeit von CSR-Inhalten.
 
 ## Hintergrund
 
-Strukturierte Daten können Eigenschaften und Beziehungen von Entitäten explizit ausdrücken. Syntaxvalidität, Verarbeitung durch Systeme und Auswirkungen auf Antworten sind unterschiedliche Ergebnisse.
+Rendering-Modi beschreiben den Zeitpunkt der HTML-Erzeugung; Crawler-Fähigkeiten und nachgelagerte Indexierung sind systemspezifisch. Prüfung der initialen Antwort und Crawler-Ergebnisse getrennt berichten.
 
-## Unabhängige Variablen
+## Unabhängige Variable
 
-**Primärer Formatvergleich:** A: nur sichtbares HTML; B: identisches sichtbares HTML plus JSON-LD, das ausschließlich dieselben Fakten codiert. **Getrennter Vergleich des Informationsgehalts:** C: sichtbares HTML plus JSON-LD mit zusätzlichen, ausdrücklich definierten Entitätsbeziehungen. A vs. B schätzt Format-/Verfügbarkeitsunterschiede; B vs. C verändert den Informationsgehalt und ist kein Beleg für einen JSON-LD-Formateffekt.
+Rendering-Strategie: CSR, SSR und SSG.
 
 ## Abhängige Variablen
 
-Entitäts-/Eigenschaftsextraktion, Erkennung von Beziehungen, Antwortkorrektheit und Zitierbelegkraft; jeweils anhand vorab definierter Kriterien.
+**Primärer Kandidat:** Anteil vorab festgelegter Zielfakten, die im initialen Antwort-HTML je Variante verfügbar sind. **Getrennte sekundäre Ergebnisse:** Verfügbarkeit im gerenderten DOM, Extraktion bei aktiviertem/deaktiviertem JavaScript sowie Retrieval nur bei beobachtbaren Ergebnissen. Crawler-Fetch/Rendering getrennt von Suchindexierung oder Antwortnutzung berichten.
 
 ## Kontrollvariablen
 
-Sichtbarer Text, Entitätskennungen und Bezeichnungen, Seitenstruktur, Quell-URL, Query-Set, System-/Tool-Konfiguration, Schema-Vokabular und -Validität sowie Testdatum.
+Inhalts- und Markup-Parität, URLs und Zugriff, JavaScript-Bundle-Verhalten, Seitensichtbarkeit, Metadaten, Netzwerk und Cache, Wartezeiten, Crawler-Identität, Testdatum und Query-Set.
 
 ## Versuchsaufbau und Varianten
 
-Abgestimmte Fixtures anhand eines definierten Entitätsdatensatzes erstellen. Alle Fakten im primären A/B-Vergleich müssen äquivalent, sichtbar und konsistent codiert sein. JSON-LD mit sichtbaren Inhalten abgleichen. Nur in C enthaltene Beziehungen, deren unabhängige Verifizierung und den separaten Eingriff in den Informationsgehalt dokumentieren.
+Äquivalente Seiteninhalte als CSR, SSR und SSG mit angeglichenem semantischem Markup, Text, URL-Pfadstruktur, Metadaten, Zugriffsrichtlinien und clientseitigem Zustand bereitstellen. Hydration dokumentieren und sicherstellen, dass Inhalte unverändert bleiben. Antwort-Header/-Body und gerendertes DOM erfassen. Für deterministische Client-Tests ein kontrolliertes lokales Setup nutzen; externe Crawler nur als eigenständigen Beobachtungsarm testen.
 
 ## Ablauf
 
-1. Ground Truth zu Entitäten/Fakten, Query-Set, A/B-Formatvergleich, C-Informationsvergleich, primären Endpunkt und Analyseplan einfrieren.
-2. HTML- und JSON-LD-Syntax, Kennungen und Konsistenz validieren; externe Vokabulare und Validator-Versionen dokumentieren.
-3. Parität sichtbarer Inhalte bestätigen und erwartete Entitätsfakten/-beziehungen vor dem Test annotieren.
-4. Laufreihenfolge randomisieren und A/B als bestätigenden Vergleich ausführen. B/C separat durchführen und als Vergleich zusätzlicher Informationen kennzeichnen.
-5. Exakte Extraktionsergebnisse, Antworten und aussagenbezogene Zitate erfassen; mit demselben eingefrorenen Raster bewerten.
-6. Extraktion, Antworten und Zitierungen getrennt nach Entität, Query, System und Laufdatum berichten.
+1. Manifest der Zielfakten, Fixture-Build, Antwortanforderungen, primären Endpunkt und Analyseplan einfrieren.
+2. Sichtbaren Text, Zielfakten, Markup, Metadaten, Antwortcodes und Zugriffsbedingungen auf Äquivalenz prüfen.
+3. Antwort-Header/-Body vor Browserausführung erfassen, anschließend gerenderte DOM-Snapshots unter vorab festgelegter Wartebedingung speichern.
+4. Kontrollierte Clients mit aktiviertem/deaktiviertem JavaScript in randomisierter, geblockter Reihenfolge ausführen; Fehler und Timeouts protokollieren.
+5. Bei Tests externer Crawler Fetch-/Rendering-Beobachtungen und Daten dokumentieren; ohne direkte Evidenz keine Indexierung, Rankings oder Antwortnutzung ableiten.
+6. Initialantwort, gerendertes DOM, Extraktion und Retrieval getrennt vergleichen.
 
 ## Tools und Metriken
 
 **Tools:** Noch nicht ausgewählt.
 
-**Primärer Kandidat:** F1 der Entitäts-/Eigenschaftsextraktion für A/B; nach Pilotierung auswählen und vor bestätigendem Test festschreiben. **Sekundär:** Genauigkeit von Beziehungen, Korrektheit/Vollständigkeit der Antworten und aussagenbezogener Zitierbeleg. B/C als separaten Vergleich analysieren und nicht mit dem Formateffekt zusammenfassen.
+**Primärer Kandidat:** Verfügbarkeitsrate der Zielfakten im initialen HTML (verfügbare Zielfakten / alle vorab festgelegten Zielfakten). **Sekundär:** Verfügbarkeit im gerenderten DOM und Extraktionserfolg. Fehlgeschlagene Anfragen und Timeouts je nach vorab festgelegtem Plan im Nenner berücksichtigen oder als explizit fehlende Ergebnisse ausweisen.
 
 ## Ergebnisse und Interpretation
 
@@ -58,11 +59,11 @@ Nicht durchgeführt. Keine Ergebnisse dokumentiert.
 
 ## Einschränkungen
 
-Systemunterstützung kann unbekannt sein; valides Markup belegt keine Verarbeitung. Zusätzliche Beziehungen in C verändern den Informationsgehalt, nicht nur das Format. Indexierungsverzögerungen, externes Wissen, Entitätspopularität und Cache-Zustand können Antworten beeinflussen. Kontrollierte Extraktions-Pipeline getrennt von externen Systembeobachtungen behandeln.
+Crawler-Fetch-/Rendering-Zugriff beweist weder Indexierung, Ranking, Retrieval noch Antwortnutzung. CSR kann mit variabler Verzögerung rendern; SSR/SSG können ebenfalls unvollständig oder nicht zugänglich sein. Rendering-Strategie ist mit Implementierung verknüpft, wenn Markup, Inhalt und Transport nicht auf Parität geprüft werden. Externe Systeme können sich unangekündigt ändern.
 
 ## Reproduzierbarkeit
 
-Noch nicht spezifiziert. Schema-/Kontextversion, Validator, Datenherkunft, Tool-/Systemversionen, Randomisierung, Protokollrevision, Laufdatum und Rohdaten dokumentieren. Den gemeinsamen [Analyseplan](/de/05-experiments/analysis-plan/) verwenden.
+Noch nicht spezifiziert. Build-Artefakt, Hosting, Antwort-Header/-Bodies, JavaScript-/Netzwerkeinstellungen, Wartebedingung, Crawler-Version, randomisierte Laufreihenfolge, Protokollrevision und Datum dokumentieren. Den gemeinsamen [Analyseplan](/de/05-experiments/analysis-plan/) verwenden.
 
 ## Zugehörige Paper und Erkenntnisse
 

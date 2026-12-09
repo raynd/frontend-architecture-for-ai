@@ -47,9 +47,9 @@ These are author-reported results for the tested model, task, data, and evaluati
 
 **Project interpretation:** SimpDOM provides a concrete example of a learned extractor using DOM neighborhood, tag/path, and position features for a defined information-extraction task. It supports measuring structural relationships as possible explanatory variables in future work, not the recommendation to minimize the DOM or to add semantic elements for AI systems.
 
-For frontend architecture claims, this is **limited/indirect evidence (Level C)**: the measured intervention is a model representation, not a controlled change to a site's frontend. It does not establish improved search ranking, retrieval, generated answers, AI visibility, or citations. It does not change H-001 or H-002 status, create a project finding, or validate a guideline.
+For frontend architecture claims, this is **limited/indirect evidence (Level C)**: the measured intervention is a model representation, not a controlled change to a site's frontend. It does not establish improved search ranking, retrieval, generated answers, AI visibility, or citations. It does not change H-001 or H-003 status, create a project finding, or validate a guideline.
 
-This source can inform [EXP-005](/en/05-experiments/exp-005/) by motivating separate measurement of tree relationships and extractor outputs, while keeping the bundled A/B comparison distinct from a causal test of any individual markup feature.
+This source can inform [EXP-006](/en/05-experiments/exp-005/) by motivating separate measurement of tree relationships and extractor outputs, while keeping the bundled A/B comparison distinct from a causal test of any individual markup feature.
 
 ## Claims cited and source locations
 
@@ -64,4 +64,4 @@ This source can inform [EXP-005](/en/05-experiments/exp-005/) by motivating sepa
 1. Does a general-purpose extractor use the same DOM relationships as a trained node classifier?
 2. Which individual signals (text, neighboring nodes, tag/path, position) matter in a controlled ablation with identical page content?
 3. Do these results persist on current, rendered pages and on multilingual or non-template content?
-4. Can EXP-005 measure frontend-related differences without attributing bundled changes to one feature?
+4. Can EXP-006 measure frontend-related differences without attributing bundled changes to one feature?

@@ -56,7 +56,7 @@ Diese Ergebnisse betreffen gelernte Modelle, die HTML und DOM-Struktur unter den
 
 Für Aussagen über eine Frontend-Architekturintervention ist die Evidenz **begrenzt/indirekt (Level C)**: Das Paper vergleicht gelernte Repräsentationen und Aufgabenmodelle, keine Frontend-Varianten. Es zeigt nicht, dass semantisches HTML, weniger Wrapper, SSR/SSG oder eine bestimmte Komponentenarchitektur die Web-Extraktion verbessern. Ein Vorteil bei Ranking, GEO-/AEO-Sichtbarkeit, RAG-Retrieval, Antworten oder Zitierungen wird nicht belegt.
 
-Diese Literatur kann die Messung von Quell- und gerendertem DOM in [EXP-005](/de/05-experiments/exp-005/) motivieren; kausale Zuschreibung bleibt einem entsprechend kontrollierten Experiment vorbehalten. Hypothesenstatus ändern sich nicht; es entsteht kein Projekt-Finding und keine validierte Guideline.
+Diese Literatur kann die Messung von Quell- und gerendertem DOM in [EXP-006](/de/05-experiments/exp-005/) motivieren; kausale Zuschreibung bleibt einem entsprechend kontrollierten Experiment vorbehalten. Hypothesenstatus ändern sich nicht; es entsteht kein Projekt-Finding und keine validierte Guideline.
 
 ## Belegte Aussagen und Fundstellen
 

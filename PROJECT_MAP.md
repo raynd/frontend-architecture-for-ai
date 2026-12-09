@@ -192,6 +192,8 @@ These IDs are identical in both locales:
 - Registered literature sources: `PAPER-001` — HtmlRAG, `PAPER-002` — SimpDOM and `PAPER-003` — DOM-LM (same IDs in both locales)
 - Formats for new records: `PAPER-###`, `H-###`, `EXP-###`, `FIND-###` and `FE-###`
 
+**Current research relationships.** H-001 is partially addressed by the composite EXP-001; H-002, H-004 and H-005 have scoped tests in EXP-002, EXP-003 and EXP-004. H-003 is deferred: EXP-001 and EXP-005 are related but do not isolate its section-association claim. H-006 is the primary hypothesis for EXP-005; H-007's retrieval prediction is consolidated into H-006 and scored separately from preservation. H-007 remains a Planned, level-D record with its ID and route preserved. EXP-006 is a conditional, descriptive follow-up to EXP-001 and is not an independent replication if source material overlaps. No experiment has produced evidence.
+
 **2026-12-09 ID crosswalk and routes.** H-001 and EXP-001 are unchanged. Former H-002→H-003, H-003→H-004, H-004→H-005, H-005→H-006, H-006→H-007; former EXP-002→EXP-003, EXP-003→EXP-004, EXP-004→EXP-005, EXP-005→EXP-006. Filenames now match current canonical IDs in both locales. Explicit localized frontmatter `slug` values preserve the original numbered routes and their subjects. The new H-002 uses `04-hypotheses/h-002-semantic-html/`; new EXP-002 uses `05-experiments/exp-002-entity-relationships/`. Route numbers are therefore not necessarily canonical IDs or filenames. Historical records use their original numbering; interpret past IDs in their original date's context. Legacy URLs continue to identify the original topics, not the new IDs; no redirect can make an old ID-only URL simultaneously identify both topics.
 
 ### 1.6 Components

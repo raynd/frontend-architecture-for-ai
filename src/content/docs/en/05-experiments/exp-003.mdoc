@@ -36,7 +36,9 @@ Content and markup parity, URLs and access rules, JavaScript bundle behavior, pa
 
 ## Experimental setup and test variants
 
-Serve equivalent page content via CSR, SSR, and SSG with matched semantic markup, text, URL path structure, metadata, access policy, and client-visible state. Document whether hydration is used and ensure it does not alter content. Capture response headers/body and post-render DOM. Use a controlled local harness for deterministic client tests; test external crawlers only as a distinct observational arm.
+Serve equivalent page content via CSR, SSR, and SSG with matched rendered semantic markup, text, URL path structure, metadata, access policy, and client-visible state. Initial HTML is allowed to differ as required by the rendering contrast; check rendered markup parity separately. Document whether hydration is used and ensure it does not alter content. Capture response headers/body and post-render DOM. Use a controlled local harness for deterministic client tests; test external crawlers only as a distinct observational arm.
+
+The matched content fixture is the independent unit; its rendering variants are paired. Facts, client observations and repeated runs are nested measurements, not independent fixtures. Freeze the fixture set and aggregation before comparison.
 
 ## Test procedure
 

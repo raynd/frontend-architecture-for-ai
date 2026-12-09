@@ -14,6 +14,8 @@ description: Planned, single-page comparison of a Swiss Life legacy page and a c
 
 Prepare a bounded, reproducible case study comparing one approved existing Swiss Life page (Variant A) with a modern reconstruction of that same page using the same content (Variant B). The objectives are to measure extraction and structural differences and to create an educational case study. The design is neutral: it does not presume Variant B will perform better.
 
+**Conditional follow-up:** Proceed only after reviewing EXP-001's lessons, content parity, tool feasibility and unresolved limitations, and obtaining the approvals below. The case may explore applicability to another approved source, not establish transferability by itself. EXP-001's six supplied local pairs also originate from Swiss Life; the page proposed here is not yet selected. Record any common page, content or source material and do not count dependent cases as independent replication.
+
 Web scraping provides an application context for the proposed content-extraction comparison; this case does not evaluate the full range of scraper, search-engine or AI-agent workflows.
 
 The following are experiment-local questions; their numbering is distinct from the project-wide RQ1–RQ5. The case may inform later evidence synthesis but does not directly test those broader questions, and no one-to-one mapping is claimed.
@@ -29,7 +31,7 @@ This case study evaluates the path from frontend implementation through delivere
 
 ## Related hypotheses and experiments
 
-- [H-001 — HTML Architecture and AI Content Processing](/en/04-hypotheses/h-001/) and [H-003 — DOM Hierarchy and Content Extraction](/en/04-hypotheses/h-002/) are related, but this experiment does **not** isolate either hypothesis: Variant B changes several architectural characteristics at once.
+- **Primary related hypothesis:** [H-001 — HTML Architecture and AI Content Processing](/en/04-hypotheses/h-001/); this descriptive case can contribute bounded observations, not validate its broad claim. [H-003 — DOM Hierarchy and Content Extraction](/en/04-hypotheses/h-002/) is contextual only. Variant B changes several architectural characteristics at once and isolates no individual feature.
 - [EXP-001 — Legacy vs. Modern HTML Architecture](/en/05-experiments/exp-001/) also compares composite architecture variants, but across six supplied local page pairs and with a controlled comprehension stage. EXP-006 remains a separate, single-page case study using a specifically approved live source page and reconstruction; it measures extraction and structure only. If a page overlaps, record the shared source and do not treat the cases as independent replications. Neither experiment isolates semantic HTML or another single feature.
 - [EXP-005 — Content Architecture](/en/05-experiments/exp-004/) addresses source structure and downstream chunking/retrieval, which this case study does not measure.
 - [PAPER-002 — SimpDOM](/en/03-notes/paper-notes/simpdom/) and [PAPER-003 — DOM-LM](/en/03-notes/paper-notes/dom-lm/) show task-specific learned models using DOM context or tree signals; neither tests a frontend intervention or general-purpose extraction. They motivate measuring structure, not a presumed benefit.

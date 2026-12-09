@@ -16,7 +16,7 @@ Verfügbarkeit im initialen HTML und beobachtetes Crawler-/Extraktionsverhalten 
 
 ## Zugehörige Hypothese
 
-H-004 — SSR/SSG und Verfügbarkeit von CSR-Inhalten.
+H-004 — Inhaltsverfügbarkeit bei SSR/SSG und CSR.
 
 ## Hintergrund
 
@@ -36,7 +36,9 @@ Inhalts- und Markup-Parität, URLs und Zugriff, JavaScript-Bundle-Verhalten, Sei
 
 ## Versuchsaufbau und Varianten
 
-Äquivalente Seiteninhalte als CSR, SSR und SSG mit angeglichenem semantischem Markup, Text, URL-Pfadstruktur, Metadaten, Zugriffsrichtlinien und clientseitigem Zustand bereitstellen. Hydration dokumentieren und sicherstellen, dass Inhalte unverändert bleiben. Antwort-Header/-Body und gerendertes DOM erfassen. Für deterministische Client-Tests ein kontrolliertes lokales Setup nutzen; externe Crawler nur als eigenständigen Beobachtungsarm testen.
+Äquivalente Seiteninhalte als CSR, SSR und SSG mit angeglichenem gerendertem semantischem Markup, Text, URL-Pfadstruktur, Metadaten, Zugriffsrichtlinien und clientseitigem Zustand bereitstellen. Das initiale HTML darf sich entsprechend dem Rendering-Kontrast unterscheiden; Parität des gerenderten Markups separat prüfen. Hydration dokumentieren und sicherstellen, dass Inhalte unverändert bleiben. Antwort-Header/-Body und gerendertes DOM erfassen. Für deterministische Client-Tests ein kontrolliertes lokales Setup nutzen; externe Crawler nur als eigenständigen Beobachtungsarm testen.
+
+Das gepaarte Inhalts-Fixture ist die unabhängige Einheit; seine Rendering-Varianten werden gepaart verglichen. Fakten, Client-Beobachtungen und Wiederholungsläufe sind verschachtelte Messungen, keine unabhängigen Fixtures. Fixture-Menge und Aggregation vor dem Vergleich einfrieren.
 
 ## Ablauf
 

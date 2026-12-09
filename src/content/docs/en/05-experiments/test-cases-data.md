@@ -3,7 +3,7 @@ title: Test Cases & Test Data
 description: Dataset and test-case planning for controlled comparisons.
 ---
 
-No experiment dataset has been created. Before execution, maintain a local, versioned dataset record containing:
+No reviewed experiment dataset has been finalized. EXP-001 has six supplied local page pairs as preparation inputs, pending content-parity and ground-truth review; see [EXP-001](/en/05-experiments/exp-001/). Before execution, maintain a local, versioned dataset record containing:
 
 - Stable test-case ID and target concept or question.
 - Source text, expected facts or extraction fields, and source provenance.

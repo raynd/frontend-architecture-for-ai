@@ -38,6 +38,8 @@ Visible text, entity identifiers and wording, page structure, source URL, query 
 
 Build matched fixtures from a defined entity dataset. Ensure all facts in the primary A/B contrast are equivalent, visible, and encoded consistently. Validate JSON-LD against visible content. Document relationships included only in C, how their truth is independently verified, and treat this as a separate information-content intervention.
 
+The matched content fixture is the independent unit; its variants are paired. Entity properties, queries and repeated runs are nested observations. In A/B, independently review whether every JSON-LD property and relationship expresses information already present in the visible content; otherwise classify it as additional information, not an equivalent-format contrast. JSON-LD's presence and its format change together, so this is not a format-only intervention. This experiment owns the structured-data comparison formerly proposed as an EXP-002 extension.
+
 ## Test procedure
 
 1. Freeze entity/fact ground truth, query set, A/B format contrast, C information-content contrast, primary outcome, and analysis plan.

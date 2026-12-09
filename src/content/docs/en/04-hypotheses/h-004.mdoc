@@ -36,7 +36,7 @@ Some crawlers execute JavaScript; SSR/SSG pages can still fail due to access, er
 
 ## Validation approach
 
-Use content parity checks, inspect response HTML and rendered output, record crawler/tool configurations, and follow [EXP-003](/en/05-experiments/exp-002/).
+**Directly testable in the declared clients:** [EXP-003](/en/05-experiments/exp-002/) compares rendering variants at fixed content parity, inspecting initial responses and rendered output separately. Record client configurations; availability does not establish indexing or answer use.
 
 ## Related experiments and findings
 

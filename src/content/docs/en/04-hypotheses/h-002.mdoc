@@ -18,13 +18,13 @@ For equivalent product information, how do semantic markup and explicit product 
 
 ## Hypothesis statement
 
-For equivalent page content, representations that preserve explicit product boundaries and meaningful semantic or machine-readable relationships will produce more accurate entity-to-attribute associations during web scraping and content extraction than representations in which those relationships are weakened or removed.
+For equivalent page content, HTML representations that preserve explicit product boundaries and meaningful semantic relationships in machine-readable markup will produce more accurate entity-to-attribute associations during web scraping and content extraction than representations in which those relationships are weakened or removed.
 
 This is a directional hypothesis, not a finding. Extracting every product name and price does not establish that each price belongs to the correct product. Semantic elements, grouping and structured data are separate factors; none guarantees correct extraction or downstream answers.
 
 ## Scope and mechanisms
 
-The controlled synthetic study in [EXP-002](/en/05-experiments/exp-002-entity-relationships/) compares semantic versus generic markup and preserved versus weakened boundaries as a 2 × 2 design. A separate structured-data extension compares identical visible HTML with and without Product/Offer data. Parsers, extractors and representation conversion may retain, discard or infer associations; these effects depend on the declared pipeline.
+The controlled synthetic study in [EXP-002](/en/05-experiments/exp-002-entity-relationships/) directly tests the specified semantic-vocabulary and grouping contrasts in a 2 × 2 design, subject to fixture feasibility and remaining structural confounding. The primary outcome is correct product–attribute association, not the mere recovery of values. [EXP-004](/en/05-experiments/exp-003/) separately owns the structured-data comparison; JSON-LD is not a factor in EXP-002. Parsers, extractors and representation conversion may retain, discard or infer associations; these effects depend on the declared pipeline.
 
 Correct retrieval and answers are downstream secondary outcomes, not proof of extraction correctness or of commercial-provider behavior. Real-world material is an optional, separately approved observational case, not an equivalent controlled contrast.
 

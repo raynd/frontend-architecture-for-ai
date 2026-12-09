@@ -20,7 +20,7 @@ Make the document hierarchy and local relationships between related content (for
 
 Web-scraping extraction is one context in which this candidate can be evaluated. Whether the structure helps a particular extractor preserve relevant content and relationships remains an empirical question.
 
-DOM-LM and SimpDOM show that learned models can use DOM-tree or nearby-node context on selected extraction and question-answering benchmarks ([PAPER-003: DOM-LM](/en/03-notes/paper-notes/dom-lm/), [PAPER-002: SimpDOM](/en/03-notes/paper-notes/simpdom/)). Neither paper compares frontend implementations or semantic HTML with generic markup, nor evaluates GEO/AEO outcomes. This is a research-derived candidate, not an approved guideline. EXP-006 can assess an overall architecture transformation, but cannot by itself attribute an observed effect to any one structural choice.
+DOM-LM and SimpDOM show that learned models can use DOM-tree or nearby-node context on selected extraction and question-answering benchmarks ([PAPER-003: DOM-LM](/en/03-notes/paper-notes/dom-lm/), [PAPER-002: SimpDOM](/en/03-notes/paper-notes/simpdom/)). Neither paper compares frontend implementations or semantic HTML with generic markup, nor evaluates GEO/AEO outcomes. This is a research-derived candidate, not an approved guideline. [H-002](/en/04-hypotheses/h-002-semantic-html/) and planned [EXP-002](/en/05-experiments/exp-002-entity-relationships/) examine product–attribute associations; [H-003](/en/04-hypotheses/h-002/) on section hierarchy is deferred. EXP-006 can assess an overall architecture transformation, but cannot attribute an observed effect to one structural choice. No project finding supports this candidate yet.
 
 ### Illustrative markup comparisons
 

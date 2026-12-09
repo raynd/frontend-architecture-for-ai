@@ -3,7 +3,7 @@ title: Testumgebungen
 description: Rendering-, Crawler-, Retrieval- und Analyseumgebungen dokumentieren.
 ---
 
-Es wurden noch keine Umgebungen ausgewählt oder getestet. Für jeden Lauf Folgendes dokumentieren:
+Für vergleichende Experimentläufe ist noch keine Umgebung freigegeben. Für EXP-001 bestehen eine vorläufige lokale Python-/Browser-Vorbereitungsumgebung und ein Strukturwerkzeug; Aufbau und Grenzen der Übertragbarkeit stehen in [EXP-001](/de/05-experiments/exp-001/). Diese Vorbereitung ist kein durchgeführtes Experiment. Für jeden Lauf Folgendes dokumentieren:
 
 | Umgebungsangabe                                               | Eintrag |
 | ------------------------------------------------------------- | ------- |

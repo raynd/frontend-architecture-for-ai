@@ -18,6 +18,8 @@ How does the original frontend content structure influence downstream document s
 
 Well-defined, self-contained sections with explicit heading context may preserve more useful context through a declared parser and chunking pipeline than equivalent content arranged with less explicit boundaries.
 
+Separately, for a fixed corpus and retrieval pipeline, coherent, query-relevant sections may improve retrieval relevance compared with structures that separate necessary context or combine unrelated topics. This retains the original retrieval claim of [H-007](/en/04-hypotheses/h-006/), consolidated here; preservation and retrieval are distinct predictions, not a presumed causal chain.
+
 ## Theoretical background
 
 A source document may be parsed and split before retrieval. The mapping from web DOM to chunks is pipeline-specific; it must be inspected for the evaluated setup.
@@ -36,7 +38,7 @@ Chunk size, overlap, parser implementation, embeddings, query formulation, and c
 
 ## Validation approach
 
-Capture intermediate parsed documents and chunks; compare equivalent variants with fixed retriever settings in [EXP-005](/en/05-experiments/exp-004/).
+The primary study [EXP-005](/en/05-experiments/exp-004/) directly tests a prespecified source-structure contrast for context preservation and separately evaluates retrieval against frozen relevance judgments. Its retrieval outcome is secondary; a favorable preservation result alone neither supports the retrieval prediction nor establishes mediation. Findings apply only to the tested content and pipeline.
 
 ## Related experiments and findings
 

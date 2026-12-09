@@ -12,12 +12,13 @@ description: Geplanter Vergleich von Abschnittsgrenzen, Chunking und Retrieval.
 
 ## Ziel und Forschungsfrage
 
-Untersuchen, wie die Organisation von Quellinhalten Parsing, Segmentierung, Chunk-Kontext und Retrieval in einer festgelegten Pipeline beeinflusst. Bezieht sich auf RQ4 sowie H-006 und H-007.
+Untersuchen, wie die Organisation von Quellinhalten Parsing, Segmentierung, Chunk-Kontext und Retrieval in einer festgelegten Pipeline beeinflusst. Bezieht sich auf RQ4 und die primäre Hypothese H-006; die ursprüngliche Retrieval-Aussage von H-007 ist in H-006 zusammengeführt.
 
 ## Zugehörige Hypothesen
 
-- H-006 — Content-Architektur und RAG-Chunking
-- H-007 — Dokumentstruktur und Retrieval-Qualität
+- **Primär:** [H-006](/de/04-hypotheses/h-005/) — Erhalt des Quellkontexts und, getrennt davon, Retrieval-Relevanz.
+- **Zusammengeführter Eintrag:** [H-007](/de/04-hypotheses/h-006/) — ursprüngliche Retrieval-Aussage, als sekundärer Retrieval-Endpunkt von H-006 bewertet, nicht als separate Intervention.
+- **Nur verwandt:** [H-003](/de/04-hypotheses/h-002/); dieses Protokoll definiert nicht den dafür erforderlichen kontrollierten Abschnittszuordnungstest.
 
 ## Hintergrund
 
@@ -25,7 +26,7 @@ Nachgelagerte Parser können die Quellstruktur verändern. Dieses Experiment mus
 
 ## Unabhängige Variablen
 
-**Primärer Faktor:** vor dem Pilotversuch festgelegte Dokumentstruktur (z. B. explizite Abschnittsgrenzen und Erhalt des Überschriftenkontexts vs. eine inhaltsgleiche flachere Struktur). Chunk-Größe, Overlap, Embedding oder Retriever im primären Quellstrukturvergleich nicht variieren.
+**Primärer Faktor:** vor dem Pilotversuch festgelegte Dokumentstruktur (z. B. explizite Abschnittsgrenzen und Überschriftenkontext vs. eine inhaltsgleiche flachere Struktur). Erhalt ist ein Endpunkt, keine Intervention. Chunk-Größe, Overlap, Embedding oder Retriever im primären Quellstrukturvergleich nicht variieren.
 
 **Getrennter Faktor/Erweiterung:** Chunking-Strategie kann nach Messung des Parser-Effekts in einer separaten faktoriellen oder Folgestudie getestet werden.
 
@@ -39,7 +40,7 @@ Quellfakten und Formulierungen, Korpusgröße, Parser, Chunking-Konfiguration, E
 
 ## Versuchsaufbau und Varianten
 
-Zwei verknüpfte, aber getrennte Untersuchungsstränge durchführen: (1) Parser-/Segmentierungsstrang, der Quellstrukturen vergleicht und alle Zwischenrepräsentationen archiviert; (2) kontrollierter Retrieval-Strang, der entstehende Chunks mit einer eingefrorenen Chunking-/Embedding-/Retrieval-Konfiguration indexiert. Gleichwertige Inhalte mit vorab definierten Strukturen erstellen. Eine spätere faktorielle Erweiterung kann Quellstruktur mit Chunking-Strategie kombinieren, muss aber separat geplant und analysiert werden.
+Zwei verknüpfte, aber getrennte Untersuchungsstränge durchführen: (1) Parser-/Segmentierungsstrang, der Quellstrukturen vergleicht und alle Zwischenrepräsentationen archiviert; (2) kontrollierter Retrieval-Strang, der entstehende Chunks mit einer eingefrorenen Chunking-/Embedding-/Retrieval-Konfiguration indexiert. Gleichwertige Inhalte mit vorab definierten Strukturen erstellen. Ein gepaartes Inhaltsdokument ist die unabhängige Einheit des Erhaltungsvergleichs; Chunks und Wiederholungsläufe sind verschachtelte Beobachtungen. Wird der Korpus gemeinsam indexiert, sind die gepaarten Korpus-/Indexvarianten die Versuchseinheiten und Queries wiederholte Bewertungen, keine unabhängigen Korpusreplikationen. Etwaige unabhängige Korpora vor der Analyse festlegen. Eine spätere faktorielle Erweiterung kann Quellstruktur mit Chunking-Strategie kombinieren, muss aber separat geplant und analysiert werden.
 
 ## Ablauf
 
@@ -54,7 +55,7 @@ Zwei verknüpfte, aber getrennte Untersuchungsstränge durchführen: (1) Parser-
 
 **Tools:** Noch nicht ausgewählt.
 
-**Primärer Kandidat:** Erhalt von Überschriften/Kontext oder Vollständigkeit der Zielfakten in geparster/Chunk-Repräsentation. **Retrieval sekundär:** vorab ausgewähltes Recall@k oder nDCG anhand eingefrorener Relevanz-Labels. Nach Pilotierung eine primäre Metrik pro Strang auswählen; Antwort- und Zitiermetriken benötigen eine separat vorab geplante Generierungsstufe.
+**Primärer Endpunkt:** Erhalt des Überschriftenkontexts in der Chunk-Repräsentation: Anteil der Referenz-Inhaltsblöcke, für die ein zugeordneter Chunk den vollständigen Zielblock und seinen korrekten Überschriftenkontext bewahrt. Block-Chunk-Zuordnung, Überschriftenäquivalenz, fehlende/fehlgeschlagene Ausgaben, Aggregation und Nenner vor dem Vergleich einfrieren; Parser- und Chunk-Artefakte getrennt berichten. **Retrieval sekundär:** Recall@k oder nDCG anhand eingefrorener Relevanz-Labels vor dem Lauf auswählen; gepaarte Ergebnisse pro Query und zur Korpusanlage passende Unsicherheit berichten. Ein Erhaltungsergebnis belegt weder einen Retrieval-Effekt noch dessen Vermittlung. Antwort- und Zitiermetriken benötigen eine separat vorab geplante Generierungsstufe.
 
 ## Ergebnisse und Interpretation
 

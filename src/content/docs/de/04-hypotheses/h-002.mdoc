@@ -18,13 +18,13 @@ Wie beeinflussen semantisches Markup und explizite Produktgrenzen bei gleichwert
 
 ## Hypothese
 
-Bei gleichwertigen Seiteninhalten führen Repräsentationen, die explizite Produktgrenzen und sinnvolle semantische oder maschinenlesbare Beziehungen erhalten, beim Web Scraping und der Inhaltsextraktion zu genaueren Entitäts-Attribut-Zuordnungen als Repräsentationen, in denen diese Beziehungen abgeschwächt oder entfernt werden.
+Bei gleichwertigen Seiteninhalten führen HTML-Repräsentationen, die explizite Produktgrenzen und sinnvolle semantische Beziehungen in maschinenlesbarem Markup erhalten, beim Web Scraping und der Inhaltsextraktion zu genaueren Entitäts-Attribut-Zuordnungen als Repräsentationen, in denen diese Beziehungen abgeschwächt oder entfernt werden.
 
 Dies ist eine gerichtete Hypothese, kein Ergebnis. Die Extraktion aller Produktnamen und Preise belegt nicht, dass jeder Preis dem richtigen Produkt zugeordnet ist. Semantische Elemente, Gruppierung und strukturierte Daten sind getrennte Faktoren; keiner garantiert korrekte Extraktion oder nachgelagerte Antworten.
 
 ## Umfang und Mechanismen
 
-Die kontrollierte synthetische Studie in [EXP-002](/de/05-experiments/exp-002-entity-relationships/) vergleicht semantisches mit generischem Markup sowie erhaltene mit abgeschwächten Grenzen in einem 2×2-Design. Eine separate Erweiterung mit strukturierten Daten vergleicht identisches sichtbares HTML mit und ohne Product-/Offer-Daten. Parser, Extraktoren und Repräsentationsumwandlungen können Zuordnungen erhalten, verwerfen oder ableiten; dies hängt von der definierten Pipeline ab.
+Die kontrollierte synthetische Studie in [EXP-002](/de/05-experiments/exp-002-entity-relationships/) prüft die definierten Kontraste zu Elementvokabular und Gruppierung direkt in einem 2×2-Design, vorbehaltlich der Umsetzbarkeit der Fixtures und verbleibender struktureller Vermischung. Primärer Endpunkt ist die korrekte Produkt-Attribut-Zuordnung, nicht das bloße Auffinden von Werten. [EXP-004](/de/05-experiments/exp-003/) behandelt separat den Vergleich strukturierter Daten; JSON-LD ist kein Faktor in EXP-002. Parser, Extraktoren und Repräsentationsumwandlungen können Zuordnungen erhalten, verwerfen oder ableiten; dies hängt von der definierten Pipeline ab.
 
 Korrektes Retrieval und korrekte Antworten sind nachgelagerte sekundäre Ergebnisse, kein Beweis für korrekte Extraktion oder das Verhalten kommerzieller Anbieter. Reales Material ist eine optionale, separat freizugebende Beobachtungsfallstudie, kein gleichwertiger kontrollierter Kontrast.
 

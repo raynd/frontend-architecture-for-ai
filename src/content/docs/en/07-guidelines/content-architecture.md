@@ -13,4 +13,4 @@ Content modeling, document boundaries, section structure, heading-context relati
 - How do coherent boundaries affect retrieval for a defined corpus and query set?
 - Which authoring constraints help machine extraction without harming human usability?
 
-No guideline is approved. See [EXP-005](/en/05-experiments/exp-004/) and avoid assuming that DOM boundaries match any external system's chunks.
+No guideline is approved. [H-006](/en/04-hypotheses/h-005/) and planned [EXP-005](/en/05-experiments/exp-004/) distinguish preservation from retrieval; [PAPER-001](/en/03-notes/paper-notes/htmlrag/) is indirect context, not a frontend intervention. No project finding supports a recommendation yet. Avoid assuming that DOM boundaries match any external system's chunks.

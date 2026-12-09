@@ -3,7 +3,7 @@ title: Test Environments
 description: Record rendering, crawler, retrieval, and analysis environments.
 ---
 
-No environments are selected or tested yet. Record the following for every run:
+No environment is approved for a comparative experiment run. EXP-001 has a preliminary local Python/browser preparation environment and a structural tool; its setup and portability limitations are documented in [EXP-001](/en/05-experiments/exp-001/). This preparation is not an executed experiment. Record the following for every run:
 
 | Environment detail                                           | Record |
 | ------------------------------------------------------------ | ------ |

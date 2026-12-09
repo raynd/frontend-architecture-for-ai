@@ -26,17 +26,16 @@ Investigate whether differences in semantic markup and explicit product boundari
 
 Use multiple synthetic multi-product fixtures with predeclared, reviewed ground truth. Within each fixture, preserve exactly the same visible facts, wording, product count and text order; include multiple attributes and, where useful, deliberately repeated or similar values. Freeze source bytes and manifest before testing. The independent experimental unit is the **fixture**, with the four variants matched within it; products, attributes, queries, systems and repeated runs are nested observations.
 
-| Condition | Element vocabulary                                                         | Product grouping                                      |
-| --------- | -------------------------------------------------------------------------- | ----------------------------------------------------- |
-| A         | Generic elements                                                           | Explicit, consistent product boundary                 |
-| B         | Appropriate semantic elements, e.g. `article`, headings and `dl`/`dt`/`dd` | Same explicit product boundary                        |
-| C         | Generic elements                                                           | Product boundary weakened or removed                  |
-| D         | Appropriate semantic elements                                              | Product boundary weakened or removed                  |
-| E         | Same visible HTML as A                                                     | A plus valid Schema.org Product/Offer structured data |
+| Condition | Element vocabulary                                                         | Product grouping                      |
+| --------- | -------------------------------------------------------------------------- | ------------------------------------- |
+| A         | Generic elements                                                           | Explicit, consistent product boundary |
+| B         | Appropriate semantic elements, e.g. `article`, headings and `dl`/`dt`/`dd` | Same explicit product boundary        |
+| C         | Generic elements                                                           | Product boundary weakened or removed  |
+| D         | Appropriate semantic elements                                              | Product boundary weakened or removed  |
 
 Prespecify exactly which nodes, attributes and boundaries change. Maintain matched element counts, nesting and order where feasible; unavoidable changes required by semantic elements must be documented. Verify that weakened variants do not retain equivalent product grouping through alternative wrappers, IDs or machine-readable attributes. The semantic factor compares B−A and D−C; the grouping factor compares A−C and B−D. Report both simple effects and their interaction; pooled effects require a prespecified interaction-aware analysis. These contrasts estimate the specified **bundle of markup changes**, not the isolated effect of one tag; if grouping cannot be weakened without altering another structural signal, disclose the remaining confounding and do not claim independent identification.
 
-E is a separate A-versus-E structured-data extension with identical visible HTML and the same facts, not evidence that semantics alone caused a difference. Fix a valid Product/Offer schema and verify syntax and equivalent information before execution. Use a separate exploratory stress test with frozen product reordering or representation flattening to probe reliance on proximity; do not mix it into confirmatory results.
+Do not vary JSON-LD or other separately encoded structured data between these conditions; [EXP-004](/en/05-experiments/exp-003/) owns that comparison. Use a separate exploratory stress test with frozen product reordering or representation flattening to probe reliance on proximity; do not mix it into confirmatory results.
 
 ## Stages and candidate tools
 

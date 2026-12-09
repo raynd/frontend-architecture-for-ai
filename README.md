@@ -40,6 +40,8 @@ The goal is evidence-based frontend and content architecture guidance, not a col
 
 See the [hypotheses index](src/content/docs/en/04-hypotheses/index.md). Active means preparation, not confirmation; H-001 remains evidence level D.
 
+H-003 is deferred until a matched hierarchy and section-association test is designed. H-007's retrieval prediction is consolidated into H-006 as a separately measured outcome; its original record, Planned status and level D remain available for traceability. EXP-001 only partially addresses broad H-001 through a composite comparison; EXP-002, EXP-003, EXP-004 and EXP-005 are scoped tests of H-002, H-004, H-005 and H-006 respectively, conditional on their documented design and approval gates.
+
 ## Experiments
 
 | ID                                                         | Experiment                             | Main objective                                                            | Status  |
@@ -51,7 +53,7 @@ See the [hypotheses index](src/content/docs/en/04-hypotheses/index.md). Active m
 | [EXP-005](src/content/docs/en/05-experiments/exp-005.mdoc) | Content architecture                   | Compare source structures, chunk context and retrieval                    | Planned |
 | [EXP-006](src/content/docs/en/05-experiments/exp-006.mdoc) | Content extraction case study          | Compare extraction and structure in one Swiss Life page pair              | Planned |
 
-EXP-003–EXP-005 propose controlled contrasts; EXP-001 and EXP-006 compare bundled architecture changes, not isolated features. See the [experiments index](src/content/docs/en/05-experiments/index.md), [experimental design](src/content/docs/en/05-experiments/design.md), [methodology](src/content/docs/en/01-foundation/methodology.md) and [metrics](src/content/docs/en/05-experiments/metrics.md).
+The research priority is EXP-001 → EXP-002 → EXP-003 → EXP-004 → EXP-005, with EXP-006 conditional on review of EXP-001's lessons, parity, tools and limitations. This is not a mandatory processing pipeline. EXP-002–EXP-005 propose controlled contrasts; EXP-001 and EXP-006 compare bundled architecture changes, not isolated features. EXP-006 is not an independent replication if source material overlaps. See the [experiments index](src/content/docs/en/05-experiments/index.md), [experimental design](src/content/docs/en/05-experiments/design.md), [methodology](src/content/docs/en/01-foundation/methodology.md) and [metrics](src/content/docs/en/05-experiments/metrics.md).
 
 Research filenames match their canonical IDs. Existing numbered record URLs retain their original subjects, so their route numbers may differ from their filenames and IDs; explicit frontmatter slugs preserve those URLs. The new H-002 and EXP-002 retain descriptive routes. See the [project map](PROJECT_MAP.md) for the crosswalk.
 
@@ -174,7 +176,7 @@ The CLI can send anonymous usage data, including guide IDs and generated search 
 
 Set `SITE_URL` to the canonical deployment origin when building for publication, for example `SITE_URL=https://research.example.org pnpm run build`. Starlight then emits absolute canonical and `hreflang` alternate URLs; no deployment hostname is hard-coded into local development. The sitemap uses the same Astro `site` value.
 
-The experimental toolchain (including possible Python, PyTorch, BeautifulSoup, and Playwright evaluation tools) is deferred to a later research phase. No such tools or Python infrastructure are installed.
+EXP-001 has a preliminary local Python environment, Chromium and structural measurement tool for preparation, as documented above. A portable dependency specification and the remaining acquisition, extraction and evaluation stages are not yet approved or implemented; other experimental tools remain deferred.
 
 ## AI agent setup
 

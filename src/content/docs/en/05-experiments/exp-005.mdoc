@@ -12,12 +12,13 @@ description: Planned comparison of section boundaries, chunking, and retrieval.
 
 ## Objective and research question
 
-Compare how source content organization affects parsing, segmentation, chunk context, and retrieval in a declared pipeline. Addresses RQ4 and hypotheses H-006 and H-007.
+Compare how source content organization affects parsing, segmentation, chunk context, and retrieval in a declared pipeline. Addresses RQ4 and primary hypothesis H-006; H-007's original retrieval claim is consolidated into H-006.
 
 ## Related hypotheses
 
-- H-006 — Content architecture and RAG chunking
-- H-007 — Document structure and retrieval quality
+- **Primary:** [H-006](/en/04-hypotheses/h-005/) — source-context preservation and, separately, retrieval relevance.
+- **Consolidated record:** [H-007](/en/04-hypotheses/h-006/) — original retrieval claim, assessed as H-006's secondary retrieval outcome, not a separate intervention.
+- **Related only:** [H-003](/en/04-hypotheses/h-002/); this protocol does not specify the controlled heading-to-section association test it requires.
 
 ## Background
 
@@ -25,7 +26,7 @@ Downstream parsers may transform or discard source structure. This experiment mu
 
 ## Independent variables
 
-**Primary factor:** source document structure, defined before the pilot (e.g. explicit section boundaries and heading-context preservation vs. a matched flatter structure). Do not vary chunk size, overlap, embedding, or retriever in the primary source-structure contrast.
+**Primary factor:** source document structure, defined before the pilot (e.g. explicit section boundaries and heading context vs. a matched flatter structure). Preservation is an outcome, not an intervention. Do not vary chunk size, overlap, embedding, or retriever in the primary source-structure contrast.
 
 **Separate factor/extension:** chunking policy can be tested in a separate factorial or follow-up study after the parser effect is measured.
 
@@ -39,7 +40,7 @@ Source facts and wording, corpus size, parser, chunking configuration, embedding
 
 ## Experimental setup and test variants
 
-Run two linked but distinct tracks: (1) a parser/segmentation track that compares source structures and archives every intermediate representation; (2) a controlled retrieval track that indexes the resulting chunks with one frozen chunking/embedding/retrieval configuration. Create equivalent content with predeclared structures. A later factorial extension may cross source structure with chunking policy, but must be separately powered and analyzed.
+Run two linked but distinct tracks: (1) a parser/segmentation track that compares source structures and archives every intermediate representation; (2) a controlled retrieval track that indexes the resulting chunks with one frozen chunking/embedding/retrieval configuration. Create equivalent content with predeclared structures. A matched content document is the independent unit for the preservation comparison; chunks and repeated runs are nested observations. If retrieval indexes the corpus jointly, the paired corpus/index variants are the experimental units and queries are repeated evaluations, not independent corpus replications. Specify any independent corpora before analysis. A later factorial extension may cross source structure with chunking policy, but must be separately powered and analyzed.
 
 ## Test procedure
 
@@ -54,7 +55,7 @@ Run two linked but distinct tracks: (1) a parser/segmentation track that compare
 
 **Tools:** Not selected.
 
-**Primary candidate:** heading/context preservation or target-fact completeness in the parsed/chunk representation. **Retrieval secondary:** preselected Recall@k or nDCG against frozen relevance labels. Choose one primary metric per track after a pilot; answer and citation metrics require a separately preregistered generation stage.
+**Primary outcome:** heading-context preservation in the chunk representation: the proportion of gold content blocks for which an aligned chunk retains the complete target block and its correct heading context. Freeze block-to-chunk matching, heading equivalence, missing/failed outputs, aggregation and denominators before comparison; report parser and chunk artifacts separately. **Retrieval secondary:** select Recall@k or nDCG against frozen relevance labels before the run, and report paired per-query outcomes and uncertainty appropriate to the corpus design. A preservation result does not prove a retrieval effect or mediation. Answer and citation metrics require a separately preregistered generation stage.
 
 ## Results and interpretation
 

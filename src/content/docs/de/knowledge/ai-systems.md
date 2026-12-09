@@ -21,6 +21,6 @@ Zur getrennten Untersuchung von Transformationen und Ergebnissen weiter zu [Besc
 
 ## Forschungsbezüge und nächste Themen
 
-[PAPER-001: HtmlRAG](/de/03-notes/paper-notes/htmlrag/) bewertet einen Ansatz zur HTML-Repräsentation, keine Anbieter-Pipeline. [H-006](/de/04-hypotheses/h-005/) und [H-007](/de/04-hypotheses/h-006/) begründen das vorgeschlagene [EXP-005](/de/05-experiments/exp-004/); die [Evidenzmatrix](/de/06-evidence/matrix/) dokumentiert bewertete Aussagen, die [Forschungslücken](/de/06-evidence/gaps/) offene Fragen. Aus diesen Verbindungen folgt nicht automatisch eine Leitlinie; siehe die [Evidenzrichtlinie](/de/07-guidelines/).
+[PAPER-001: HtmlRAG](/de/03-notes/paper-notes/htmlrag/) bewertet einen Ansatz zur HTML-Repräsentation, keine Anbieter-Pipeline. [H-006](/de/04-hypotheses/h-005/) einschließlich der in [H-007](/de/04-hypotheses/h-006/) bewahrten Retrieval-Aussage begründet das vorgeschlagene [EXP-005](/de/05-experiments/exp-004/); die [Evidenzmatrix](/de/06-evidence/matrix/) dokumentiert bewertete Aussagen, die [Forschungslücken](/de/06-evidence/gaps/) offene Fragen. Aus diesen Verbindungen folgt nicht automatisch eine Leitlinie; siehe die [Evidenzrichtlinie](/de/07-guidelines/).
 
 Mögliche spätere Themen sind Architekturen von Such- und Antwortsystemen, Query-Verständnis, Inferenz, Retrieval und RAG, Grounding und Quellenangaben sowie produktspezifische Vergleiche. Eigene Seiten erst entwickeln, wenn Quellenmaterial eine sinnvolle Synthese trägt.

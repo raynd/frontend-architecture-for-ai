@@ -26,17 +26,16 @@ Untersucht werden soll, ob Unterschiede in semantischem Markup und expliziten Pr
 
 Mehrere synthetische Fixtures mit mehreren Produkten und vorab definierter, geprüfter Ground Truth verwenden. Innerhalb jedes Fixtures müssen sichtbare Fakten, Wortlaut, Produktzahl und Textreihenfolge exakt gleich bleiben; mehrere Attribute sowie gegebenenfalls bewusst ähnliche oder wiederholte Werte vorsehen. Quelldateien und Manifest vor dem Test einfrieren. Die unabhängige Versuchseinheit ist das **Fixture**; seine vier Varianten sind gepaart, Produkte, Attribute, Abfragen, Systeme und Wiederholungsläufe sind verschachtelte Beobachtungen.
 
-| Bedingung | Elementvokabular                                                                  | Produktgruppierung                             |
-| --------- | --------------------------------------------------------------------------------- | ---------------------------------------------- |
-| A         | Generische Elemente                                                               | Explizite, konsistente Produktgrenze           |
-| B         | Geeignete semantische Elemente, z. B. `article`, Überschriften und `dl`/`dt`/`dd` | Gleiche explizite Produktgrenze                |
-| C         | Generische Elemente                                                               | Produktgrenze abgeschwächt oder entfernt       |
-| D         | Geeignete semantische Elemente                                                    | Produktgrenze abgeschwächt oder entfernt       |
-| E         | Gleiches sichtbares HTML wie A                                                    | A plus gültige Schema.org-Product-/Offer-Daten |
+| Bedingung | Elementvokabular                                                                  | Produktgruppierung                       |
+| --------- | --------------------------------------------------------------------------------- | ---------------------------------------- |
+| A         | Generische Elemente                                                               | Explizite, konsistente Produktgrenze     |
+| B         | Geeignete semantische Elemente, z. B. `article`, Überschriften und `dl`/`dt`/`dd` | Gleiche explizite Produktgrenze          |
+| C         | Generische Elemente                                                               | Produktgrenze abgeschwächt oder entfernt |
+| D         | Geeignete semantische Elemente                                                    | Produktgrenze abgeschwächt oder entfernt |
 
 Vorab genau festlegen, welche Knoten, Attribute und Grenzen geändert werden. Elementzahl, Verschachtelung und Reihenfolge soweit möglich angleichen; unvermeidbare Änderungen durch semantische Elemente dokumentieren. Prüfen, dass abgeschwächte Varianten nicht durch andere Wrapper, IDs oder maschinenlesbare Attribute eine gleichwertige Produktgruppierung behalten. Der Semantikfaktor vergleicht B−A und D−C; der Gruppierungsfaktor A−C und B−D. Beide einfachen Effekte und ihre Wechselwirkung berichten; gepoolte Effekte erfordern eine vorab festgelegte Analyse mit Wechselwirkung. Die Kontraste schätzen das definierte **Bündel an Markup-Änderungen**, nicht den isolierten Effekt eines einzelnen Tags. Lässt sich Gruppierung nicht ohne Änderung eines weiteren strukturellen Signals abschwächen, verbleibende Vermischung offenlegen und keine unabhängige Identifikation behaupten.
 
-E ist eine separate Erweiterung A gegenüber E mit identischem sichtbarem HTML und denselben Fakten, kein Beleg für einen Effekt der Semantik allein. Gültiges Product-/Offer-Schema festlegen und Syntax sowie Informationsgleichheit vor der Durchführung prüfen. Ein gesonderter explorativer Stresstest mit eingefrorener Produktumordnung oder abgeflachter Repräsentation kann die Abhängigkeit von Textnähe untersuchen; nicht mit konfirmatorischen Ergebnissen vermischen.
+JSON-LD oder andere separat kodierte strukturierte Daten zwischen diesen Bedingungen nicht variieren; [EXP-004](/de/05-experiments/exp-003/) behandelt diesen Vergleich. Ein gesonderter explorativer Stresstest mit eingefrorener Produktumordnung oder abgeflachter Repräsentation kann die Abhängigkeit von Textnähe untersuchen; nicht mit konfirmatorischen Ergebnissen vermischen.
 
 ## Stufen und mögliche Werkzeuge
 

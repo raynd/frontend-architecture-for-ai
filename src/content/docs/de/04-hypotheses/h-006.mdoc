@@ -18,6 +18,8 @@ Wie beeinflusst die ursprüngliche Frontend-Content-Struktur die nachgelagerte D
 
 Gut abgegrenzte, eigenständige Abschnitte mit explizitem Überschriftenkontext könnten relevanten Kontext in einer festgelegten Parser- und Chunking-Pipeline besser bewahren als gleichwertige Inhalte ohne klare Grenzen.
 
+Davon getrennt könnten bei festem Korpus und Retrieval-Prozess kohärente, für Queries relevante Abschnitte die Retrieval-Relevanz gegenüber Strukturen verbessern, die notwendigen Kontext trennen oder nicht zusammengehörige Themen bündeln. Dies bewahrt die ursprüngliche Retrieval-Aussage von [H-007](/de/04-hypotheses/h-006/), die hier zusammengeführt wird; Erhalt und Retrieval sind getrennte Vorhersagen, keine vorausgesetzte Kausalkette.
+
 ## Theoretischer Hintergrund
 
 Quelldokumente können vor dem Retrieval geparst und aufgeteilt werden. Die Zuordnung von Website-DOM zu Chunks hängt von der jeweiligen Pipeline ab und muss untersucht werden.
@@ -36,7 +38,7 @@ Chunk-Größe, Overlap, Parser-Implementierung, Embeddings, Query-Formulierung u
 
 ## Validierungsansatz
 
-Zwischenstände geparster Dokumente und Chunks sichern und gleichwertige Varianten mit festem Retriever in [EXP-005](/de/05-experiments/exp-004/) vergleichen.
+Die primäre Studie [EXP-005](/de/05-experiments/exp-004/) prüft einen vorab definierten Quellstrukturkontrast direkt auf Kontexterhalt und bewertet Retrieval separat anhand eingefrorener Relevanzurteile. Der Retrieval-Endpunkt ist sekundär; ein günstiges Erhaltungsergebnis allein stützt weder die Retrieval-Vorhersage noch belegt es eine Vermittlung des Effekts. Erkenntnisse gelten nur für die getesteten Inhalte und die getestete Pipeline.
 
 ## Zugehörige Experimente und Erkenntnisse
 

@@ -3,7 +3,7 @@ title: Testfälle und Testdaten
 description: Planung von Datensätzen und Testfällen für kontrollierte Vergleiche.
 ---
 
-Es wurde noch kein Experimentdatensatz erstellt. Vor der Durchführung ein lokal versioniertes Datenprotokoll mit folgenden Angaben anlegen:
+Ein geprüfter Experimentdatensatz ist noch nicht fertiggestellt. Für EXP-001 liegen sechs lokale Seitenpaare als Vorbereitungsmaterial vor; Inhaltsparität und Ground Truth müssen noch geprüft werden, siehe [EXP-001](/de/05-experiments/exp-001/). Vor der Durchführung ein lokal versioniertes Datenprotokoll mit folgenden Angaben anlegen:
 
 - Stabile Testfall-ID, Zielbegriff oder Frage.
 - Quelltext, erwartete Fakten oder Extraktionsfelder und Provenienz.

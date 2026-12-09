@@ -6,6 +6,14 @@ Summary of changes since project initialization.
 
 ---
 
+## Research programme alignment — 2026-12-09
+
+- Reviewed bilingual H-001–H-007 and EXP-001–EXP-006. H-003 remains distinct but deferred pending a controlled hierarchy/association design. H-007's retrieval claim is consolidated into H-006 as a separately assessed prediction; its original record, ID, route, Planned status and evidence level D remain intact.
+- Removed the duplicate structured-data arm from EXP-002 and retained the equivalent-facts JSON-LD comparison in EXP-004. Clarified EXP-005's preservation primary outcome, secondary retrieval outcome and experimental units; EXP-006 is a conditional descriptive follow-up with source-dependence safeguards.
+- Updated the bilingual records, indexes, dashboards, knowledge maps, provisional guideline links, shared data/environment notes, README and project map. Corrected EXP-001's current modern port to 3100. Existing routes, historical entries and evidence levels are unchanged; no experiment, finding or approved guideline was created.
+- Validation: `pnpm run validate` passed; sitemap generation was skipped because `SITE_URL` is unset. A generated-site audit resolved 20,407 internal links/fragments and 242 research-ID link labels, matched 87 routes per locale, and preserved all 176 prior built routes and heading IDs. Canonical record IDs, slugs, statuses and evidence values matched the prior records and across locales. This does not verify deployment hosting.
+- Remaining: researcher review of consolidated predictions, fixture and outcome definitions, content parity, tool feasibility, permissions, pre-run analysis and the deferred H-003 design.
+
 ## Canonical research filenames — 2026-12-09
 
 - Renamed bilingual hypothesis and experiment files to their current short canonical IDs. Explicit localized frontmatter slugs preserve the previously approved routes and their original subjects; source-file links and the project map now point to the renamed files. Numbered website routes may still differ from the IDs and filenames.

@@ -42,7 +42,6 @@ class Target:
     pair: PairDefinition
     variant: str
     origin: str
-    approved_routes: tuple[str, ...]
 
     @property
     def requested_url(self) -> str:
@@ -89,7 +88,6 @@ class HttpAcquirer:
             target.variant not in self.configuration.origins
             or target.origin != self.configuration.origins[target.variant]
             or target.pair not in self.configuration.pairs
-            or target.approved_routes != self.configuration.approved_routes
         ):
             raise ConfigurationError("Target is outside the validated run configuration")
         started = time.monotonic()
@@ -206,17 +204,17 @@ class HttpAcquirer:
                             "message": "Redirect response did not include a Location header",
                         }
                         break
+                    if not _is_approved_redirect(redirect_url, target):
+                        error = {
+                            "code": "unapproved_redirect",
+                            "message": "Redirect target is outside this pair and variant's approved route",
+                            "blocked_url": redirect_url,
+                        }
+                        break
                     if len(redirects) >= self.configuration.max_redirects:
                         error = {
                             "code": "redirect_limit_exceeded",
                             "message": "Configured redirect limit was exceeded",
-                        }
-                        break
-                    if not _is_approved_redirect(redirect_url, target):
-                        error = {
-                            "code": "unapproved_redirect",
-                            "message": "Redirect target is outside this pair and variant's approved URL",
-                            "blocked_url": redirect_url,
                         }
                         break
                     if redirect_url in visited_urls:
@@ -371,7 +369,7 @@ def _is_approved_redirect(url: str, target: Target) -> bool:
             and parsed.port == expected.port
             and parsed.username is None
             and parsed.password is None
-            and parsed.path in target.approved_routes
+            and parsed.path == target.pair.route
             and not parsed.query
             and not parsed.fragment
             and url == f"{target.origin}{parsed.path}"
@@ -553,7 +551,6 @@ def execute_acquisition(
                     pair,
                     variant,
                     configuration.origins[variant],
-                    configuration.approved_routes,
                 )
                 result = acquirer.fetch(target)
                 metadata = _persist_capture(

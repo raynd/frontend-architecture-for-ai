@@ -64,7 +64,7 @@ class RunConfigurationTests(unittest.TestCase):
     def test_default_configuration_selects_all_pairs_and_records_versions(self):
         configuration = self.build()
         self.assertEqual(len(configuration.pairs), 6)
-        self.assertEqual(len(configuration.approved_routes), 6)
+        self.assertEqual(len(configuration.approved_pairs), 6)
         self.assertIn("python", configuration.tool_versions)
         self.assertIn("httpx", configuration.tool_versions)
         self.assertIn("beautifulsoup4", configuration.tool_versions)
@@ -171,7 +171,6 @@ class AcquisitionTests(unittest.TestCase):
             self.pair,
             "legacy",
             ORIGINS["legacy"],
-            self.configuration.approved_routes,
         )
 
     def fetch(self, handler):
@@ -258,7 +257,6 @@ class AcquisitionTests(unittest.TestCase):
                     self.pair,
                     "legacy",
                     ORIGINS["legacy"],
-                    configuration.approved_routes,
                 )
             )
         self.assertFalse(result.metadata["succeeded"])
@@ -310,25 +308,77 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual(result.metadata["error"]["code"], "timeout")
         self.assertEqual(calls, 2)
 
-    def test_follows_only_approved_same_variant_routes(self):
+    def test_rejects_cross_pair_redirect_without_corrupting_pair_artifacts(self):
+        pair_b = self.configuration.approved_pairs[1]
+        pair_b_url = f"{ORIGINS['legacy']}{pair_b.route}"
+        pair_c = self.configuration.approved_pairs[2]
+        pair_c_url = f"{ORIGINS['legacy']}{pair_c.route}"
         calls = []
 
         def handler(request):
             calls.append(str(request.url))
-            if request.url.path == self.pair.route:
+            if str(request.url) == self.target.requested_url:
                 return httpx.Response(
                     302,
-                    headers={"location": "/de/private/anlegen/geld-anlegen.html"},
-                    content=b"redirect",
+                    headers={"location": pair_b.route},
+                    content=b"cross-pair redirect",
                 )
-            return httpx.Response(200, headers=HTML_HEADERS, content=b"<html>target</html>")
+            if str(request.url) == pair_b_url:
+                return httpx.Response(302, headers={"location": pair_c.route})
+            return httpx.Response(
+                200, headers=HTML_HEADERS, content=b"<html>same pair</html>"
+            )
+
+        manifest, run_directory = execute_acquisition(
+            self.configuration,
+            transport=mock_transport(handler),
+            sleeper=lambda _delay: None,
+        )
+        requested_url = self.target.requested_url
+        capture_path = (
+            run_directory / "metadata/captures/pair-01/legacy.json"
+        )
+        capture = json.loads(capture_path.read_text(encoding="utf-8"))
+        raw_redirect = (
+            run_directory / "raw/http/pair-01/legacy/attempt-01-hop-01.bin"
+        )
+
+        self.assertNotIn(pair_b_url, calls)
+        self.assertNotIn(pair_c_url, calls)
+        self.assertEqual(set(calls), {requested_url, f"{ORIGINS['modern']}{self.pair.route}"})
+        self.assertEqual(capture["pair_id"], "pair-01")
+        self.assertEqual(capture["route"], self.pair.route)
+        self.assertEqual(capture["requested_url"], requested_url)
+        self.assertEqual(capture["final_url"], requested_url)
+        self.assertEqual(capture["status"], "failed")
+        self.assertFalse(capture["succeeded"])
+        self.assertEqual(capture["error"]["code"], "unapproved_redirect")
+        self.assertEqual(capture["error"]["blocked_url"], pair_b_url)
+        self.assertEqual(capture["redirect_history"], [])
+        self.assertEqual(len(capture["attempts"]), 1)
+        self.assertTrue(capture["artifact_saved"])
+        self.assertTrue(capture["artifact_verified"])
+        self.assertEqual(raw_redirect.read_bytes(), b"cross-pair redirect")
+        self.assertFalse((run_directory / "raw/http/pair-02").exists())
+        self.assertEqual(manifest["summary"]["failed"], 1)
+
+    def test_same_pair_redirect_to_its_only_route_is_rejected_as_a_loop(self):
+        calls = []
+
+        def handler(request):
+            calls.append(str(request.url))
+            return httpx.Response(
+                302,
+                headers={"location": self.pair.route},
+                content=b"self redirect",
+            )
 
         result = self.fetch(handler)
-        self.assertTrue(result.metadata["succeeded"])
-        self.assertEqual(len(calls), 2)
-        self.assertEqual(result.metadata["http_status"], 200)
-        self.assertEqual(len(result.metadata["redirect_history"]), 1)
-        self.assertEqual(len(result.response_bodies), 2)
+
+        self.assertEqual(calls, [self.target.requested_url])
+        self.assertEqual(result.metadata["error"]["code"], "redirect_loop")
+        self.assertEqual(result.metadata["requested_url"], self.target.requested_url)
+        self.assertEqual(result.metadata["final_url"], self.target.requested_url)
 
     def test_enforces_redirect_limit(self):
         configuration = build_run_configuration(
@@ -336,21 +386,14 @@ class AcquisitionTests(unittest.TestCase):
             selected_pair_ids=("pair-01",),
             run_id="redirect-limit",
             max_retries=0,
-            max_redirects=1,
+            max_redirects=0,
             artifact_root=self.artifact_root,
         )
-        redirects = {
-            "/de/private.html": "/de/private/anlegen/geld-anlegen.html",
-            "/de/private/anlegen/geld-anlegen.html": (
-                "/de/private/gesundheit-mobilitaet/sorglos-paket.html"
-            ),
-        }
+        calls = []
 
         def handler(request):
-            next_route = redirects.get(request.url.path)
-            if next_route:
-                return httpx.Response(302, headers={"location": next_route})
-            return httpx.Response(200, headers=HTML_HEADERS, content=b"<html>ok</html>")
+            calls.append(str(request.url))
+            return httpx.Response(302, headers={"location": self.pair.route})
 
         with HttpAcquirer(
             configuration,
@@ -362,11 +405,11 @@ class AcquisitionTests(unittest.TestCase):
                     self.pair,
                     "legacy",
                     ORIGINS["legacy"],
-                    configuration.approved_routes,
                 )
             )
         self.assertEqual(result.metadata["error"]["code"], "redirect_limit_exceeded")
-        self.assertEqual(len(result.metadata["redirect_history"]), 1)
+        self.assertEqual(len(result.metadata["redirect_history"]), 0)
+        self.assertEqual(calls, [self.target.requested_url])
 
     def test_blocks_external_redirect_without_requesting_its_target(self):
         calls = []
@@ -402,7 +445,6 @@ class AcquisitionTests(unittest.TestCase):
                         self.pair,
                         "legacy",
                         "http://example.test:3000",
-                        self.configuration.approved_routes,
                     )
                 )
         self.assertFalse(called)

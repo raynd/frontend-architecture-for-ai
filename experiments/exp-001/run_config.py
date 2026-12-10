@@ -42,7 +42,6 @@ class RunConfiguration:
     created_at: str
     approved_pairs: tuple[PairDefinition, ...]
     pairs: tuple[PairDefinition, ...]
-    approved_routes: tuple[str, ...]
     origins: Mapping[str, str]
     timeout_seconds: float
     max_response_bytes: int
@@ -289,7 +288,6 @@ def build_run_configuration(
         created_at=utc_timestamp(),
         approved_pairs=all_pairs,
         pairs=tuple(pairs),
-        approved_routes=tuple(pair.route for pair in all_pairs),
         origins=validated_origins,
         timeout_seconds=float(timeout_seconds),
         max_response_bytes=max_response_bytes,
@@ -311,8 +309,6 @@ def validate_run_configuration(
     all_pairs, pairs_file_sha256 = _read_pair_definitions(PAIRS_FILE)
     if configuration.approved_pairs != all_pairs:
         raise ConfigurationError("Run configuration does not match the approved pairs")
-    if configuration.approved_routes != tuple(pair.route for pair in all_pairs):
-        raise ConfigurationError("Run configuration has an invalid approved route set")
     if configuration.pairs_file_sha256 != pairs_file_sha256:
         raise ConfigurationError("pairs.json changed after run configuration was loaded")
     if configuration.requirements_file_sha256 != _requirements_sha256():

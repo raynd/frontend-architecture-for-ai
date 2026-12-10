@@ -9,7 +9,7 @@ This project studies how frontend implementation choices may affect how web cont
 
 The intended deliverable is a set of technology-independent guidelines whose recommendations are traceable to sources, experiment results, and explicit evidence assessments.
 
-For a subject-oriented overview, start with the [Knowledge map](/en/knowledge/).
+Read the [research introduction](/en/01-foundation/introduction/) for the broader system landscape, acquisition paths, research boundaries and evidence approach. For a subject-oriented overview, start with the [Knowledge map](/en/knowledge/).
 
 ## Research lifecycle
 
@@ -25,6 +25,7 @@ Use the [evidence levels](/en/06-evidence/) only when justified by actual eviden
 
 ## Foundation pages
 
+- [Research Introduction](/en/01-foundation/introduction/)
 - [Problem Statement](/en/01-foundation/problem-statement/)
 - [Motivation](/en/01-foundation/motivation/)
 - [Research Objectives](/en/01-foundation/objectives/)

@@ -40,7 +40,7 @@ This case study evaluates the path from frontend implementation through delivere
 
 ## Background and prior observation
 
-The reported Swiss Life audit score of **13** is unverified background only. The audit tool, date, scale, evaluated categories, and score interpretation have not been supplied. Until documented, it is not an outcome, baseline, or evidence about content extraction, accessibility, SEO, or AI readiness.
+The reported Swiss Life audit score of **13** is unverified observational motivation only. The original report; provider, tool and version; audit date; score scale and direction; category breakdown and weights; operational definition of any content-to-noise indicator; evaluated page(s); and input representation (raw HTML, rendered page, search-index data, or other signals) have not been supplied. Until these are documented, score 13 is not a confirmed baseline, experiment result, or evidence that DOM noise caused a low score or that clean HTML improves GEO.
 
 The [HTML Semantics & Document Structure glossary](/en/13-reference/glossary/) and [PAPER-001 — HtmlRAG](/en/03-notes/paper-notes/htmlrag/) motivate measuring representation and structure separately. HtmlRAG studies a particular RAG pipeline; it does not establish that a modern website architecture improves rankings, visibility, answers, or citations.
 
@@ -56,13 +56,13 @@ The estimand is the observed difference between these two implementations for th
 
 **Page selection is pending. No source page has been opened, captured, or approved.** The researcher must select one public informational, product, or service page on Swiss Life's existing site. Prefer a single-language page containing several useful structures (headings, paragraphs, lists, tables, figures/captions, links, main content, and supplementary information). Do not default to the homepage if it is primarily global navigation, or select an account, personalized, gated, transactional, or user-data page.
 
-| Required source record                                                                 | State before approval                                                       |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Original URL, page title, page type, language                                          | Pending researcher selection                                                |
-| Capture timestamp and timezone                                                         | Pending; record ISO 8601 timestamp with UTC offset and `Europe/Zurich` zone |
-| Initial response status, response URL, redirect chain, content type                    | Pending capture                                                             |
-| Rendered DOM, screenshot, browser metadata                                             | Not captured                                                                |
-| Audit score 13: source/report, tool/version, date, scale/direction, categories, method | Unknown; exclude from evidence                                              |
+| Required source record                                                                                                                                                | State before approval                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Original URL, page title, page type, language                                                                                                                         | Pending researcher selection                                                |
+| Capture timestamp and timezone                                                                                                                                        | Pending; record ISO 8601 timestamp with UTC offset and `Europe/Zurich` zone |
+| Initial response status, response URL, redirect chain, content type                                                                                                   | Pending capture                                                             |
+| Rendered DOM, screenshot, browser metadata                                                                                                                            | Not captured                                                                |
+| Audit score 13: original report; provider/tool/version; date; scale/direction; category breakdown/weights; content-to-noise definition; page(s); input representation | Unknown; exclude from evidence                                              |
 
 The Swiss Life [`robots.txt`](https://www.swisslife.ch/robots.txt) was checked on **2026-11-20**. It contains a `User-agent: *` group and path-specific disallows, including test, prototype, and selected partner paths. As no candidate URL was selected, its applicability to the eventual page has not been determined. A robots file is not authorization: review current site terms, applicable access policies, and client/legal approval before any page request or capture. Do not crawl the site, enumerate sitemaps, evade bot/access controls, or make repeated requests as part of this proposal.
 
@@ -203,7 +203,7 @@ Observed extraction changes cannot establish that semantic HTML alone caused the
 
 ## Swiss Life audit score
 
-The reported score of 13 is excluded from outcomes unless the source report, audit tool and version, date, scale and direction, evaluated categories, scoring method, scope, and measured construct (accessibility, SEO, machine-readability, extraction, or another dimension) are documented. Even if verified, it remains a separate contextual observation; it is not the expected result or a substitute for this experiment's ground truth.
+The reported score of 13 is excluded from outcomes unless the original report, provider and tool/version, date, scale and direction, category breakdown and weights, operational definition of content-to-noise, evaluated page(s), and input representation (raw HTML, rendered page, search-index data, or other signals) are documented. Even if verified, it remains a separate contextual observation; it is not the expected result or a substitute for this experiment's ground truth.
 
 ## Reproducibility and proposed isolated workspace
 

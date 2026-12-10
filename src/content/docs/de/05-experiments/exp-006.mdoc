@@ -40,7 +40,7 @@ Die Fallstudie untersucht in einem analytischen Projektmodell den Pfad von der F
 
 ## Hintergrund und frühere Beobachtung
 
-Der berichtete Swiss-Life-Audit-Score von **13** ist nicht verifizierter Hintergrund. Audit-Tool, Datum, Skala, untersuchte Kategorien und Bedeutung des Scores wurden nicht angegeben. Bis zur Dokumentation ist er weder Ergebnis noch Baseline oder Beleg für Inhaltsextraktion, Barrierefreiheit, SEO oder KI-Bereitschaft.
+Der berichtete Swiss-Life-Audit-Score von **13** ist ausschließlich ungeprüfte Beobachtungsmotivation. Der Originalbericht, Anbieter, Tool und Version, Auditdatum, Skala und Bewertungsrichtung, Kategorienaufschlüsselung und Gewichtung, operationale Definition eines etwaigen Content-to-noise-Indikators, untersuchte Seite(n) sowie Eingaberepräsentation (rohes HTML, gerenderte Seite, Suchindexdaten oder andere Signale) liegen nicht vor. Bis zur Dokumentation ist Score 13 weder bestätigte Baseline noch Experimentergebnis oder Beleg dafür, dass DOM-Rauschen einen niedrigen Score verursacht hat oder sauberes HTML GEO verbessert.
 
 Das [Glossar zu HTML-Semantik und Dokumentstruktur](/de/13-reference/glossary/) sowie [PAPER-001 — HtmlRAG](/de/03-notes/paper-notes/htmlrag/) begründen die getrennte Messung von Repräsentation und Struktur. HtmlRAG untersucht eine bestimmte RAG-Pipeline und belegt nicht, dass eine moderne Website-Architektur Ranking, Sichtbarkeit, Antworten oder Zitierungen verbessert.
 
@@ -56,13 +56,13 @@ Der Estimand ist der beobachtete Unterschied zwischen diesen zwei Implementierun
 
 **Die Seitenauswahl steht noch aus. Es wurde keine Quellseite geöffnet, erfasst oder freigegeben.** Die forschende Person wählt eine öffentliche Informations-, Produkt- oder Dienstleistungsseite der bestehenden Swiss-Life-Website. Bevorzugt eine Seite in einer Sprache mit mehreren aussagekräftigen Strukturen (Überschriften, Absätze, Listen, Tabellen, Abbildungen/Bildunterschriften, Links, Hauptinhalt und ergänzende Informationen). Nicht automatisch die Homepage wählen, wenn sie überwiegend globale Navigation enthält. Keine Konto-, personalisierte, zugangsbeschränkte, transaktionale oder Nutzerdatenseite auswählen.
 
-| Erforderliche Quellenangabe                                                              | Status vor Freigabe                                                                   |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Ursprüngliche URL, Seitentitel, Seitentyp, Sprache                                       | Auswahl durch Forschende ausstehend                                                   |
-| Erfassungszeitpunkt und Zeitzone                                                         | Ausstehend; ISO-8601-Zeitstempel mit UTC-Offset und Zeitzone `Europe/Zurich` erfassen |
-| Status der ersten Antwort, Antwort-URL, Weiterleitungskette, Inhaltstyp                  | Noch nicht erfasst                                                                    |
-| Gerenderter DOM, Screenshot, Browsermetadaten                                            | Nicht erfasst                                                                         |
-| Audit-Score 13: Quelle/Bericht, Tool/Version, Datum, Skala/Richtung, Kategorien, Methode | Unbekannt; aus Evidenz ausschließen                                                   |
+| Erforderliche Quellenangabe                                                                                                                                       | Status vor Freigabe                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Ursprüngliche URL, Seitentitel, Seitentyp, Sprache                                                                                                                | Auswahl durch Forschende ausstehend                                                   |
+| Erfassungszeitpunkt und Zeitzone                                                                                                                                  | Ausstehend; ISO-8601-Zeitstempel mit UTC-Offset und Zeitzone `Europe/Zurich` erfassen |
+| Status der ersten Antwort, Antwort-URL, Weiterleitungskette, Inhaltstyp                                                                                           | Noch nicht erfasst                                                                    |
+| Gerenderter DOM, Screenshot, Browsermetadaten                                                                                                                     | Nicht erfasst                                                                         |
+| Audit-Score 13: Originalbericht; Anbieter/Tool/Version; Datum; Skala/Richtung; Kategoriengewichtung; Content-to-noise-Definition; Seite(n); Eingaberepräsentation | Unbekannt; aus Evidenz ausschließen                                                   |
 
 Die Swiss-Life-Datei [`robots.txt`](https://www.swisslife.ch/robots.txt) wurde am **2026-11-20** geprüft. Sie enthält eine `User-agent: *`-Gruppe und pfadbezogene Disallows, darunter Test-, Prototyp- und bestimmte Partnerpfade. Da noch keine Kandidaten-URL vorliegt, ist deren Anwendbarkeit nicht bestimmt. Eine robots-Datei ist keine Autorisierung: Vor jeder Seitenanfrage oder Erfassung aktuelle Nutzungsbedingungen, geltende Zugriffsrichtlinien sowie Client-/Rechtsfreigaben prüfen. Im Rahmen dieses Vorschlags weder die Website crawlen noch Sitemaps durchsuchen, Zugriffssperren umgehen oder wiederholte Anfragen stellen.
 
@@ -203,7 +203,7 @@ Beobachtete Extraktionsänderungen belegen nicht, dass allein semantisches HTML 
 
 ## Swiss-Life-Audit-Score
 
-Der berichtete Score von 13 bleibt aus Ergebnissen ausgeschlossen, solange Quellenbericht, Audit-Tool und Version, Datum, Skala und Richtung, untersuchte Kategorien, Bewertungsmethode, Umfang und gemessenes Konstrukt (Barrierefreiheit, SEO, Maschinenlesbarkeit, Extraktion o. Ä.) nicht dokumentiert sind. Selbst bei Verifizierung bleibt er eine separate Kontextbeobachtung; weder erwartetes Ergebnis noch Ersatz für die Ground Truth dieses Experiments.
+Der berichtete Score von 13 bleibt aus Ergebnissen ausgeschlossen, solange Originalbericht, Anbieter und Tool/Version, Datum, Skala und Richtung, Kategorienaufschlüsselung und Gewichtung, operationale Content-to-noise-Definition, untersuchte Seite(n) sowie Eingaberepräsentation (rohes HTML, gerenderte Seite, Suchindexdaten oder andere Signale) nicht dokumentiert sind. Selbst bei Verifizierung bleibt er eine separate Kontextbeobachtung; weder erwartetes Ergebnis noch Ersatz für die Ground Truth dieses Experiments.
 
 ## Reproduzierbarkeit und vorgeschlagener isolierter Workspace
 

@@ -664,6 +664,33 @@ Keep five observations separate:
 - **Related terms:** [Hydration](#hydration), [Semantic HTML](#semantic-html).
 - **References:** [MDN: progressive enhancement](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement).
 
+### DOM Complexity
+
+- **German term:** DOM-Komplexität.
+- **Quick definition:** A description of DOM size and shape, such as node count, nesting depth, and structural patterns.
+- **Explanation:** Complexity is not the same as task relevance or extraction difficulty; the relationship must be measured for a specified parser and task.
+- **Research relevance:** EXP-001 and EXP-006 report structural measures separately from content extraction and relevance measures.
+- **Related terms:** [DOM](#dom-document-object-model), [DOM Noise](#dom-noise), [Content Extraction](#content-extraction).
+- **References:** [EXP-001](/en/05-experiments/exp-001/) and [EXP-006](/en/05-experiments/exp-005/) (proposed measures, not results).
+
+### DOM Noise
+
+- **German term:** DOM-Rauschen.
+- **Quick definition:** Markup or content judged irrelevant to a declared extraction task in a specified representation.
+- **Explanation:** Relevance depends on the page purpose and task. Navigation, legal notices, disclaimers, repeated components, and metadata are not noise by default.
+- **Research relevance:** Define target, annotation rules, representation, and reviewer process before scoring; do not infer noise from node count or a third-party audit label.
+- **Related terms:** [DOM Complexity](#dom-complexity), [Content-to-Noise Ratio](#content-to-noise-ratio), [Content Extraction](#content-extraction).
+- **References:** [EXP-001](/en/05-experiments/exp-001/) and [EXP-006](/en/05-experiments/exp-005/) (proposed evaluation, not results).
+
+### Content-to-Noise Ratio
+
+- **German term:** Verhältnis von Inhalt zu Rauschen.
+- **Quick definition:** A task- and representation-specific comparison of relevant information with irrelevant or distracting material.
+- **Explanation:** State the unit, relevance annotation, denominator, and handling of duplicates. It is not interchangeable with extraction precision or recall, and differently defined audit indicators cannot be assumed equivalent.
+- **Research relevance:** EXP-001 proposes reporting relevant-content proportion and irrelevant-content share separately; any ratio requires a frozen operational definition.
+- **Related terms:** [DOM Noise](#dom-noise), [Content Extraction](#content-extraction).
+- **References:** [EXP-001](/en/05-experiments/exp-001/) (proposed measures, not results).
+
 ## Web Crawling and Indexing
 
 ### Crawling
@@ -730,6 +757,24 @@ Keep five observations separate:
 - **Research relevance:** Declare the access path instead of assuming every AI system crawls the web in the same way.
 - **Related terms:** [Crawling](#crawling), [Live Web Search](#live-web-search).
 - **References:** [Google crawler/fetcher distinctions](https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers), [OpenAI bots](https://developers.openai.com/api/docs/bots).
+
+### Product Feed
+
+- **German term:** Produkt-Feed.
+- **Quick definition:** A structured data supply containing product records for a specified recipient or service.
+- **Explanation:** Formats, required fields, update schedules, and downstream uses vary by integration. A product feed is distinct from product data embedded in public-page HTML.
+- **Research relevance:** A feed-based acquisition path may depend more directly on feed schema and record quality than on a public product page's DOM.
+- **Related terms:** [Content Acquisition](#content-acquisition), [Structured Data](#structured-data).
+- **References:** [Google: Share your product data](https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google), [OpenAI: Product feeds](https://developers.openai.com/commerce/specs).
+
+### Comparison Portal
+
+- **German term:** Vergleichsportal.
+- **Quick definition:** A service that presents products or providers in a comparative or aggregated form.
+- **Explanation:** Data may come from partner feeds, APIs, affiliate networks, public-page extraction, aggregators, or editorial collection. The route must be verified for the named portal.
+- **Research relevance:** Do not infer public-site scraping from a portal's comparison interface; establish the source and update process before analyzing frontend influence.
+- **Related terms:** [Content Acquisition](#content-acquisition), [Product Feed](#product-feed), [Web Scraping](#web-scraping).
+- **References:** [External information-system landscape](/en/knowledge/system-landscape/) (project taxonomy; routes are possibilities, not claims about a specific portal).
 
 ### Live Web Search
 
@@ -814,6 +859,15 @@ Keep five observations separate:
 - **Related terms:** [Content Extraction](#content-extraction), [Semantic Extraction](#semantic-extraction), [Structured Data](#structured-data).
 - **References:** [EXP-001](/en/05-experiments/exp-001/) (proposed evaluation, not a result).
 
+### Entity–Attribute Relationship
+
+- **German term:** Entitäts-Attribut-Beziehung.
+- **Quick definition:** An explicit association between an entity and a property or value that belongs to it.
+- **Explanation:** Recovering a product name and a price is insufficient if the price is assigned to the wrong product. Association can depend on document grouping, source context, extraction rules, and the evaluated representation.
+- **Research relevance:** This is the primary outcome of [H-002](/en/04-hypotheses/h-002-semantic-html/) and [EXP-002](/en/05-experiments/exp-002-entity-relationships/); semantic markup does not guarantee correct attribution.
+- **Related terms:** [Information Extraction](#information-extraction), [Semantic HTML](#semantic-html), [Structured Data](#structured-data).
+- **References:** [EXP-002](/en/05-experiments/exp-002-entity-relationships/) (planned design, not a result).
+
 ### Semantic Extraction
 
 - **German term:** Semantische Extraktion.
@@ -867,6 +921,15 @@ Keep five observations separate:
 - **Research relevance:** Record representations between stages; the source website and the model's actual input may differ substantially.
 - **Related terms:** [DOM](#dom-document-object-model), [HTML-to-Text Conversion](#html-to-text-conversion), [RAG](#retrieval-augmented-generation-rag).
 - **References:** [WHATWG HTML parsing](https://html.spec.whatwg.org/multipage/parsing.html), [CommonMark specification](https://spec.commonmark.org/).
+
+### Content Normalization
+
+- **German term:** Inhaltsnormalisierung.
+- **Quick definition:** Transforming extracted content or records into a consistent target representation or schema.
+- **Explanation:** Normalization may standardize fields, values, units, or formats; it can also lose distinctions or relationships if its mapping is underspecified. Record source and transformation provenance.
+- **Research relevance:** A downstream normalized representation may differ from both website HTML and the data used for retrieval; inspect the transformation before attributing an outcome to frontend markup.
+- **Related terms:** [Content Representation](#content-representation), [Information Extraction](#information-extraction), [Product Feed](#product-feed).
+- **References:** [External information-system landscape](/en/knowledge/system-landscape/) (conceptual stage model; not a universal pipeline).
 
 ### Structured Data
 
@@ -979,6 +1042,15 @@ Keep five observations separate:
 - **Research relevance:** This is the project's working definition; operationalize answer quality, extraction, or visibility rather than measuring “AEO” as one score.
 - **Related terms:** [GEO](#generative-engine-optimization-geo), [Content Extraction](#content-extraction).
 - **References:** [Project GEO/AEO review questions](/en/02-literature/geo-aeo/) (context for this working definition, not an external standard).
+
+### AI Visibility
+
+- **German term:** KI-Sichtbarkeit.
+- **Quick definition:** A declared measure of whether or how information, a source, or an entity appears in a specified AI-enabled system.
+- **Explanation:** Operationalize visibility as mentions, retrieval, recommendations, citations, or another outcome; results are system-, feature-, query-, and time-specific.
+- **Research relevance:** An audit score or sampled output does not establish visibility in other systems or identify a causal frontend effect.
+- **Related terms:** [GEO](#generative-engine-optimization-geo), [AEO](#answer-engine-optimization-aeo), [Source Attribution](#source-attribution).
+- **References:** [GEO & AI visibility](/en/knowledge/geo-and-ai-visibility/) (project scope and limitations).
 
 ### Source Attribution
 

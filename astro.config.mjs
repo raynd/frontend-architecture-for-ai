@@ -167,7 +167,9 @@ export default defineConfig({
           translations: { de: 'Wissensgebiete' },
           items: [
             'knowledge',
+            'knowledge/system-landscape',
             'knowledge/ai-systems',
+            'knowledge/geo-and-ai-visibility',
             'knowledge/website-architecture',
             'knowledge/processing-and-evaluation',
           ],

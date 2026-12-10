@@ -9,7 +9,7 @@ Dieses Projekt untersucht, wie die Frontend-Implementierung beeinflussen kann, w
 
 Das angestrebte Ergebnis sind technologieunabhängige Leitlinien, deren Empfehlungen auf Quellen, Versuchsergebnisse und explizite Evidenzbewertungen zurückgeführt werden können.
 
-Für einen fachlichen Überblick mit der [Themenübersicht](/de/knowledge/) beginnen.
+Die [Forschungseinführung](/de/01-foundation/introduction/) erläutert Systemlandschaft, Beschaffungswege, Forschungsgrenzen und Evidenzansatz. Fachliche Orientierung bietet die [Themenübersicht](/de/knowledge/).
 
 ## Forschungszyklus
 
@@ -25,6 +25,7 @@ Die [Evidenz-Level](/de/06-evidence/) dürfen nur bei begründeter Einstufung ve
 
 ## Seiten zu den Forschungsgrundlagen
 
+- [Forschungseinführung](/de/01-foundation/introduction/)
 - [Problemstellung](/de/01-foundation/problem-statement/)
 - [Motivation](/de/01-foundation/motivation/)
 - [Forschungsziele](/de/01-foundation/objectives/)

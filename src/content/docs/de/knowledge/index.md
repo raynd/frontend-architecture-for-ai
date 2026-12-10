@@ -12,6 +12,8 @@ Die **untersuchte Website** stellt Inhalte, Struktur, Metadaten und Antworten ü
 Die verbundenen Themengebiete:
 
 - [KI-Suche und Informationssysteme](/de/knowledge/ai-systems/) — Suche, Retrieval, Generierung und anbieterspezifischer Zugriff.
+- [Landschaft externer Informationssysteme](/de/knowledge/system-landscape/) — Systemkategorien, Beschaffungswege und bedingte Verarbeitungsstufen.
+- [GEO und KI-Sichtbarkeit](/de/knowledge/geo-and-ai-visibility/) — generative Sichtbarkeit und Audits einordnen, ohne sie als standardisierte Ergebnisse zu behandeln.
 - [Website- und Inhaltsarchitektur](/de/knowledge/website-architecture/) — Content-Modellierung, semantische Struktur, Rendering und übergreifende Qualitätsmerkmale.
 - [Beschaffung, Verarbeitung und Evaluation](/de/knowledge/processing-and-evaluation/) — mögliche Schritte zwischen Website-Antwort und bewertetem Ergebnis.
 

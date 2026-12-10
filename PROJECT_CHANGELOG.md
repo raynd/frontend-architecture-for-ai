@@ -6,6 +6,15 @@ Summary of changes since project initialization.
 
 ---
 
+## Research introduction and system landscape — 2026-12-10
+
+- Added paired English/German research introductions covering motivation, scope, system-dependent acquisition routes, failure points, inference limits and evidence types. The homepage remains a dashboard and links to the full introduction.
+- Expanded Knowledge with a taxonomy of external information systems, alternative acquisition paths and a conceptual—not mandatory—processing model, plus a dedicated GEO and AI visibility topic. Updated the three existing domain maps to cross-link these pages and clarify task-specific DOM complexity, noise and content-to-noise measurement.
+- Added aligned glossary entries for DOM complexity, DOM noise, content-to-noise ratio, entity–attribute relationship, product feed, comparison portal, content normalization and AI visibility. Recorded provider-specific source claims and limitations in the topic pages; Dynamic Yield Shopping Muse is identified explicitly, with upstream feed acquisition left unknown.
+- Reviewed H-001–H-007 and EXP-001–EXP-006. No existing research-object IDs, routes, statuses or evidence levels were changed; H-003 remains deferred, H-007 remains consolidated into H-006, and no new GEO hypothesis or experiment was added. EXP-006's reported Swiss Life audit score of 13 remains unverified observational motivation, not a baseline or evidence.
+- Documentation and source pages updated in both locales; sidebar, indexes, homepage, README and project map reflect the new structure. `pnpm run validate` passed (Biome, Prettier, Astro diagnostics with 0 errors/warnings/hints, and production build). The build generated 181 pages; sitemap generation was skipped because `SITE_URL` is unset. A generated HTML audit checked 21,664 internal routes/fragments with no broken targets; 90 source paths per locale matched, and H-001–H-007 / EXP-001–EXP-006 statuses and evidence classifications matched across EN/DE. No experiments, audits, live-site requests or browser interaction tests were run.
+- Remaining: researcher approval of any external GEO study's named system, acquisition path, query/page sample, observation period and outcome definition. The original Swiss Life audit report and its provider/version, date, scale/direction, category weights, operational definition, evaluated pages and source representation are unavailable.
+
 ## Research programme alignment — 2026-12-09
 
 - Reviewed bilingual H-001–H-007 and EXP-001–EXP-006. H-003 remains distinct but deferred pending a controlled hierarchy/association design. H-007's retrieval claim is consolidated into H-006 as a separately assessed prediction; its original record, ID, route, Planned status and evidence level D remain intact.

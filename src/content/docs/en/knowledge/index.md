@@ -12,6 +12,8 @@ The **website under study** supplies content, structure, metadata and responses 
 Explore the connected domains:
 
 - [AI search & information systems](/en/knowledge/ai-systems/) — search, retrieval, generation and provider-specific access.
+- [External information-system landscape](/en/knowledge/system-landscape/) — system categories, acquisition paths and conditional processing stages.
+- [GEO & AI visibility](/en/knowledge/geo-and-ai-visibility/) — scope generative visibility and audits without treating them as standardized outcomes.
 - [Website & content architecture](/en/knowledge/website-architecture/) — content modeling, semantic structure, rendering and cross-cutting quality.
 - [Acquisition, processing & evaluation](/en/knowledge/processing-and-evaluation/) — what can happen between a website response and an evaluated outcome.
 

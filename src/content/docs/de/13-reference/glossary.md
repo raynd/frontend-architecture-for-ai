@@ -664,6 +664,33 @@ Fünf Beobachtungen getrennt halten:
 - **Verwandte Begriffe:** [Hydration](#hydration), [Semantic HTML](#semantic-html).
 - **Referenzen:** [MDN: Progressive Enhancement](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement).
 
+### DOM Complexity
+
+- **Deutscher Begriff:** DOM-Komplexität.
+- **Kurzdefinition:** Beschreibung von Größe und Form des DOM, etwa Knotenzahl, Verschachtelungstiefe und Strukturmuster.
+- **Erklärung:** Komplexität ist nicht dasselbe wie Aufgabenrelevanz oder Extraktionsschwierigkeit; der Zusammenhang muss für einen bestimmten Parser und Zweck gemessen werden.
+- **Forschungsrelevanz:** EXP-001 und EXP-006 berichten Strukturmaße getrennt von Inhaltsextraktion und Relevanz.
+- **Verwandte Begriffe:** [DOM](#dom-document-object-model), [DOM Noise](#dom-noise), [Content Extraction](#content-extraction).
+- **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) und [EXP-006](/de/05-experiments/exp-005/) (vorgeschlagene Maße, keine Ergebnisse).
+
+### DOM Noise
+
+- **Deutscher Begriff:** DOM-Rauschen.
+- **Kurzdefinition:** Markup oder Inhalte, die in einer festgelegten Repräsentation für eine definierte Extraktionsaufgabe als irrelevant eingestuft werden.
+- **Erklärung:** Relevanz hängt von Seitenzweck und Aufgabe ab. Navigation, Rechtshinweise, Haftungsausschlüsse, wiederholte Komponenten und Metadaten sind nicht standardmäßig Rauschen.
+- **Forschungsrelevanz:** Ziel, Annotationsregeln, Repräsentation und Reviewer-Verfahren vor der Bewertung festlegen; Rauschen nicht aus Knotenzahl oder einem Audit-Begriff ableiten.
+- **Verwandte Begriffe:** [DOM Complexity](#dom-complexity), [Content-to-Noise Ratio](#content-to-noise-ratio), [Content Extraction](#content-extraction).
+- **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) und [EXP-006](/de/05-experiments/exp-005/) (vorgeschlagene Bewertung, keine Ergebnisse).
+
+### Content-to-Noise Ratio
+
+- **Deutscher Begriff:** Verhältnis von Inhalt zu Rauschen.
+- **Kurzdefinition:** Aufgaben- und repräsentationsbezogener Vergleich relevanter Informationen mit irrelevanten oder ablenkenden Inhalten.
+- **Erklärung:** Einheit, Relevanzannotation, Nenner und Umgang mit Duplikaten angeben. Der Begriff ist nicht mit Extraktions-Precision oder -Recall austauschbar; unterschiedlich definierte Audit-Indikatoren sind nicht automatisch gleichwertig.
+- **Forschungsrelevanz:** EXP-001 sieht getrennte Berichte über den Anteil relevanter Inhalte und den Anteil irrelevanter Inhalte vor; jedes Verhältnis benötigt eine festgelegte operationale Definition.
+- **Verwandte Begriffe:** [DOM Noise](#dom-noise), [Content Extraction](#content-extraction).
+- **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) (vorgeschlagene Maße, keine Ergebnisse).
+
 ## Web-Crawling und Indexierung
 
 ### Crawling
@@ -730,6 +757,24 @@ Fünf Beobachtungen getrennt halten:
 - **Forschungsrelevanz:** Zugangsweg benennen, statt für alle KI-Systeme dasselbe Web-Crawling anzunehmen.
 - **Verwandte Begriffe:** [Crawling](#crawling), [Live Web Search](#live-web-search).
 - **Referenzen:** [Google: Crawler und Fetcher](https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers), [OpenAI-Bots](https://developers.openai.com/api/docs/bots).
+
+### Product Feed
+
+- **Deutscher Begriff:** Produkt-Feed.
+- **Kurzdefinition:** Strukturierte Datenlieferung mit Produktdatensätzen für einen bestimmten Empfänger oder Dienst.
+- **Erklärung:** Formate, Pflichtfelder, Aktualisierungsintervalle und nachgelagerte Nutzung unterscheiden sich je Integration. Ein Produkt-Feed ist von Produktdaten im öffentlichen Seiten-HTML zu unterscheiden.
+- **Forschungsrelevanz:** Bei Feed-Beschaffung können Feed-Schema und Datensatzqualität direkter relevant sein als das DOM einer öffentlichen Produktseite.
+- **Verwandte Begriffe:** [Content Acquisition](#content-acquisition), [Structured Data](#structured-data).
+- **Referenzen:** [Google: Produktdaten bereitstellen](https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google), [OpenAI: Product feeds](https://developers.openai.com/commerce/specs).
+
+### Comparison Portal
+
+- **Deutscher Begriff:** Vergleichsportal.
+- **Kurzdefinition:** Dienst zur vergleichenden oder aggregierten Darstellung von Produkten oder Anbietern.
+- **Erklärung:** Daten können aus Partner-Feeds, APIs, Affiliate-Netzwerken, Extraktion öffentlicher Seiten, Aggregatoren oder redaktioneller Erhebung stammen. Den Weg für das konkrete Portal verifizieren.
+- **Forschungsrelevanz:** Aus einer Vergleichsoberfläche nicht auf öffentliches Website-Scraping schließen; vor einer Analyse den Ursprung und Aktualisierungsprozess feststellen.
+- **Verwandte Begriffe:** [Content Acquisition](#content-acquisition), [Product Feed](#product-feed), [Web Scraping](#web-scraping).
+- **Referenzen:** [Landschaft externer Informationssysteme](/de/knowledge/system-landscape/) (Projekttaxonomie; mögliche Wege, keine Aussagen über ein bestimmtes Portal).
 
 ### Live Web Search
 
@@ -814,6 +859,15 @@ Fünf Beobachtungen getrennt halten:
 - **Verwandte Begriffe:** [Content Extraction](#content-extraction), [Semantic Extraction](#semantic-extraction), [Structured Data](#structured-data).
 - **Referenzen:** [EXP-001](/de/05-experiments/exp-001/) (vorgeschlagene Bewertung, kein Ergebnis).
 
+### Entity–Attribute Relationship
+
+- **Deutscher Begriff:** Entitäts-Attribut-Beziehung.
+- **Kurzdefinition:** Explizite Zuordnung einer Entität zu einer ihr zugehörigen Eigenschaft oder einem Wert.
+- **Erklärung:** Produktname und Preis zu erkennen reicht nicht aus, wenn der Preis dem falschen Produkt zugeordnet wird. Die Zuordnung kann von Dokumentgruppierung, Quellkontext, Extraktionsregeln und untersuchter Repräsentation abhängen.
+- **Forschungsrelevanz:** Primäres Ergebnis von [H-002](/de/04-hypotheses/h-002-semantic-html/) und [EXP-002](/de/05-experiments/exp-002-entity-relationships/); semantisches Markup garantiert keine korrekte Zuordnung.
+- **Verwandte Begriffe:** [Information Extraction](#information-extraction), [Semantic HTML](#semantic-html), [Structured Data](#structured-data).
+- **Referenzen:** [EXP-002](/de/05-experiments/exp-002-entity-relationships/) (geplantes Design, kein Ergebnis).
+
 ### Semantic Extraction
 
 - **Deutscher Begriff:** Semantische Extraktion.
@@ -867,6 +921,15 @@ Fünf Beobachtungen getrennt halten:
 - **Forschungsrelevanz:** Repräsentationen zwischen Stufen festhalten; Quellwebsite und tatsächliche Modelleingabe können erheblich voneinander abweichen.
 - **Verwandte Begriffe:** [DOM](#dom-document-object-model), [HTML-to-Text Conversion](#html-to-text-conversion), [RAG](#retrieval-augmented-generation-rag).
 - **Referenzen:** [WHATWG HTML-Parsing](https://html.spec.whatwg.org/multipage/parsing.html), [CommonMark-Spezifikation](https://spec.commonmark.org/).
+
+### Content Normalization
+
+- **Deutscher Begriff:** Inhaltsnormalisierung.
+- **Kurzdefinition:** Überführung extrahierter Inhalte oder Datensätze in eine einheitliche Zielrepräsentation oder ein Zielschema.
+- **Erklärung:** Normalisierung kann Felder, Werte, Einheiten oder Formate vereinheitlichen; bei unklarer Zuordnung kann sie auch Unterschiede oder Beziehungen verlieren. Quell- und Transformationsprovenienz dokumentieren.
+- **Forschungsrelevanz:** Eine nachgelagerte normalisierte Repräsentation kann sich sowohl vom Website-HTML als auch von Retrieval-Daten unterscheiden; Transformation vor Zuschreibung eines Ergebnisses an Markup untersuchen.
+- **Verwandte Begriffe:** [Content Representation](#content-representation), [Information Extraction](#information-extraction), [Product Feed](#product-feed).
+- **Referenzen:** [Landschaft externer Informationssysteme](/de/knowledge/system-landscape/) (konzeptionelles Stufenmodell; keine universelle Pipeline).
 
 ### Structured Data
 
@@ -979,6 +1042,15 @@ Fünf Beobachtungen getrennt halten:
 - **Forschungsrelevanz:** Arbeitsdefinition des Projekts; Antwortqualität, Extraktion oder Sichtbarkeit operationalisieren, statt „AEO“ als einen Score zu messen.
 - **Verwandte Begriffe:** [GEO](#generative-engine-optimization-geo), [Content Extraction](#content-extraction).
 - **Referenzen:** [GEO/AEO-Reviewfragen des Projekts](/de/02-literature/geo-aeo/) (Kontext dieser Arbeitsdefinition, kein externer Standard).
+
+### AI Visibility
+
+- **Deutscher Begriff:** KI-Sichtbarkeit.
+- **Kurzdefinition:** Festgelegtes Maß dafür, ob oder wie Informationen, Quellen oder Entitäten in einem bestimmten KI-gestützten System erscheinen.
+- **Erklärung:** Sichtbarkeit als Erwähnung, Retrieval, Empfehlung, Zitat oder anderes Ergebnis operationalisieren; Resultate hängen von System, Funktion, Query und Zeitpunkt ab.
+- **Forschungsrelevanz:** Ein Audit-Score oder eine Stichprobe von Ausgaben belegt keine Sichtbarkeit in anderen Systemen und identifiziert keinen kausalen Frontend-Effekt.
+- **Verwandte Begriffe:** [GEO](#generative-engine-optimization-geo), [AEO](#answer-engine-optimization-aeo), [Source Attribution](#source-attribution).
+- **Referenzen:** [GEO und KI-Sichtbarkeit](/de/knowledge/geo-and-ai-visibility/) (Projektumfang und Grenzen).
 
 ### Source Attribution
 

@@ -51,7 +51,7 @@ H-003 is deferred until a matched hierarchy and section-association test is desi
 | [EXP-003](src/content/docs/en/05-experiments/exp-003.mdoc) | Rendering strategy                     | Compare CSR, SSR and SSG content availability                             | Planned |
 | [EXP-004](src/content/docs/en/05-experiments/exp-004.mdoc) | Structured data                        | Compare equivalent visible HTML with and without JSON-LD                  | Planned |
 | [EXP-005](src/content/docs/en/05-experiments/exp-005.mdoc) | Content architecture                   | Compare source structures, chunk context and retrieval                    | Planned |
-| [EXP-006](src/content/docs/en/05-experiments/exp-006.mdoc) | Content extraction case study          | Compare extraction and structure in one Swiss Life page pair              | Planned |
+| [EXP-006](src/content/docs/en/05-experiments/exp-006.mdoc) | Content extraction case study          | Compare extraction and structure in one matched local page pair           | Planned |
 
 The research priority is EXP-001 → EXP-002 → EXP-003 → EXP-004 → EXP-005, with EXP-006 conditional on review of EXP-001's lessons, parity, tools and limitations. This is not a mandatory processing pipeline. EXP-002–EXP-005 propose controlled contrasts; EXP-001 and EXP-006 compare bundled architecture changes, not isolated features. EXP-006 is not an independent replication if source material overlaps. See the [experiments index](src/content/docs/en/05-experiments/index.md), [experimental design](src/content/docs/en/05-experiments/design.md), [methodology](src/content/docs/en/01-foundation/methodology.md) and [metrics](src/content/docs/en/05-experiments/metrics.md).
 
@@ -59,7 +59,7 @@ Research filenames match their canonical IDs. Existing numbered record URLs reta
 
 ## Current research focus
 
-H-001 and EXP-001 investigate whether legacy and modern HTML architectures differ in extraction quality and completeness, signal-to-noise, preservation of entities, attributes and relationships, structural and contextual preservation, and downstream understanding of extracted content. The material comprises six paired local pages originating from Swiss Life, with a legacy implementation and a modern reconstruction. Content parity must be verified; the experiment has not been executed and has no results.
+H-001 and EXP-001 investigate whether legacy and modern HTML architectures differ in extraction quality and completeness, signal-to-noise, preservation of entities, attributes and relationships, structural and contextual preservation, and downstream understanding of extracted content. The material comprises six paired local pages from one source website, comparing a legacy implementation with a modern reconstruction. Content parity must be verified; the experiment has not been executed and has no results.
 
 The bilingual [EXP-001 record](src/content/docs/en/05-experiments/exp-001.mdoc) / [EXP-001-Dokumentation](src/content/docs/de/05-experiments/exp-001.mdoc) contains the harness development plan and review gates. The [harness README](experiments/exp-001/README.md) describes the preliminary structural tool and its current limitations; study captures and the local Python environment remain Git-ignored.
 
